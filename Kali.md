@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD041 MD060 MD033 MD040 MD028 -->
 
-# 🐉 Kali Operator
+# 🐉 Kali
 
 > A dedicated Linux box for the AD enumeration, attack, and tunneling work that doesn't fit cleanly on the Windows operator. Lives in the Teamserver VPC, reachable through Guacamole (SSH always; XRDP when in GUI mode).
 
@@ -28,7 +28,7 @@ The official Kali Linux AMIs are shared publicly on AWS Marketplace at no charge
 
 This is documented in the main README's **Part 0: Pre-Deployment Checklist** as Step 0.5. The acceptance is permanent for the life of the AWS account.
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of the AWS Marketplace subscription page for the Kali Linux AMI showing the "Continue to Subscribe" button. Caption: "One-time AMI acceptance, required before first deploy."
+> **[IMAGE PLACEHOLDER]:** Screenshot of the AWS Marketplace subscription page for the Kali Linux AMI showing the "Continue to Subscribe" button. Caption: "One-time AMI acceptance, required before first deploy."
 
 ---
 
@@ -43,7 +43,7 @@ Two modes, selected at deploy time via `kali_deployment_mode` in `terraform.tfva
 
 The mode picks the instance type and root disk size automatically. Override either with `kali_instance_type` and `kali_volume_size` in tfvars if you want something specific (for example, a larger box for hashcat work).
 
-The Security Group always permits XRDP (3389) from the Guacamole SG regardless of mode. This means switching from headless to GUI later does not require Terraform changes — see [Switching headless → GUI post-deploy](#switching-headless--gui-post-deploy) below.
+The Security Group always permits XRDP (3389) from the Guacamole SG regardless of mode. This means switching from headless to GUI later does not require Terraform changes, see [Switching headless → GUI post-deploy](#switching-headless--gui-post-deploy) below.
 
 ---
 
@@ -53,31 +53,31 @@ After `terraform apply` finishes, the connection details appear in the Terraform
 
 1. Open the Guacamole portal (URL printed in the Terraform output).
 2. Sign in as `guacadmin` with the lab password.
-3. Open the **Kali Operator (SSH)** connection.
+3. Open the **Kali (SSH)** connection.
 4. The MOTD banner is printed on every login showing current mode and the helper commands.
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of the Kali MOTD banner shown immediately after the first SSH login, displaying mode (HEADLESS), `install-kali-tools` and `kali-go-gui` hints, and the lab hosts list.
+> **[IMAGE PLACEHOLDER]:** Screenshot of the Kali MOTD banner shown immediately after the first SSH login, displaying mode (HEADLESS), `install-kali-tools` and `kali-go-gui` hints, and the lab hosts list.
 
 > [!NOTE]
-> The AMI ships with a `kali` user by default. redStack renames this user to `admin` during user-data so SSH usernames stay consistent across all Linux lab hosts (Mythic, Sliver, Havoc, Redirector, Guacamole, Kali). The rename runs as the very first user-data action — wait for the MOTD banner before logging in to ensure it has completed.
+> The AMI ships with a `kali` user by default. redStack renames this user to `admin` during user-data so SSH usernames stay consistent across all Linux lab hosts (Mythic, Sliver, Havoc, Redirector, Guacamole, Kali). The rename runs as the very first user-data action, wait for the MOTD banner before logging in to ensure it has completed.
 
 ---
 
 ## Installing the Curated Tool Lineup
 
-The Kali AMI ships with `kali-linux-core` only — package manager and Kali repos, no tools. redStack provides a curated 21-package installer for the most common AD enumeration and attack tools:
+The Kali AMI ships with `kali-linux-core` only, package manager and Kali repos, no tools. redStack provides a curated 21-package installer for the most common AD enumeration and attack tools:
 
 ```bash
 sudo install-kali-tools
 ```
 
-Total install time is roughly 8-12 minutes. The script is idempotent — safe to re-run, will upgrade existing packages.
+Total install time is roughly 8-12 minutes. The script is idempotent, safe to re-run, will upgrade existing packages.
 
-> **[GIF PLACEHOLDER]** — Terminal recording of `sudo install-kali-tools` running from `apt update` through the per-package install loop to the final summary line "All curated tools installed." Should be ~30 seconds long; speed up apt output if needed.
+> **[GIF PLACEHOLDER]:** Terminal recording of `sudo install-kali-tools` running from `apt update` through the per-package install loop to the final summary line "All curated tools installed." Should be ~30 seconds long; speed up apt output if needed.
 
 ### What's in the lineup
 
-Twenty-one packages, weighted toward Active Directory enumeration and attack. `metasploit-framework` is intentionally **not** in the list — exploitation flows through the C2 servers in this lab. Web app testing tools beyond `gobuster` (Burp, sqlmap, nikto) are similarly left out so you can install them on demand when needed.
+Twenty-one packages, weighted toward Active Directory enumeration and attack. `metasploit-framework` is intentionally **not** in the list, exploitation flows through the C2 servers in this lab. Web app testing tools beyond `gobuster` (Burp, sqlmap, nikto) are similarly left out so you can install them on demand when needed.
 
 | Bucket | Tools | Purpose |
 |--------|-------|---------|
@@ -90,7 +90,7 @@ Twenty-one packages, weighted toward Active Directory enumeration and attack. `m
 
 If you need something not in the list (BloodHound CE GUI on the box, sqlmap, wireshark, ligolo-ng, chisel, etc.), `apt install` it directly. The lineup is meant to be a productive baseline, not exhaustive.
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of `which nmap netexec impacket-secretsdump certipy bloodhound-python` after install completes, showing all binaries found in PATH. Confirms the install worked.
+> **[IMAGE PLACEHOLDER]:** Screenshot of `which nmap netexec impacket-secretsdump certipy bloodhound-python` after install completes, showing all binaries found in PATH. Confirms the install worked.
 
 ---
 
@@ -106,12 +106,12 @@ The script installs `kali-desktop-xfce` and `xrdp`, configures the X session, en
 
 After the converter finishes:
 
-- **Re-apply Terraform** with `kali_deployment_mode = "gui"` to make the change permanent across redeploys and register the **Kali Operator (XRDP)** connection in Guacamole, **OR**
+- **Re-apply Terraform** with `kali_deployment_mode = "gui"` to make the change permanent across redeploys and register the **Kali (XRDP)** connection in Guacamole, **OR**
 - Register the Guacamole RDP connection manually via the Guacamole REST API (the converter prints a one-liner you can paste).
 
 The MOTD banner updates after conversion to reflect GUI mode.
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of the Kali XFCE desktop loaded inside a Guacamole RDP session, with a terminal open showing `whoami` returning `admin`. Confirms the GUI conversion worked end-to-end.
+> **[IMAGE PLACEHOLDER]:** Screenshot of the Kali XFCE desktop loaded inside a Guacamole RDP session, with a terminal open showing `whoami` returning `admin`. Confirms the GUI conversion worked end-to-end.
 
 ---
 
@@ -131,7 +131,7 @@ The redirector runs in one of two modes depending on `enable_external_vpn` in tf
 | **Closed environment** | `enable_external_vpn = true` | OpenVPN `tun0` to a registered cyber range only | Port forwarding is appropriate. Listeners on tun0 are isolated to the registered range. |
 | **Public internet** | `enable_external_vpn = false` (default) | 80/443 publicly via Apache | **Do not** open additional callback ports. Use the C2 frameworks behind Apache. |
 
-In **public mode**, the AWS Security Group is the hard outer boundary — only 80 and 443 are reachable from the internet. To actually expose a callback port to the public internet you would have to deliberately edit the SG, which is a conscious Terraform change, not something `ssh -R` alone can do. So the SG provides a meaningful guardrail. The risk is operators who take the deliberate step in the heat of an engagement and leave an unauthenticated handler on the public internet for opportunists to find. Don't do that. Use Mythic / Sliver / Havoc through the redirector — the URI prefix and header validation are already there for exactly this reason.
+In **public mode**, the AWS Security Group is the hard outer boundary, only 80 and 443 are reachable from the internet. To actually expose a callback port to the public internet you would have to deliberately edit the SG, which is a conscious Terraform change, not something `ssh -R` alone can do. So the SG provides a meaningful guardrail. The risk is operators who take the deliberate step in the heat of an engagement and leave an unauthenticated handler on the public internet for opportunists to find. Don't do that. Use Mythic / Sliver / Havoc through the redirector, the URI prefix and header validation are already there for exactly this reason.
 
 The rest of this section assumes **closed environment** mode. If you genuinely need a custom callback port in public mode (rare), see [Public mode escape hatch](#public-mode-escape-hatch) at the bottom.
 
@@ -143,7 +143,7 @@ Three reasonable patterns:
 
 1. **Run the handler on the redirector itself.** Simplest. SSH to the redirector, run `msfconsole`, set `LHOST=<tun0 ip>`. Listener and ingress co-located, no tunnel required. Best for one-off engagements.
 2. **Run the handler on Kali, expose it via `ssh -R`.** Listener stays on Kali (where your project files live), but the inbound port is published on the redirector's tun0 interface. Best when you want session control on Kali and the handler integrates with other tooling there.
-3. **Run the handler on Kali, expose it via iptables DNAT.** Persistent forwarder. Not part of v0.3 — deferred. Use pattern 2 instead.
+3. **Run the handler on Kali, expose it via iptables DNAT.** Persistent forwarder. Not part of v0.3, deferred. Use pattern 2 instead.
 
 ### Pattern: SSH Reverse Forward (Kali → Redirector)
 
@@ -170,7 +170,7 @@ To find the redirector's tun0 IP:
 ssh admin@redirector "ip -4 -o addr show tun0 | awk '{print \$4}'"
 ```
 
-> **[GIF PLACEHOLDER]** — Terminal recording with two side-by-side panes: left pane shows `ssh -R` from Kali, right pane shows `ss -tlnp | grep 4444` on the redirector confirming the listener is bound on `0.0.0.0:4444` (or tun0:4444). Ten seconds, illustrates the tunnel coming up.
+> **[GIF PLACEHOLDER]:** Terminal recording with two side-by-side panes: left pane shows `ssh -R` from Kali, right pane shows `ss -tlnp | grep 4444` on the redirector confirming the listener is bound on `0.0.0.0:4444` (or tun0:4444). Ten seconds, illustrates the tunnel coming up.
 
 ### Tunnel Hygiene
 
@@ -184,7 +184,7 @@ Operational discipline matters more here than architecture:
 
 ### Public Mode Escape Hatch
 
-If the redirector is in public internet mode and you genuinely need a non-HTTP callback (recommend pause and reconsider — Mythic / Sliver / Havoc almost certainly cover the case better):
+If the redirector is in public internet mode and you genuinely need a non-HTTP callback (recommend pause and reconsider, Mythic / Sliver / Havoc almost certainly cover the case better):
 
 1. Edit `security_groups.tf` to add an explicit ingress rule on the redirector SG: `from_port = 4444`, `to_port = 4444`, `cidr_blocks = ["<target's known egress IP>/32"]`. Never `0.0.0.0/0`.
 2. `terraform apply`.
@@ -231,7 +231,7 @@ GetNPUsers.py <domain.local>/ -dc-ip <dc-ip> -usersfile valid_users.txt -no-pass
 hashcat -m 18200 asreproasted.hash /usr/share/seclists/Passwords/Common-Credentials/10-million-password-list-top-1000000.txt
 ```
 
-> **[GIF PLACEHOLDER]** — Terminal recording of the Kerberos AS-REP roasting workflow above (`kerbrute` finding users, `GetNPUsers` extracting hashes, `hashcat` cracking one). Demonstrates a complete enum→attack→cred chain. ~45 seconds.
+> **[GIF PLACEHOLDER]:** Terminal recording of the Kerberos AS-REP roasting workflow above (`kerbrute` finding users, `GetNPUsers` extracting hashes, `hashcat` cracking one). Demonstrates a complete enum→attack→cred chain. ~45 seconds.
 
 ---
 
@@ -239,7 +239,7 @@ hashcat -m 18200 asreproasted.hash /usr/share/seclists/Passwords/Common-Credenti
 
 ### `install-kali-tools` reports failed packages
 
-A handful of Kali packages occasionally fail because of upstream rolling releases. The script does not abort on per-package failures — it reports the failed list and exits with a non-zero status so automation can detect it. Re-run the script after a few hours; a stuck package usually clears with the next mirror sync.
+A handful of Kali packages occasionally fail because of upstream rolling releases. The script does not abort on per-package failures, it reports the failed list and exits with a non-zero status so automation can detect it. Re-run the script after a few hours; a stuck package usually clears with the next mirror sync.
 
 ```bash
 sudo install-kali-tools 2>&1 | tee /tmp/install.log
@@ -249,11 +249,11 @@ apt-cache policy <package-name>
 
 ### MOTD banner shows wrong mode
 
-The banner reads `kali_deployment_mode` from the time of provisioning. If you ran `kali-go-gui` to convert post-deploy, the converter rewrites the banner. If it didn't, edit `/etc/update-motd.d/99-kali-mode` directly — change `Mode: HEADLESS` to `Mode: GUI`.
+The banner reads `kali_deployment_mode` from the time of provisioning. If you ran `kali-go-gui` to convert post-deploy, the converter rewrites the banner. If it didn't, edit `/etc/update-motd.d/99-kali-mode` directly, change `Mode: HEADLESS` to `Mode: GUI`.
 
 ### Can't SSH as `kali`
 
-Expected. The user-data script renames `kali` to `admin` so all Linux lab hosts share the same SSH user. Use `ssh admin@kali` (from another lab host) or the Guacamole **Kali Operator (SSH)** connection.
+Expected. The user-data script renames `kali` to `admin` so all Linux lab hosts share the same SSH user. Use `ssh admin@kali` (from another lab host) or the Guacamole **Kali (SSH)** connection.
 
 ### XRDP connection in Guacamole shows "connection refused" after running `kali-go-gui`
 
@@ -275,6 +275,6 @@ If port 3389 is not bound, check `/var/log/xrdp.log` and `/var/log/xrdp-sesman.l
 
 ## See Also
 
-- [[Apache-Redirector]] — redirector internals, URI/header gating, SSL setup
-- [[Troubleshooting]] — broader lab troubleshooting reference
-- [[External-Targets]] — HTB / VulnLab / Proving Grounds OpenVPN setup
+- [[Redirector]], redirector internals, URI/header gating, SSL setup
+- [[Troubleshooting]], broader lab troubleshooting reference
+- [[External-Targets]], HTB / VulnLab / Proving Grounds OpenVPN setup

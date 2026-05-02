@@ -7,7 +7,7 @@
 | At a glance |  |
 |--|--|
 | **Public SSH endpoint** | `guac` only (port 22 on Guacamole's Elastic IP) |
-| **Internal-only hosts** | `mythic` · `sliver` · `havoc` · `redirector` · `kali` · `win-operator` |
+| **Internal-only hosts** | `mythic` · `sliver` · `havoc` · `redirector` · `kali` · `windows` |
 | **SSH user** | `admin` on every Linux host (renamed from `kali` on the Kali AMI) |
 | **Auth model** | RSA key from public sources · password from `10.0.0.0/8` and `172.16.0.0/12` |
 
@@ -30,9 +30,9 @@ So:
 
 Practically, this means:
 
-- `ssh -i rs-rsa-key.pem admin@<GUAC_PUBLIC_IP>` — works (key auth from public)
-- `admin@guac:~$ ssh admin@mythic` — works (password auth from inside the lab)
-- `ssh admin@<MYTHIC_PUBLIC_IP>` — fails because Mythic has no public IP at all
+- `ssh -i rs-rsa-key.pem admin@<GUAC_PUBLIC_IP>`, works (key auth from public)
+- `admin@guac:~$ ssh admin@mythic`, works (password auth from inside the lab)
+- `ssh admin@<MYTHIC_PUBLIC_IP>`, fails because Mythic has no public IP at all
 
 ---
 
@@ -42,14 +42,14 @@ Practically, this means:
 
 Open `https://<GUAC_PUBLIC_IP>/guacamole`, log in as `guacadmin`, click any of the pre-configured SSH connections:
 
-- Mythic C2 Server (SSH)
-- Sliver C2 Server (SSH)
-- Havoc C2 Server (SSH)
-- Apache Redirector (SSH)
-- Guacamole Server (SSH)
-- Kali Operator (SSH)
+- Mythic (SSH)
+- Sliver (SSH)
+- Havoc (SSH)
+- Redirector (SSH)
+- Guacamole (SSH)
+- Kali (SSH)
 
-No manual auth — Guacamole has the lab password baked into the connection profiles.
+No manual auth, Guacamole has the lab password baked into the connection profiles.
 
 ### 2. SSH Directly to Guacamole (the bastion)
 
@@ -71,7 +71,7 @@ ssh -i rs-rsa-key.pem -J admin@<GUAC_PUBLIC_IP> admin@kali
 
 The same `-i` key satisfies both hops because it is authorized on every box. No password prompts.
 
-The hostname (`mythic`, `sliver`, etc.) is resolved on `guac` via `/etc/hosts`. From your host workstation the hostname is meaningless — the `-J` jump uses your local DNS for the first hop, then resolves the second hop on guac.
+The hostname (`mythic`, `sliver`, etc.) is resolved on `guac` via `/etc/hosts`. From your host workstation the hostname is meaningless, the `-J` jump uses your local DNS for the first hop, then resolves the second hop on guac.
 
 ---
 
@@ -89,7 +89,7 @@ admin@guac:~$ ssh admin@kali
 
 `/etc/hosts` on every Linux host maps every other lab hostname to its private IP, so `admin@<hostname>` resolves correctly. Use `<HOST_PRIVATE_IP>` instead if you prefer.
 
-The same applies from PowerShell on `WIN-OPERATOR`:
+The same applies from PowerShell on `windows`:
 
 ```powershell
 ssh admin@mythic
@@ -122,33 +122,33 @@ admin@guac:~$ scp ./localfile admin@mythic:/tmp/
 
 ### Kali
 
-The official Kali AMI ships with a `kali` user. redStack renames it to `admin` during user-data so all Linux hosts share the same SSH user. **Don't try to SSH as `kali`** — that user no longer exists on the box. See [[Kali-Operator]].
+The official Kali AMI ships with a `kali` user. redStack renames it to `admin` during user-data so all Linux hosts share the same SSH user. **Don't try to SSH as `kali`**, that user no longer exists on the box. See [[Kali]].
 
 ### Redirector (port 22 closed publicly)
 
 Three valid paths:
 
-1. Guacamole > **Apache Redirector (SSH)** (recommended)
-2. From Windows: MobaXterm > **redStack Lab** > **Apache Redirector (SSH)**
+1. Guacamole > **Redirector (SSH)** (recommended)
+2. From Windows: MobaXterm > **redStack Lab** > **Redirector (SSH)**
 3. From your host workstation: `ssh -i rs-rsa-key.pem -J admin@<GUAC_PUBLIC_IP> admin@redirector`
 
 The host-workstation form uses Guacamole as the bastion and reuses your `rs-rsa-key.pem` for both hops, so no password prompts.
 
 ### Windows operator
 
-There is no SSH server on Windows. Access is RDP only, via Guacamole > **Windows Operator Workstation**. PowerShell on Windows can SSH out to any Linux host once the desktop is loaded.
+There is no SSH server on Windows. Access is RDP only, via Guacamole > **Windows (RDP)**. PowerShell on Windows can SSH out to any Linux host once the desktop is loaded.
 
 ---
 
 ## SSH Port Forwarding (Advanced)
 
-For tunneling Meterpreter / msf callbacks back through the redirector, see **[[Kali-Operator]] > Port Forwarding for Callbacks**. The redirector's sshd is configured with `GatewayPorts clientspecified` to support `ssh -R *:port:host:port` patterns from Kali.
+For tunneling Meterpreter / msf callbacks back through the redirector, see **[[Kali]] > Port Forwarding for Callbacks**. The redirector's sshd is configured with `GatewayPorts clientspecified` to support `ssh -R *:port:host:port` patterns from Kali.
 
 ---
 
 ## See Also
 
-- **[[Lab-Inventory]]** — host-by-host table
-- **[[Lab-Architecture]]** — topology of how hosts connect
-- **[[Kali-Operator]]** — port forwarding workflows
-- **[[Troubleshooting]]** — when an SSH connection refuses
+- **[[Lab-Inventory]]**, host-by-host table
+- **[[Lab-Architecture]]**, topology of how hosts connect
+- **[[Kali]]**, port forwarding workflows
+- **[[Troubleshooting]]**, when an SSH connection refuses

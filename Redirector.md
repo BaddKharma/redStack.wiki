@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD041 MD060 -->
 
-# 🛡️ Apache Redirector
+# 🛡️ Redirector
 
 > The public face of the lab. Apache with mod_proxy/mod_rewrite/mod_ssl serves a CloudEdge CDN decoy page when traffic fails ingress criteria, and proxies legitimate C2 traffic to Mythic / Sliver / Havoc based on URI prefix and a custom HTTP header.
 
@@ -47,8 +47,8 @@ Once DNS has propagated, SSH to the redirector and run Certbot.
 
 | Method | How |
 | ------ | --- |
-| Via Guacamole (recommended) | Click **Apache Redirector (SSH)** in the Guacamole portal |
-| From Windows workstation | Open MobaXterm > **redStack Lab** > **Apache Redirector (SSH)** |
+| Via Guacamole (recommended) | Click **Redirector (SSH)** in the Guacamole portal |
+| From Windows workstation | Open MobaXterm > **redStack Lab** > **Redirector (SSH)** |
 | From your host workstation | `ssh -i rs-rsa-key.pem -J admin@<GUAC_PUBLIC_IP> admin@redirector` |
 
 Then run Certbot:
@@ -59,7 +59,7 @@ sudo certbot --apache -d yourdomain.tld
 
 Certbot prompts for an email address, ToS acceptance, and EFF mailing-list opt-in. After the certificate is issued, Certbot updates the Apache HTTPS VirtualHost config and configures auto-renewal. Total time: ~30 seconds.
 
-> **[GIF PLACEHOLDER]** — Terminal recording of `sudo certbot --apache -d <domain>` from the prompts through the "Successfully deployed certificate" output line. ~30 seconds, demonstrates the typical Certbot interaction.
+> **[GIF PLACEHOLDER]:** Terminal recording of `sudo certbot --apache -d <domain>` from the prompts through the "Successfully deployed certificate" output line. ~30 seconds, demonstrates the typical Certbot interaction.
 
 **Checkpoint:** SSL certificate issued, HTTPS active on redirector.
 
@@ -101,7 +101,7 @@ Key sections of expected output:
 ```
 
 > [!NOTE]
-> **Sliver and Havoc show FAILED.** Expected. Their listeners are not started until you complete the per-C2 setup (see [[Sliver-C2]] and [[Havoc-C2]]). Mythic shows OK because its HTTP port is reachable before any listener is configured.
+> **Sliver and Havoc show FAILED.** Expected. Their listeners are not started until you complete the per-C2 setup (see [[Sliver]] and [[Havoc]]). Mythic shows OK because its HTTP port is reachable before any listener is configured.
 >
 > **C2 routing WITH header returns 404.** The request was proxied to Mythic (header check passed) but Mythic has no listener running yet, so it returns 404. Correct.
 >
@@ -109,7 +109,7 @@ Key sections of expected output:
 
 **Checkpoint:** Apache active, required modules loaded, VirtualHosts on 80/443, decoy page and header validation working.
 
-> **[IMAGE PLACEHOLDER]** — Browser screenshot of the CloudEdge CDN decoy page served at `https://<redirector-domain>/` (no header, any URI). Shows what an unauthorized visitor / casual scanner sees.
+> **[IMAGE PLACEHOLDER]:** Browser screenshot of the CloudEdge CDN decoy page served at `https://<redirector-domain>/` (no header, any URI). Shows what an unauthorized visitor / casual scanner sees.
 
 ---
 
@@ -201,7 +201,7 @@ When debugging callbacks: an entry in the access log with HTTP 200 means the req
 
 ## See Also
 
-- [[Mythic-C2]], [[Sliver-C2]], [[Havoc-C2]] — backend listener setup
-- [[Kali-Operator]] — SSH port forwarding through the redirector for non-HTTP callbacks
-- [[External-Targets]] — adding HTB / VL / PG OpenVPN routing
-- [[Troubleshooting]] — when the connectivity test fails
+- [[Mythic]], [[Sliver]], [[Havoc]], backend listener setup
+- [[Kali]], SSH port forwarding through the redirector for non-HTTP callbacks
+- [[External-Targets]], adding HTB / VL / PG OpenVPN routing
+- [[Troubleshooting]], when the connectivity test fails

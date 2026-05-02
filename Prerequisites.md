@@ -2,7 +2,7 @@
 
 # 🔧 Prerequisites
 
-> Everything you need before running `terraform apply` for the first time. Once these five steps are done, this is a one-time setup — you won't need to repeat them on subsequent deploys.
+> Everything you need before running `terraform apply` for the first time. Once these five steps are done, this is a one-time setup, you won't need to repeat them on subsequent deploys.
 
 | At a glance |  |
 |--|--|
@@ -228,10 +228,10 @@ redStack provisions an official Kali Linux operator workstation alongside the C2
 2. Click **Continue to Subscribe**.
 3. Click **Accept Terms**. The page will show "Subscribed" within ~30 seconds.
 
-You don't need to launch anything from the Marketplace UI — Terraform picks up the AMI automatically. Acceptance is permanent for the life of the account.
+You don't need to launch anything from the Marketplace UI, Terraform picks up the AMI automatically. Acceptance is permanent for the life of the account.
 
 > [!NOTE]
-> If `terraform apply` failed with `OptInRequired` before you got here, complete the subscription above and re-run `terraform apply`. No state cleanup needed — Terraform retries the failed instance.
+> If `terraform apply` failed with `OptInRequired` before you got here, complete the subscription above and re-run `terraform apply`. No state cleanup needed, Terraform retries the failed instance.
 
 **Checkpoint:** Kali Linux AMI subscribed.
 
@@ -245,6 +245,6 @@ Continue to **[[Deploy]]** for the `terraform apply` walkthrough, or jump to **[
 
 ## See Also
 
-- **[[Deployment-Modes]]** — open vs closed environment decision point (affects which tfvars you set in [[Deploy]])
-- **[[Lab-Architecture]]** — what gets created in your account
-- **[[Cost-Management]]** — billing expectations
+- **[[Deployment-Modes]]**, open vs closed environment decision point (affects which tfvars you set in [[Deploy]])
+- **[[Lab-Architecture]]**, what gets created in your account
+- **[[Cost-Management]]**, billing expectations

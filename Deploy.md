@@ -35,13 +35,13 @@ ssh_private_key_path = "./rs-rsa-key.pem"     # Path to your .pem file (decrypts
 
 The choice affects three tfvars and a couple of post-deploy steps. See [[Deployment-Modes]] for the full decision matrix.
 
-**Open environment** (default — public domain + Let's Encrypt):
+**Open environment** (default, public domain + Let's Encrypt):
 
 ```hcl
 redirector_domain = "c2.yourdomain.tld"
 ```
 
-You'll need to point your domain's A record at the redirector EIP after deploy, then run Certbot. See [[Apache-Redirector]] for the cert step.
+You'll need to point your domain's A record at the redirector EIP after deploy, then run Certbot. See [[Redirector]] for the cert step.
 
 **Closed environment** (HTB / VL / PG over OpenVPN):
 
@@ -81,7 +81,7 @@ tags = {
 ```
 
 > [!NOTE]
-> Header validation is always enabled. `c2_header_name` defaults to `X-Request-ID` and the token auto-generates at deploy time. Retrieve it after deploy with `terraform output deployment_info`. Passwords are auto-generated too — a single random password covers SSH and Guacamole admin; the Windows Administrator password is AWS-generated and decrypted automatically with your `.pem`.
+> Header validation is always enabled. `c2_header_name` defaults to `X-Request-ID` and the token auto-generates at deploy time. Retrieve it after deploy with `terraform output deployment_info`. Passwords are auto-generated too, a single random password covers SSH and Guacamole admin; the Windows Administrator password is AWS-generated and decrypted automatically with your `.pem`.
 
 **Checkpoint:** `terraform.tfvars` saved with your actual values.
 
@@ -118,7 +118,7 @@ Expected:
 - ~50+ resources to create
 - 7 EC2 instances (Mythic, Sliver, Havoc, Guacamole, Windows op, Redirector, Kali op)
 - 2 VPCs (team server + redirector), peered
-- 2 Elastic IPs (Guacamole and Redirector — the only public-facing hosts)
+- 2 Elastic IPs (Guacamole and Redirector, the only public-facing hosts)
 - Mythic / Sliver / Havoc / Kali / Windows: no public IPs, internal only
 - No errors or warnings
 
@@ -138,7 +138,7 @@ Type `yes` when prompted. Expected output:
 Apply complete! Resources: 50+ added, 0 changed, 0 destroyed.
 ```
 
-> **[GIF PLACEHOLDER]** — Time-lapse terminal recording of `terraform apply` from prompt through the final "Apply complete" line. ~30 seconds, compresses the real ~10-15 min into a watchable visual.
+> **[GIF PLACEHOLDER]:** Time-lapse terminal recording of `terraform apply` from prompt through the final "Apply complete" line. ~30 seconds, compresses the real ~10-15 min into a watchable visual.
 
 **Checkpoint:** `terraform apply` completed successfully.
 
@@ -160,7 +160,7 @@ terraform output network_architecture   # diagram populated with actual IPs
 terraform output deployment_info > ../deployment_info.txt
 ```
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of `terraform output deployment_info` printed to a clean terminal, showing all 7 host blocks (Guacamole, Mythic, Sliver, Havoc, Redirector, Windows, Kali). Useful as the "this is what you're aiming for" reference.
+> **[IMAGE PLACEHOLDER]:** Screenshot of `terraform output deployment_info` printed to a clean terminal, showing all 7 host blocks (Guacamole, Mythic, Sliver, Havoc, Redirector, Windows, Kali). Useful as the "this is what you're aiming for" reference.
 
 **Checkpoint:** Deployment info reviewed, IPs and credentials noted.
 
@@ -188,7 +188,7 @@ dig +short yourdomain.tld     # Linux/macOS
 Resolve-DnsName yourdomain.tld # Windows PowerShell
 ```
 
-The IP returned should match your redirector EIP. Once it resolves, proceed to [[Apache-Redirector]] for Certbot.
+The IP returned should match your redirector EIP. Once it resolves, proceed to [[Redirector]] for Certbot.
 
 **Checkpoint:** Domain pointed at redirector, DNS resolves correctly.
 
@@ -204,12 +204,12 @@ After `terraform apply` finishes, instances are launched but provisioning contin
 | `sliver` | Sliver C2 server binary, firewall, redstack C2 profile |
 | `havoc` | Go toolchain, Havoc source, teamserver compile (this one takes the longest) |
 | `guacamole` | PostgreSQL, Nginx, Docker containers, Guacamole connections |
-| `WIN-OPERATOR` | Defender/Firewall disabled, RDP enabled, Chromium/VS Code/MobaXterm/7-Zip |
+| `windows` | Defender/Firewall disabled, RDP enabled, Chromium/VS Code/MobaXterm/7-Zip |
 | `redirector` | Apache + mod_rewrite/proxy/ssl, redirect.rules, decoy page, self-signed cert |
 | `kali` | User rename (`kali` → `admin`), MOTD banner, helper scripts (`install-kali-tools`, `kali-go-gui`) |
 
 > [!TIP]
-> Tail `/var/log/user-data.log` on any Linux host to watch provisioning live. Windows is opaque — wait 10-15 min and try the RDP connection.
+> Tail `/var/log/user-data.log` on any Linux host to watch provisioning live. Windows is opaque, wait 10-15 min and try the RDP connection.
 
 ---
 
@@ -221,8 +221,8 @@ Confirm Guacamole is accessible, the Windows operator is reachable via RDP, and 
 
 ## See Also
 
-- **[[Verify]]** — post-deploy checks before moving to C2 setup
-- **[[Apache-Redirector]]** — Certbot SSL cert + connectivity test (open mode)
-- **[[External-Targets]]** — OpenVPN routing setup (closed mode)
-- **[[Troubleshooting]]** — when an instance doesn't come up cleanly
-- **[[Cost-Management]]** — destroy vs stop tradeoffs after this session
+- **[[Verify]]**, post-deploy checks before moving to C2 setup
+- **[[Redirector]]**, Certbot SSL cert + connectivity test (open mode)
+- **[[External-Targets]]**, OpenVPN routing setup (closed mode)
+- **[[Troubleshooting]]**, when an instance doesn't come up cleanly
+- **[[Cost-Management]]**, destroy vs stop tradeoffs after this session

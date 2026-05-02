@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Reference for components misbehaving after deployment. Each section names a specific failure mode with symptoms, root cause, and fix. If you don't find your issue here, check `/var/log/user-data.log` on the affected instance — that captures the full provisioning output.
+Reference for components misbehaving after deployment. Each section names a specific failure mode with symptoms, root cause, and fix. If you don't find your issue here, check `/var/log/user-data.log` on the affected instance, that captures the full provisioning output.
 
 ---
 
@@ -8,7 +8,7 @@ Reference for components misbehaving after deployment. Each section names a spec
 
 ### C2 Server Isolation
 
-All three C2 servers (Mythic, Sliver, Havoc) have no public IPs. All C2 traffic must flow through the Apache redirector. From the redirector:
+All three C2 servers (Mythic, Sliver, Havoc) have no public IPs. All C2 traffic must flow through the redirector. From the redirector:
 
 ```bash
 ping -c 3 mythic
@@ -43,7 +43,7 @@ URI prefixes identify which C2 is receiving traffic:
 
 ## Component Health Checks
 
-### Mythic C2 Server
+### Mythic
 
 ```bash
 cd /opt/Mythic
@@ -60,7 +60,7 @@ sudo cat /opt/Mythic/.env | grep MYTHIC_ADMIN_PASSWORD
 
 Web UI from the Windows workstation: `https://mythic:7443`. Login `mythic_admin` / password from above.
 
-### Guacamole Server
+### Guacamole
 
 ```bash
 docker ps
@@ -68,7 +68,7 @@ docker ps
 
 Expected: 3 containers all up: `guacamole/guacamole`, `postgres:15`, `guacamole/guacd`.
 
-### Apache Redirector
+### Redirector
 
 ```bash
 sudo /home/admin/test_redirector.sh
@@ -82,7 +82,7 @@ Check `redirect.rules` is loaded:
 grep -c 'RewriteCond' /etc/apache2/redirect.rules
 ```
 
-Test security layers manually (must use a browser User-Agent — `curl` is blocked by `redirect.rules`):
+Test security layers manually (must use a browser User-Agent, `curl` is blocked by `redirect.rules`):
 
 ```bash
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -102,7 +102,7 @@ curl -sk -A "$UA" -H "X-Request-ID: $HEADER_VALUE" https://$TARGET/cdn/media/str
 > [!NOTE]
 > AWS and Azure cloud IP blocks are **commented out by default** in `redirect.rules` because this lab runs in AWS. If you deploy outside cloud environments you can re-enable them by editing `/etc/apache2/redirect.rules` and uncommenting the relevant blocks, then `sudo systemctl reload apache2`.
 
-### Sliver C2 Server
+### Sliver
 
 ```bash
 which sliver-server
@@ -110,7 +110,7 @@ which sliver-server
 
 If missing, see [Sliver not installed](#sliver-not-installed) below.
 
-### Havoc C2 Server
+### Havoc
 
 ```bash
 sudo systemctl status havoc
@@ -123,17 +123,17 @@ If not running: `sudo systemctl start havoc`. If the binary is missing, see [Hav
 Each Guacamole SSH connection should connect without a password prompt and land at the correct hostname:
 
 ```
-Mythic C2 Server (SSH)   > admin@mythic:~$
-Guacamole Server (SSH)   > admin@guac:~$
-Apache Redirector (SSH)  > admin@redirector:~$
-Sliver C2 Server (SSH)   > admin@sliver:~$
-Havoc C2 Server (SSH)    > admin@havoc:~$
-Kali Operator (SSH)      > admin@kali:~$
+Mythic (SSH)   > admin@mythic:~$
+Guacamole (SSH)   > admin@guac:~$
+Redirector (SSH)  > admin@redirector:~$
+Sliver (SSH)   > admin@sliver:~$
+Havoc (SSH)    > admin@havoc:~$
+Kali (SSH)      > admin@kali:~$
 ```
 
 **SSH security model:** All Linux servers allow password auth from within the C2 VPC (10.x.x.x / 172.16.x.x) but require SSH keys from public IPs. This lets Guacamole connect with passwords while keeping public SSH key-only.
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of Guacamole's connection list showing all expected entries (RDP, 6 SSH, 1 VNC, optional Kali XRDP). Useful as a "what your portal should look like after deploy" reference.
+> **[IMAGE PLACEHOLDER]:** Screenshot of Guacamole's connection list showing all expected entries (RDP, 6 SSH, 1 VNC, optional Kali XRDP). Useful as a "what your portal should look like after deploy" reference.
 
 ---
 
@@ -153,7 +153,7 @@ Invalid command '404:', perhaps misspelled or defined by a module not included
 head -3 /etc/apache2/redirect.rules
 ```
 
-**Fix — re-download manually on the redirector:**
+**Fix, re-download manually on the redirector:**
 
 ```bash
 curl -sL "https://raw.githubusercontent.com/BaddKharma/redRules/main/redirect.rules" \
@@ -173,7 +173,7 @@ sudo apache2ctl configtest && sudo systemctl reload apache2
 
 **Root cause:** Mythic's `mythic-cli start` generates SSL certificates, but earlier versions of the setup script ran it as the `admin` user, which cannot write to `/etc/ssl/private/`. Fixed in the current script.
 
-**Fix — generate the cert manually:**
+**Fix, generate the cert manually:**
 
 ```bash
 sudo openssl req -x509 -newkey rsa:4096 \
@@ -207,7 +207,7 @@ docker exec -it postgres_guacamole psql -U guacamole_user -d guacamole_db \
 
 Expected: 1 RDP (Windows) + 5–6 SSH (Mythic / Guac / Redirector / Sliver / Havoc / Kali) + 1 VNC (Havoc desktop) + optional XRDP (Kali GUI mode).
 
-If missing, create them manually via the Guacamole UI under **Settings > Connections > New Connection**. Use the hostnames (`mythic`, `sliver`, etc. — they resolve via the Guacamole instance's `/etc/hosts`), port 22, username `admin`, and the lab password from `terraform output deployment_info`.
+If missing, create them manually via the Guacamole UI under **Settings > Connections > New Connection**. Use the hostnames (`mythic`, `sliver`, etc., they resolve via the Guacamole instance's `/etc/hosts`), port 22, username `admin`, and the lab password from `terraform output deployment_info`.
 
 ---
 
@@ -226,7 +226,7 @@ Common issues:
 - Docker still pulling images (wait 5 min)
 - Port conflicts (check: `sudo netstat -tlnp`)
 - Memory issues (upgrade to t3.large)
-- Missing SSL cert — see [Mythic nginx SSL Certificate Missing](#mythic-nginx-ssl-certificate-missing)
+- Missing SSL cert, see [Mythic nginx SSL Certificate Missing](#mythic-nginx-ssl-certificate-missing)
 
 ---
 
@@ -265,14 +265,14 @@ sudo -E /usr/local/go/bin/go build -o teamserver .
 
 ```bash
 docker logs guacamole              # check Guacamole web container logs
-nc -zv win-operator 3389           # test RDP connectivity from Guacamole host
+nc -zv windows 3389           # test RDP connectivity from Guacamole host
 ```
 
 Common issues:
 
 - Windows still booting/initializing (wait up to 15 min)
 - Security group misconfiguration
-- Guacamole did not auto-configure the connection — see [Guacamole Connections Not Auto-Created](#guacamole-connections-not-auto-created)
+- Guacamole did not auto-configure the connection, see [Guacamole Connections Not Auto-Created](#guacamole-connections-not-auto-created)
 
 ---
 
@@ -312,7 +312,7 @@ sudo /home/admin/test_redirector.sh
 
 **Cause:** AWS Marketplace EULA for the Kali Linux AMI hasn't been accepted on this account.
 
-**Fix:** Visit <https://aws.amazon.com/marketplace/pp/prodview-fznsw3f7mq7to>, click **Continue to Subscribe**, then **Accept Terms**. Re-run `terraform apply` — no state cleanup needed. See README Step 0.5.
+**Fix:** Visit <https://aws.amazon.com/marketplace/pp/prodview-fznsw3f7mq7to>, click **Continue to Subscribe**, then **Accept Terms**. Re-run `terraform apply`, no state cleanup needed. See README Step 0.5.
 
 ### `InvalidKeyPair.NotFound`
 
@@ -332,20 +332,20 @@ If at the limit, either delete unused VPCs or switch to the existing default VPC
 
 ## Kali-Specific Issues
 
-These are mirrored on the [[Kali-Operator]] page where they sit alongside the workflow context. Quick reference:
+These are mirrored on the [[Kali]] page where they sit alongside the workflow context. Quick reference:
 
-- `install-kali-tools` reports failed packages — re-run after a few hours; rolling-release flux usually clears
-- MOTD banner shows wrong mode after running `kali-go-gui` — edit `/etc/update-motd.d/99-kali-mode`
-- Can't SSH as `kali` — expected; the AMI's default user is renamed to `admin` during user-data
-- XRDP "connection refused" after `kali-go-gui` — `sudo systemctl restart xrdp` and check `/var/log/xrdp.log`
-- `ssh -R` fails to bind — use the explicit bind syntax `ssh -R '*:port:host:port'` because `GatewayPorts clientspecified` is set on the redirector
+- `install-kali-tools` reports failed packages, re-run after a few hours; rolling-release flux usually clears
+- MOTD banner shows wrong mode after running `kali-go-gui`, edit `/etc/update-motd.d/99-kali-mode`
+- Can't SSH as `kali`, expected; the AMI's default user is renamed to `admin` during user-data
+- XRDP "connection refused" after `kali-go-gui`, `sudo systemctl restart xrdp` and check `/var/log/xrdp.log`
+- `ssh -R` fails to bind, use the explicit bind syntax `ssh -R '*:port:host:port'` because `GatewayPorts clientspecified` is set on the redirector
 
-See [[Kali-Operator]] for full detail on each.
+See [[Kali]] for full detail on each.
 
 ---
 
 ## See Also
 
-- [[Apache-Redirector]] — security layers, log review
-- [[Mythic-C2]], [[Sliver-C2]], [[Havoc-C2]] — per-C2 setup walkthroughs
-- [[External-Targets]] — HTB / VL / PG OpenVPN routing setup
+- [[Redirector]], security layers, log review
+- [[Mythic]], [[Sliver]], [[Havoc]], per-C2 setup walkthroughs
+- [[External-Targets]], HTB / VL / PG OpenVPN routing setup

@@ -21,7 +21,7 @@
 | **Scanner blocking** | `redirect.rules` enabled (blocks AV vendors, TOR exits, scanner UAs) | Disabled (not needed in isolated lab networks) |
 | **VPN tunnel** | None | OpenVPN client on redirector + WireGuard tunnel from team server VPC → redirector |
 | **Key tfvars** | `redirector_domain = "yourdomain.tld"` | `redirector_domain = ""`, `enable_external_vpn = true`, `enable_redirector_htaccess_filtering = false` |
-| **Wiki path through deploy** | [[Prerequisites]] → [[Deploy]] → [[Verify]] → [[Apache-Redirector]] (Certbot) → [[Mythic-C2]] / [[Sliver-C2]] / [[Havoc-C2]] | [[Prerequisites]] → [[Deploy]] (skip DNS) → [[Verify]] → [[External-Targets]] (OpenVPN setup) → C2 setup pages |
+| **Wiki path through deploy** | [[Prerequisites]] → [[Deploy]] → [[Verify]] → [[Redirector]] (Certbot) → [[Mythic]] / [[Sliver]] / [[Havoc]] | [[Prerequisites]] → [[Deploy]] (skip DNS) → [[Verify]] → [[External-Targets]] (OpenVPN setup) → C2 setup pages |
 
 ---
 
@@ -46,8 +46,8 @@ enable_redirector_htaccess_filtering = true   # default
 
 **Post-deploy steps unique to this mode:**
 
-- Step 6 in [[Deploy]] — point your domain at the redirector EIP
-- Step 1 in [[Apache-Redirector]] — `sudo certbot --apache -d yourdomain.tld`
+- Step 6 in [[Deploy]], point your domain at the redirector EIP
+- Step 1 in [[Redirector]], `sudo certbot --apache -d yourdomain.tld`
 
 ---
 
@@ -79,7 +79,7 @@ enable_redirector_htaccess_filtering = false  # scanner blocking off (irrelevant
 Full walkthrough: **[[External-Targets]]**.
 
 > [!NOTE]
-> **VPN tunnel is launched manually per session.** WireGuard between the redirector and Guacamole is automatic at boot. The OpenVPN tunnel to the external platform is not — you start `ext-vpn` when you're ready and stop it when you're done.
+> **VPN tunnel is launched manually per session.** WireGuard between the redirector and Guacamole is automatic at boot. The OpenVPN tunnel to the external platform is not, you start `ext-vpn` when you're ready and stop it when you're done.
 
 ---
 
@@ -112,7 +112,7 @@ The downside: scanner blocking is enabled (`enable_redirector_htaccess_filtering
 
 ## See Also
 
-- **[[Deploy]]** — `terraform apply` walkthrough (mode-specific tfvar examples)
-- **[[Apache-Redirector]]** — Certbot step (open mode)
-- **[[External-Targets]]** — OpenVPN routing setup (closed mode)
-- **[[Cost-Management]]** — billing implications differ slightly: closed mode skips Let's Encrypt cert churn, open mode regenerates certs on each redeploy
+- **[[Deploy]]**, `terraform apply` walkthrough (mode-specific tfvar examples)
+- **[[Redirector]]**, Certbot step (open mode)
+- **[[External-Targets]]**, OpenVPN routing setup (closed mode)
+- **[[Cost-Management]]**, billing implications differ slightly: closed mode skips Let's Encrypt cert churn, open mode regenerates certs on each redeploy

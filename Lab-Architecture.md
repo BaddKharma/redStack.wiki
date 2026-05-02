@@ -7,7 +7,7 @@
 | At a glance |  |
 |--|--|
 | **VPCs** | Teamserver (default `10.50.0.0/16`) + Redirector (default `10.60.0.0/16`) |
-| **Public IPs** | Two: Guacamole portal + Apache redirector |
+| **Public IPs** | Two: Guacamole portal + redirector |
 | **Connectivity** | VPC peering between the two VPCs |
 | **Operator entry** | HTTPS to Guacamole · everything else is reached through it |
 
@@ -24,7 +24,7 @@ flowchart TB
         guac["guacamole<br/>10.50.x.x + Public EIP<br/>HTTPS :443  ·  SSH :22"]
         clients[/"Guacamole-managed sessions<br/>RDP · SSH · VNC · XRDP"/]
         guac -.-> clients
-        win["win-operator<br/>(Windows)"]
+        win["windows<br/>(Windows)"]
         kali["kali<br/>(Linux)"]
         mythic["mythic"]
         sliver["sliver"]
@@ -63,7 +63,7 @@ A target on the internet runs an agent that calls back through the redirector. T
 ```mermaid
 sequenceDiagram
     participant Target as 🎯 Target / implant
-    participant Redirector as 🛡️ Apache Redirector<br/>(public EIP)
+    participant Redirector as 🛡️ Redirector<br/>(public EIP)
     participant Backend as 📡 Mythic / Sliver / Havoc<br/>(internal only)
 
     Target->>Redirector: HTTPS POST yourdomain.tld/cdn/media/stream/update<br/>X-Request-ID: &lt;valid token&gt;
@@ -75,7 +75,7 @@ sequenceDiagram
 
 If any check fails: scanner match → `403 Forbidden`, missing/wrong header → CloudEdge decoy page, no URI match → CloudEdge decoy page.
 
-See **[[Apache-Redirector]]** for the security model in full detail.
+See **[[Redirector]]** for the security model in full detail.
 
 ---
 
@@ -85,7 +85,7 @@ The redirector is intentionally isolated in its own VPC to simulate the real-wor
 
 - **C2 servers have no public IPs.** They are unreachable from the internet by design. The only path to them is through the redirector via VPC peering.
 - **The redirector simulates an external VPS provider.** A real engagement might use a Linode/Vultr/DigitalOcean box for the redirector and corp infrastructure for the C2 backends. This lab mirrors that with VPCs instead of separate cloud providers.
-- **Failure containment.** If the redirector is compromised or burns, the C2 backends are still isolated. Operationally, you can `terraform destroy` and rebuild the redirector while preserving the team server stack (advanced — most users destroy/redeploy the whole lab).
+- **Failure containment.** If the redirector is compromised or burns, the C2 backends are still isolated. Operationally, you can `terraform destroy` and rebuild the redirector while preserving the team server stack (advanced, most users destroy/redeploy the whole lab).
 
 ---
 
@@ -98,14 +98,14 @@ Every Linux host has `/etc/hosts` entries for every other lab machine populated 
 10.50.x.x  mythic
 10.50.x.x  sliver
 10.50.x.x  havoc
-10.50.x.x  win-operator
+10.50.x.x  windows
 10.50.x.x  kali
 10.60.x.x  redirector
 ```
 
 Windows has the same entries in `C:\Windows\System32\drivers\etc\hosts`.
 
-This means you never type IPs from inside the lab. `ssh admin@mythic`, `ping kali`, `scp ./payload.exe admin@havoc:` — all work.
+This means you never type IPs from inside the lab. `ssh admin@mythic`, `ping kali`, `scp ./payload.exe admin@havoc:`, all work.
 
 ---
 
@@ -133,8 +133,8 @@ The output is a populated version of the topology diagram with your real Elastic
 
 ## See Also
 
-- **[[Lab-Inventory]]** — host-by-host table of what's deployed
-- **[[Apache-Redirector]]** — the three-layer security model on the redirector
-- **[[SSH-Access]]** — how operator SSH actually flows
-- **[[Deployment-Modes]]** — open vs closed environment (changes how the front door works, not the topology)
-- **[[External-Targets]]** — adds the WireGuard + OpenVPN routing on top of the topology above
+- **[[Lab-Inventory]]**, host-by-host table of what's deployed
+- **[[Redirector]]**, the three-layer security model on the redirector
+- **[[SSH-Access]]**, how operator SSH actually flows
+- **[[Deployment-Modes]]**, open vs closed environment (changes how the front door works, not the topology)
+- **[[External-Targets]]**, adds the WireGuard + OpenVPN routing on top of the topology above

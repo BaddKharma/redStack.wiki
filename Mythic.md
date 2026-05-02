@@ -46,7 +46,7 @@ sudo ./mythic-cli start
 
 **Checkpoint:** `apollo` and `http` both running under Installed Services.
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of `mythic-cli status` output showing both `apollo` and `http` containers in the running state. Confirms baseline before generating an agent.
+> **[IMAGE PLACEHOLDER]:** Screenshot of `mythic-cli status` output showing both `apollo` and `http` containers in the running state. Confirms baseline before generating an agent.
 
 ---
 
@@ -70,7 +70,7 @@ If it shows **Stopped**, click **Start Profile**.
 
 **Checkpoint:** C2 Server Status shows "Accepting Connections".
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of the Mythic UI Installed Services > C2 tab showing the `http` profile with "Accepting Connections" status. Caption: "Listener active and ready for callbacks."
+> **[IMAGE PLACEHOLDER]:** Screenshot of the Mythic UI Installed Services > C2 tab showing the `http` profile with "Accepting Connections" status. Caption: "Listener active and ready for callbacks."
 
 ---
 
@@ -78,17 +78,17 @@ If it shows **Stopped**, click **Start Profile**.
 
 Navigate to **Create Payload** in the left sidebar. The wizard has five steps:
 
-**Step 3.1: Select Target OS** — Windows
+**Step 3.1: Select Target OS**, Windows
 
-**Step 3.2: Configure Payload** — Select **Apollo** with these build parameters:
+**Step 3.2: Configure Payload**, Select **Apollo** with these build parameters:
 
 | Build Parameter | Value |
 | --------------- | ----- |
 | Output Format | `WinExe` (Windows Executable) |
 
-**Step 3.3: Select Commands** — Select all, or at minimum: `shell`, `download`, `upload`, `screenshot`.
+**Step 3.3: Select Commands**, Select all, or at minimum: `shell`, `download`, `upload`, `screenshot`.
 
-**Step 3.4: Select C2 Profiles** — In the dropdown, select **http** and click **+ INCLUDE PROFILE**. Configure:
+**Step 3.4: Select C2 Profiles**, In the dropdown, select **http** and click **+ INCLUDE PROFILE**. Configure:
 
 | Field | Value |
 | ----- | ----- |
@@ -100,13 +100,13 @@ Navigate to **Create Payload** in the left sidebar. The wizard has five steps:
 | `headers` | Add row. KEY: `X-Request-ID`, VALUE: `<token from terraform output deployment_info>` |
 | `encrypted_exchange_check` | Leave enabled (default) |
 
-**Step 3.5: Build** — Click **Next**, name the payload (e.g. `apollo-training`), then **Create Payload**.
+**Step 3.5: Build**, Click **Next**, name the payload (e.g. `apollo-training`), then **Create Payload**.
 
 Wait 30-60 seconds. A popup notifies when done. Go to **Payloads** and click the green download icon.
 
 **Checkpoint:** Agent `.exe` downloaded.
 
-> **[GIF PLACEHOLDER]** — Screen recording of the Create Payload wizard from Step 1 (target OS) through Step 5 (Create Payload click), with the popup confirming build completion. ~30 seconds.
+> **[GIF PLACEHOLDER]:** Screen recording of the Create Payload wizard from Step 1 (target OS) through Step 5 (Create Payload click), with the popup confirming build completion. ~30 seconds.
 
 ---
 
@@ -128,11 +128,11 @@ Apollo agents are unobfuscated by default. To copy the binary to your host:
 
 </details>
 
-In the Mythic UI, click the **phone icon** (top nav) to open **Active Callbacks**. A new row should appear within ~10 seconds showing `WIN-OPERATOR`, the administrator user, and the private IP.
+In the Mythic UI, click the **phone icon** (top nav) to open **Active Callbacks**. A new row should appear within ~10 seconds showing `windows`, the administrator user, and the private IP.
 
 **Checkpoint:** Callback row appears in Active Callbacks.
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of the Mythic Active Callbacks table showing a fresh `WIN-OPERATOR` row, low-integrity (blue) callback ID button, and the private IP populated. The "first beacon" image.
+> **[IMAGE PLACEHOLDER]:** Screenshot of the Mythic Active Callbacks table showing a fresh `windows` row, low-integrity (blue) callback ID button, and the private IP populated. The "first beacon" image.
 
 ---
 
@@ -146,7 +146,7 @@ Issue a test command:
 shell whoami
 ```
 
-**Expected output:** `win-operator\administrator`
+**Expected output:** `windows\administrator`
 
 Verify redirector traffic on the redirector via SSH:
 
@@ -158,12 +158,12 @@ Look for regular GET/POST requests to `/cdn/media/stream/status` and `/cdn/media
 
 **Checkpoint:** C2 traffic flowing through redirector to Mythic.
 
-> **[GIF PLACEHOLDER]** — Split-pane terminal recording: Mythic UI on the left running `shell whoami`, redirector access log on the right showing the matching POST request to `/cdn/media/stream/update`. ~15 seconds. Demonstrates the full callback path.
+> **[GIF PLACEHOLDER]:** Split-pane terminal recording: Mythic UI on the left running `shell whoami`, redirector access log on the right showing the matching POST request to `/cdn/media/stream/update`. ~15 seconds. Demonstrates the full callback path.
 
 ---
 
 ## See Also
 
-- [[Apache-Redirector]] — redirector configuration and three-layer security model
-- [[Sliver-C2]], [[Havoc-C2]] — equivalent setups for the other C2 frameworks
-- [[Troubleshooting]] — when callbacks don't arrive
+- [[Redirector]], redirector configuration and three-layer security model
+- [[Sliver]], [[Havoc]], equivalent setups for the other C2 frameworks
+- [[Troubleshooting]], when callbacks don't arrive

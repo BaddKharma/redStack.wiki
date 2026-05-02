@@ -2,7 +2,7 @@
 
 # 💰 Cost Management
 
-> AWS billing for redStack, three scenarios, full breakdown. The recommended `terraform destroy` between sessions costs **~$5-9/mo** for typical 5-10 hr/wk study. The other extreme — leaving the lab running 24/7 — is **~$172/mo**.
+> AWS billing for redStack, three scenarios, full breakdown. The recommended `terraform destroy` between sessions costs **~$5-9/mo** for typical 5-10 hr/wk study. The other extreme, leaving the lab running 24/7, is **~$172/mo**.
 
 | At a glance |  |
 |--|--|
@@ -28,7 +28,7 @@ For 5-10 hr/wk study, the cheapest pattern is `terraform destroy` after each ses
 | --- | --- | --- | --- |
 | Linux `t3.medium` (Mythic, Havoc, Kali headless) | $0.0416/hr | 3 | $0.1248 |
 | Linux `t3.small` (Guacamole, Sliver, Redirector) | $0.0208/hr | 3 | $0.0624 |
-| Windows `t3.medium` (WIN-OPERATOR, license included) | $0.0608/hr | 1 | $0.0608 |
+| Windows `t3.medium` (windows, license included) | $0.0608/hr | 1 | $0.0608 |
 | **Total** | | | **~$0.25/hr** |
 
 > [!NOTE]
@@ -44,9 +44,9 @@ For 5-10 hr/wk study, the cheapest pattern is `terraform destroy` after each ses
 ### Tradeoffs
 
 - **First-time setup per redeploy is ~30-45 min** before the lab is ready: `terraform apply` (~10 min) + cloud-init (~5-10 min) + Windows initialization (up to ~15 min) + Havoc compile (~15-25 min, only on first deploy or full destroy/redeploy).
-- **DNS A records change** each redeploy in open mode — the redirector EIP is new each time. Update your registrar after every `apply`. Short TTL → minutes to propagate.
+- **DNS A records change** each redeploy in open mode, the redirector EIP is new each time. Update your registrar after every `apply`. Short TTL → minutes to propagate.
 - **Let's Encrypt rate limit** is 5 duplicate certs per week per registered domain. 2-3 sessions per week is fine. More frequent? Switch to a staging cert during testing, or use closed-environment self-signed.
-- **In-progress C2 state is destroyed** with the lab. Mythic callbacks, Sliver implants, Havoc demons, custom listeners — all gone. For training that's usually the point. For longer engagements, use the stop pattern below.
+- **In-progress C2 state is destroyed** with the lab. Mythic callbacks, Sliver implants, Havoc demons, custom listeners, all gone. For training that's usually the point. For longer engagements, use the stop pattern below.
 
 ---
 
@@ -75,7 +75,7 @@ The fixed $21/mo is roughly:
 | Elastic IPs | 2 × $0.005/hr × 730 hrs | ~$7/mo |
 | **Total** | | **~$203/mo** |
 
-Data transfer is excluded from all three scenarios — the first 100 GB/mo of outbound is free and light study use stays well under that.
+Data transfer is excluded from all three scenarios, the first 100 GB/mo of outbound is free and light study use stays well under that.
 
 > [!IMPORTANT]
 > **EBS volumes and Elastic IPs bill 24/7 even when instances are stopped.** Stopping pauses compute charges only. The only way to eliminate all charges is `terraform destroy`.
@@ -100,7 +100,7 @@ Should show all instances `terminated`. Then next session:
 terraform apply
 ```
 
-For open mode: update DNS A records to the new redirector EIP and re-run Certbot. See [[Apache-Redirector]].
+For open mode: update DNS A records to the new redirector EIP and re-run Certbot. See [[Redirector]].
 
 ### Stop instances (preserves state)
 
@@ -122,13 +122,13 @@ In priority order:
 
 1. **Default: `terraform destroy` after each session.** Cheapest by far.
 2. **Smaller instance types for short demos.** Mythic and Havoc can run on t3.small for low-load testing (memory pressure, but feasible).
-3. **Skip Kali if not using AD work.** Add `count = 0` lifecycle to `kali.tf` (advanced — not officially supported but trivial).
+3. **Skip Kali if not using AD work.** Add `count = 0` lifecycle to `kali.tf` (advanced, not officially supported but trivial).
 4. **Set a CloudWatch billing alarm** in the AWS Billing Console. Triggers an email if monthly charges exceed a threshold. Best safeguard against forgotten resources.
 
 ---
 
 ## See Also
 
-- **[[Deploy]]** — `terraform apply` walkthrough
-- **[[Lab-Inventory]]** — what gets created (and billed)
-- **[[Deployment-Modes]]** — open vs closed (closed mode skips Let's Encrypt cert volume churn)
+- **[[Deploy]]**, `terraform apply` walkthrough
+- **[[Lab-Inventory]]**, what gets created (and billed)
+- **[[Deployment-Modes]]**, open vs closed (closed mode skips Let's Encrypt cert volume churn)

@@ -1,4 +1,4 @@
-<!-- markdownlint-disable MD041 -->
+<!-- markdownlint-disable -->
 
 ### 🚀 Getting Started
 
@@ -19,19 +19,21 @@
 - [[SSH-Access]]
 - [[Cost-Management]]
 
-### 📡 C2 Frameworks
+### 📡 C2 Backends
 
-- [[Mythic-C2]]
-- [[Sliver-C2]]
-- [[Havoc-C2]]
+- [[Mythic]]
+- [[Sliver]]
+- [[Havoc]]
 
-### 🛠️ Operator Workstations
+### 🛠️ Workstations
 
-- [[Kali-Operator]]
+- [[Windows]]
+- [[Kali]]
 
 ### 🌍 Infrastructure
 
-- [[Apache-Redirector]]
+- [[Guacamole]]
+- [[Redirector]]
 - [[External-Targets]]
 
 ### 🆘 Help

@@ -9,7 +9,7 @@
 | At a glance |  |
 |--|--|
 | **Style** | Qt GUI client, evasion-focused C demons |
-| **Client access** | Guacamole > **Havoc C2 Desktop (VNC)** > XFCE > Katana client |
+| **Client access** | Guacamole > **Havoc Desktop (VNC)** > XFCE > Katana client |
 | **URI prefix** | `/edge/cache/assets/` (full path preserved on forward) |
 | **First-deploy build time** | 15-25 minutes (Go + Qt5) |
 | **Time to first beacon (after build)** | ~5 minutes |
@@ -26,7 +26,7 @@
 
 Unlike other C2 servers in the lab, Havoc is **not pre-built**. The Go compiler, Havoc source, and Qt5 client are compiled on first use.
 
-Connect via Guacamole > **Havoc C2 Server (SSH)**, then:
+Connect via Guacamole > **Havoc (SSH)**, then:
 
 ```bash
 ~/build_havoc.sh
@@ -42,7 +42,7 @@ When complete:
 
 **Checkpoint:** Build script finished with no errors.
 
-> **[GIF PLACEHOLDER]** — Time-lapse terminal recording of `~/build_havoc.sh` from start to "Build Complete" line. Compress the 15-25 min real time into ~30 seconds. Useful for setting expectations.
+> **[GIF PLACEHOLDER]:** Time-lapse terminal recording of `~/build_havoc.sh` from start to "Build Complete" line. Compress the 15-25 min real time into ~30 seconds. Useful for setting expectations.
 
 ---
 
@@ -75,7 +75,7 @@ The teamserver listens on port 40056 with the profile at `/opt/Havoc/profiles/de
 
 ## Step 3: Open the Desktop and Connect the Client
 
-In Guacamole, click **Havoc C2 Desktop (VNC)**.
+In Guacamole, click **Havoc Desktop (VNC)**.
 
 > [!NOTE]
 > Havoc has two separate Guacamole connections. The **SSH** one is terminal-only for service checks and logs. The **VNC** one opens the full XFCE4 desktop where the GUI client runs. The Havoc client can only be used from the VNC session.
@@ -98,7 +98,7 @@ havoc-client client
 
 **Checkpoint:** Havoc client connected to teamserver.
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of the Havoc Katana client connected and showing the empty Sessions tab, ready to receive demons. Top status bar should display "Connected to localhost".
+> **[IMAGE PLACEHOLDER]:** Screenshot of the Havoc Katana client connected and showing the empty Sessions tab, ready to receive demons. Top status bar should display "Connected to localhost".
 
 ---
 
@@ -130,7 +130,7 @@ The **Hosts** field is the callback address baked into the demon. **Uris** and *
 
 Click **Save**.
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of the Havoc listener creation dialog with all fields populated as in the table above. Useful as a "fill these fields exactly" reference.
+> **[IMAGE PLACEHOLDER]:** Screenshot of the Havoc listener creation dialog with all fields populated as in the table above. Useful as a "fill these fields exactly" reference.
 
 **Generate a Demon:**
 
@@ -159,7 +159,7 @@ Execute the demon. A new session should appear in the Havoc client within a few 
 
 **Checkpoint:** Havoc Demon calling back through redirector URI prefix `/edge/cache/assets/`.
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of the Havoc Sessions tab showing the freshly-arrived `WIN-OPERATOR` demon row with Arch, User, and Last beacon time populated. The "first beacon" image.
+> **[IMAGE PLACEHOLDER]:** Screenshot of the Havoc Sessions tab showing the freshly-arrived `windows` demon row with Arch, User, and Last beacon time populated. The "first beacon" image.
 
 ---
 
@@ -173,12 +173,12 @@ sudo /home/admin/test_redirector.sh
 
 All three entries under **Testing direct backend connectivity** should now show `OK`.
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of `test_redirector.sh` output with Mythic / Sliver / Havoc all showing `OK`. The "lab fully operational" milestone screenshot.
+> **[IMAGE PLACEHOLDER]:** Screenshot of `test_redirector.sh` output with Mythic / Sliver / Havoc all showing `OK`. The "lab fully operational" milestone screenshot.
 
 ---
 
 ## See Also
 
-- [[Apache-Redirector]] — redirector configuration and three-layer security model
-- [[Mythic-C2]], [[Sliver-C2]] — equivalent setups for the other C2 frameworks
-- [[Troubleshooting]] — when callbacks don't arrive
+- [[Redirector]], redirector configuration and three-layer security model
+- [[Mythic]], [[Sliver]], equivalent setups for the other C2 frameworks
+- [[Troubleshooting]], when callbacks don't arrive

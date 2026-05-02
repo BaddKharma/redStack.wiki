@@ -2,7 +2,7 @@
 
 # 🌐 External Target Environments (HTB / VL / PG)
 
-> Route traffic from the internal lab (Windows operator, Kali, C2 servers) to external CTF / training platforms — HackTheBox, VulnLab, Proving Grounds Pro Labs — through the redirector's OpenVPN tunnel.
+> Route traffic from the internal lab (Windows operator, Kali, C2 servers) to external CTF / training platforms, HackTheBox, VulnLab, Proving Grounds Pro Labs, through the redirector's OpenVPN tunnel.
 
 > [!NOTE]
 > **Closed-environment only.** The default redStack uses a public domain, trusted TLS, and htaccess scanner filtering. Only follow this page when connecting to an isolated platform via OpenVPN where targets cannot reach the public internet.
@@ -23,7 +23,7 @@
 flowchart TB
     subgraph TS["🏢 TeamServer VPC (10.50.0.0/16)"]
         direction TB
-        clients["mythic · sliver · havoc<br/>WIN-OPERATOR · kali"]
+        clients["mythic · sliver · havoc<br/>windows · kali"]
         guac["guacamole<br/>10.50.x.x<br/>wg0: 10.100.0.2/30<br/>① VPC route → guacamole ENI<br/>② MASQUERADE on wg0"]
         clients -->|ExtVPN-bound traffic<br/>10.10/13/129.0.0/16| guac
     end
@@ -53,7 +53,7 @@ AWS VPC peering only delivers packets whose destination falls inside one of the 
 
 WireGuard solves this with a Layer 3 encrypted tunnel between Guacamole (in the team server VPC) and the redirector (in the redirector VPC). Guacamole receives ExtVPN-bound packets via normal same-VPC routing, encapsulates them in WireGuard UDP frames, and ships them to the redirector over VPC peering. Because the WireGuard frames are addressed to the redirector's VPC IP (`10.60.x.x`), they pass peering cleanly. The ExtVPN target IP rides inside the encrypted payload.
 
-WireGuard configuration is fully automatic — Guacamole generates both keypairs at boot, writes its own config, and SSHes into the redirector to push the server config and start the service. No pre-deployment key generation required.
+WireGuard configuration is fully automatic, Guacamole generates both keypairs at boot, writes its own config, and SSHes into the redirector to push the server config and start the service. No pre-deployment key generation required.
 
 ---
 
@@ -93,14 +93,14 @@ external_vpn_cidrs = ["10.10.0.0/16", "10.13.0.0/16", "10.129.0.0/16"]
 
 Drop any `.ovpn` file into `~/vpn/` on the redirector. The service picks up whichever file is there.
 
-**Option A — Guacamole sidebar upload (browser only):**
+**Option A, Guacamole sidebar upload (browser only):**
 
-1. In Guacamole, open the **Apache Redirector (SSH)** connection.
+1. In Guacamole, open the **Redirector (SSH)** connection.
 2. Press `Ctrl+Alt+Shift` to open the sidebar.
 3. Click **Devices** > upload your `.ovpn` file (it lands in `~`).
 4. Move it: `mv ~/*.ovpn ~/vpn/`.
 
-**Option B — SCP from WIN-OPERATOR:**
+**Option B, SCP from windows:**
 
 ```bash
 scp lab.ovpn admin@<REDIR_PRIVATE_IP>:~/vpn/
@@ -113,7 +113,7 @@ scp lab.ovpn admin@<REDIR_PRIVATE_IP>:~/vpn/
 
 ## Step 4: Start the Tunnel
 
-SSH to the redirector from WIN-OPERATOR:
+SSH to the redirector from windows:
 
 ```bash
 ssh admin@<REDIR_PRIVATE_IP>
@@ -145,7 +145,7 @@ The service uses `--pull-filter ignore "redirect-gateway"` (critical: prevents t
 > [!NOTE]
 > The `ext-vpn` service fails to start if no `.ovpn` file exists in `~/vpn/`. If multiple files are present, it picks the first one alphabetically.
 
-> **[GIF PLACEHOLDER]** — Terminal recording of `sudo systemctl start ext-vpn`, then `journalctl -u ext-vpn -f` showing the OpenVPN handshake and final "Initialization Sequence Completed" line. ~20 seconds.
+> **[GIF PLACEHOLDER]:** Terminal recording of `sudo systemctl start ext-vpn`, then `journalctl -u ext-vpn -f` showing the OpenVPN handshake and final "Initialization Sequence Completed" line. ~20 seconds.
 
 ---
 
@@ -196,7 +196,7 @@ From any C2 server or Kali (via Guacamole SSH):
 ping 10.10.10.2
 ```
 
-> **[IMAGE PLACEHOLDER]** — Screenshot of a successful `ping` to an HTB target IP from the Windows operator workstation, demonstrating the routing path is live. Useful end-to-end validation image.
+> **[IMAGE PLACEHOLDER]:** Screenshot of a successful `ping` to an HTB target IP from the Windows operator workstation, demonstrating the routing path is live. Useful end-to-end validation image.
 
 ---
 
@@ -214,7 +214,7 @@ Stops OpenVPN and removes the `tun0` MASQUERADE rules. The `.ovpn` file is prese
 
 - **Only the configured CIDRs are routed.** Traffic to other destinations is unaffected. Add CIDRs to `external_vpn_cidrs` in tfvars if your platform uses different subnets.
 - **The `.ovpn` file persists across reboots.** The tunnel itself doesn't auto-start. Run `sudo systemctl start ext-vpn` after a reboot. WireGuard (`wg-quick@wg0`) is enabled at boot on both instances and comes up automatically.
-- **All internal machines can reach ExtVPN targets.** Routing is configured at the VPC level — Windows, all C2 servers, Kali, and Guacamole can all reach targets through the tunnel.
+- **All internal machines can reach ExtVPN targets.** Routing is configured at the VPC level, Windows, all C2 servers, Kali, and Guacamole can all reach targets through the tunnel.
 - **tun0 IP is dynamic.** It changes with each VPN reconnect. Agents baked with a stale `tun0` IP stop working after reconnect. Check after each reconnect and regenerate if the IP changed.
 - **Callback address choice.** Targets with internet access: use the public Elastic IP (stable, no regeneration). Targets isolated to the VPN: use the `tun0` IP with HTTP.
 
@@ -228,12 +228,12 @@ Kali sits in the same Teamserver VPC, so it inherits the routing. To use Kali fo
 2. From Kali (via Guacamole SSH): `ip route` should show the configured ExtVPN CIDRs routing through the Guacamole ENI.
 3. Tools that hit those targets just work: `nmap -p- 10.13.x.x`, `netexec smb 10.10.x.x`, etc.
 
-For Meterpreter / msf callbacks back into the lab in this mode, see [[Kali-Operator]] > Port Forwarding for Callbacks. The `ssh -R '*:port:host:port'` pattern publishes a listener on the redirector's `tun0` interface so external targets can reach a handler running on Kali.
+For Meterpreter / msf callbacks back into the lab in this mode, see [[Kali]] > Port Forwarding for Callbacks. The `ssh -R '*:port:host:port'` pattern publishes a listener on the redirector's `tun0` interface so external targets can reach a handler running on Kali.
 
 ---
 
 ## See Also
 
-- [[Apache-Redirector]] — redirector config and security layers
-- [[Kali-Operator]] — port forwarding workflows when callbacks come back through tun0
-- [[Troubleshooting]] — VPN-related diagnostics
+- [[Redirector]], redirector config and security layers
+- [[Kali]], port forwarding workflows when callbacks come back through tun0
+- [[Troubleshooting]], VPN-related diagnostics

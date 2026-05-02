@@ -15,7 +15,7 @@
 
 ## The 5-Minute Path
 
-Assumes you've done this before — IAM is set up, `aws configure` is done, the SSH key pair exists in AWS, and you've accepted the Kali Marketplace EULA.
+Assumes you've done this before, IAM is set up, `aws configure` is done, the SSH key pair exists in AWS, and you've accepted the Kali Marketplace EULA.
 
 ```bash
 git clone -b v0.3-dev https://github.com/BaddKharma/redStack.git
@@ -44,13 +44,13 @@ sudo certbot --apache -d yourdomain.tld
 
 Each C2 has its own walkthrough for first beacon:
 
-- **[[Mythic-C2]]** — UI-driven, HTTPS profile pre-installed. Web UI at `https://mythic:7443` from the Windows operator.
-- **[[Sliver-C2]]** — CLI-driven. SSH into the Sliver host and `sliver-client`.
-- **[[Havoc-C2]]** — Qt GUI client over Guacamole VNC. **First deploy only**: SSH to Havoc and run `~/build_havoc.sh` (~20 min compile).
+- **[[Mythic]]**, UI-driven, HTTPS profile pre-installed. Web UI at `https://mythic:7443` from the Windows operator.
+- **[[Sliver]]**, CLI-driven. SSH into the Sliver host and `sliver-client`.
+- **[[Havoc]]**, Qt GUI client over Guacamole VNC. **First deploy only**: SSH to Havoc and run `~/build_havoc.sh` (~20 min compile).
 
 Or work from Kali for AD enumeration:
 
-- **[[Kali-Operator]]** — Headless by default. `sudo install-kali-tools` after first SSH login pulls the curated 21-package AD/enum lineup.
+- **[[Kali]]**, Headless by default. `sudo install-kali-tools` after first SSH login pulls the curated 21-package AD/enum lineup.
 
 ---
 
@@ -74,13 +74,13 @@ Then follow **[[External-Targets]]** for the OpenVPN + WireGuard routing setup.
 terraform destroy -auto-approve
 ```
 
-Releases EIPs, terminates instances, removes VPCs. ~5 min. State is gone — for stop-vs-destroy tradeoffs see **[[Cost-Management]]**.
+Releases EIPs, terminates instances, removes VPCs. ~5 min. State is gone, for stop-vs-destroy tradeoffs see **[[Cost-Management]]**.
 
 ---
 
 ## See Also
 
-- **[[Prerequisites]]** — full first-time setup (IAM, CLI, SSH key, Marketplace)
-- **[[Deploy]]** — annotated walkthrough of `terraform apply`
-- **[[Verify]]** — confirm Guacamole, Windows, internal connectivity
-- **[[Troubleshooting]]** — when something doesn't come up cleanly
+- **[[Prerequisites]]**, full first-time setup (IAM, CLI, SSH key, Marketplace)
+- **[[Deploy]]**, annotated walkthrough of `terraform apply`
+- **[[Verify]]**, confirm Guacamole, Windows, internal connectivity
+- **[[Troubleshooting]]**, when something doesn't come up cleanly

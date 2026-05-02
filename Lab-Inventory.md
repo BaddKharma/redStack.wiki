@@ -2,17 +2,17 @@
 
 # 📋 Lab Inventory
 
-> Seven instances deployed by default. Two have public Elastic IPs (Guacamole portal + Apache redirector); everything else lives in private VPCs and is reached through Guacamole.
+> Seven instances deployed by default. Two have public Elastic IPs (Guacamole portal + redirector); everything else lives in private VPCs and is reached through Guacamole.
 
 | Hostname | Role | Public IP | Default access | Credentials source |
 | --- | --- | --- | --- | --- |
 | `guac` | Guacamole portal (web SSH/RDP/VNC) | Yes | `https://<guac-eip>/guacamole` | `terraform output deployment_info` |
-| `redirector` | Apache reverse proxy / C2 frontend | EIP exposes 80/443 only | Guacamole > Apache Redirector SSH (or `ssh -J` via guac) | `terraform output deployment_info` |
+| `redirector` | Apache reverse proxy / C2 frontend | EIP exposes 80/443 only | Guacamole > Redirector SSH (or `ssh -J` via guac) | `terraform output deployment_info` |
 | `mythic` | Mythic C2 server | No | Guacamole > Mythic SSH | `terraform output deployment_info` |
 | `sliver` | Sliver C2 server | No | Guacamole > Sliver SSH | `terraform output deployment_info` |
 | `havoc` | Havoc C2 server + desktop (VNC) | No | Guacamole > Havoc SSH or VNC | `terraform output deployment_info` |
-| `WIN-OPERATOR` | Windows Server 2022 operator workstation | No | Guacamole > Windows Operator (RDP) | AWS-decrypted, in `terraform output deployment_info` |
-| `kali` | Kali Linux operator (AD enum + attack toolset) | No | Guacamole > Kali Operator SSH (and XRDP if `gui` mode) | `terraform output deployment_info` |
+| `windows` | Windows Server 2022 operator workstation | No | Guacamole > Windows Operator (RDP) | AWS-decrypted, in `terraform output deployment_info` |
+| `kali` | Kali Linux operator (AD enum + attack toolset) | No | Guacamole > Kali SSH (and XRDP if `gui` mode) | `terraform output deployment_info` |
 
 **One command for everything:** `terraform output deployment_info` prints all IPs, the auto-generated lab password, the Windows Administrator password, and the C2 header token. Save it once after deploy.
 
@@ -27,7 +27,7 @@
 | `sliver` | t3.small | 2 | 2 GB | 25 GB | Single Go binary daemon |
 | `redirector` | t3.small | 2 | 2 GB | 20 GB | Plain Apache + iptables |
 | `guacamole` | t3.small | 2 | 2 GB | 20 GB | Postgres + Guacamole containers |
-| `WIN-OPERATOR` | t3.medium | 2 | 4 GB | 50 GB | Server 2022 + browser + tools |
+| `windows` | t3.medium | 2 | 4 GB | 50 GB | Server 2022 + browser + tools |
 | `kali` (headless) | t3.medium | 2 | 4 GB | 30 GB | Tools + headroom for hashcat / netexec |
 | `kali` (gui) | t3.large | 2 | 8 GB | 50 GB | XFCE + browser + GUI tools |
 
@@ -65,7 +65,7 @@ These are deliberate omissions. None are required.
 
 - **No S3 buckets, RDS, Lambda, or other services.** redStack is EC2-only.
 - **No IAM roles or instance profiles.** Operator credentials are passed via SSH key + lab password.
-- **No CloudWatch logs or alarms.** Local logs only on each host (`/var/log/user-data.log`, Apache logs, etc.). You can add a billing alarm in the AWS Billing Console if you want — see [[Cost-Management]].
+- **No CloudWatch logs or alarms.** Local logs only on each host (`/var/log/user-data.log`, Apache logs, etc.). You can add a billing alarm in the AWS Billing Console if you want, see [[Cost-Management]].
 - **No Route 53 records.** You point your domain via your registrar (open mode only). Closed mode uses the public IP directly.
 - **No SSH key pair.** You create this in [[Prerequisites]] before deploy; Terraform references it by name.
 
@@ -73,6 +73,6 @@ These are deliberate omissions. None are required.
 
 ## See Also
 
-- **[[Lab-Architecture]]** — topology diagram showing how these hosts connect
-- **[[SSH-Access]]** — access patterns for each host
-- **[[Cost-Management]]** — billing implications of the resources above
+- **[[Lab-Architecture]]**, topology diagram showing how these hosts connect
+- **[[SSH-Access]]**, access patterns for each host
+- **[[Cost-Management]]**, billing implications of the resources above
