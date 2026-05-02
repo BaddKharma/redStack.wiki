@@ -16,11 +16,11 @@ Follow these in order:
 
 | Step | Page                                                          | What you'll do                                                          |
 | ---- | ------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 1    | **[[Prerequisites|02.-Prerequisites]]**                                         | AWS account, IAM, CLI, SSH key, Kali Marketplace subscription           |
-| 2    | **[[Deploy|03.-Deploy]]**                                                | Configure tfvars, `terraform apply`, point DNS                          |
-| 3    | **[[Verify|04.-Verify]]**                                                | Access Guacamole, Windows, confirm internal connectivity                |
-| 4    | **[[Redirector|09.-Redirector]]**                                     | SSL certificate + connectivity test                                     |
-| 5    | One of: **[[Mythic|10.-Mythic]]** / **[[Sliver|11.-Sliver]]** / **[[Havoc|12.-Havoc]]** | Generate first agent, confirm callback through redirector            |
+| 1    | **[[Prerequisites\|02.-Prerequisites]]**                                         | AWS account, IAM, CLI, SSH key, Kali Marketplace subscription           |
+| 2    | **[[Deploy\|03.-Deploy]]**                                                | Configure tfvars, `terraform apply`, point DNS                          |
+| 3    | **[[Verify\|04.-Verify]]**                                                | Access Guacamole, Windows, confirm internal connectivity                |
+| 4    | **[[Redirector\|09.-Redirector]]**                                     | SSL certificate + connectivity test                                     |
+| 5    | One of: **[[Mythic\|10.-Mythic]]** / **[[Sliver\|11.-Sliver]]** / **[[Havoc\|12.-Havoc]]** | Generate first agent, confirm callback through redirector            |
 
 Total clock time: 45-90 minutes. The first deploy is the longest because Havoc compiles from source on first boot.
 
@@ -73,9 +73,9 @@ See **[[Lab Architecture|05.-Lab-Architecture]]** for the full diagram and traff
 
 | Framework | Style                                       | Web UI                          | First-beacon walkthrough |
 | --------- | ------------------------------------------- | ------------------------------- | ------------------------ |
-| Mythic    | Modular, multi-operator, web-driven         | Yes (port 7443 from Windows op) | **[[Mythic|10.-Mythic]]**        |
-| Sliver    | CLI console, BishopFox                      | No (CLI only)                   | **[[Sliver|11.-Sliver]]**        |
-| Havoc     | GUI client (Katana), C demons, evasion-focused | Qt client over Guacamole VNC | **[[Havoc|12.-Havoc]]**         |
+| Mythic    | Modular, multi-operator, web-driven         | Yes (port 7443 from Windows op) | **[[Mythic\|10.-Mythic]]**        |
+| Sliver    | CLI console, BishopFox                      | No (CLI only)                   | **[[Sliver\|11.-Sliver]]**        |
+| Havoc     | GUI client (Katana), C demons, evasion-focused | Qt client over Guacamole VNC | **[[Havoc\|12.-Havoc]]**         |
 
 All three sit behind the redirector with header validation and URI-prefix routing. See **[[Redirector|09.-Redirector]]** for the security model.
 
