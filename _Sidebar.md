@@ -1,41 +1,41 @@
 <!-- markdownlint-disable -->
 
-### 🚀 Getting Started
+**🚀 Getting Started**
 
 - [[Home]]
 - [[Quick-Start]]
 
-### 🔧 Deploy the Lab
+**🔧 Deploy the Lab**
 
 - [[Prerequisites]]
 - [[Deployment-Modes]]
 - [[Deploy]]
 - [[Verify]]
 
-### 🗺️ Reference
+**🗺️ Reference**
 
 - [[Lab-Architecture]]
 - [[Lab-Inventory]]
 - [[SSH-Access]]
 - [[Cost-Management]]
 
-### 📡 C2 Backends
+**📡 C2 Backends**
 
 - [[Mythic]]
 - [[Sliver]]
 - [[Havoc]]
 
-### 🛠️ Workstations
+**🛠️ Workstations**
 
 - [[Windows]]
 - [[Kali]]
 
-### 🌍 Infrastructure
+**🌍 Infrastructure**
 
 - [[Guacamole]]
 - [[Redirector]]
 - [[External-Targets]]
 
-### 🆘 Help
+**🆘 Help**
 
 - [[Troubleshooting]]
