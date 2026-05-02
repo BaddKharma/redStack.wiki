@@ -25,7 +25,7 @@
 <details open>
 <summary>
 
-## Considerations
+## • Considerations
 
 </summary>
 
@@ -93,7 +93,7 @@ This is configured in `terraform/setup_scripts/redirector_setup.sh` via differen
 <details open>
 <summary>
 
-## Configuration
+## • Configuration
 
 </summary>
 
@@ -248,7 +248,7 @@ Tradeoff: native Katana on your laptop has zero VNC latency (much smoother). But
 <details open>
 <summary>
 
-## Initial Beacon
+## • Initial Beacon
 
 </summary>
 
@@ -411,7 +411,7 @@ All three entries under **Testing direct backend connectivity** should show `OK`
 <details open>
 <summary>
 
-## Troubleshooting
+## • Troubleshooting
 
 </summary>
 
@@ -515,7 +515,7 @@ aws ec2 describe-security-groups --filters "Name=tag:Hostname,Values=havoc" --qu
 
 ---
 
-## See Also
+## • See Also
 
 - [[Mythic]], [[Sliver]] for the other C2 walkthroughs in this lab
 - [[Redirector]] for the security model that gates traffic before it reaches Havoc (and why Havoc's URI prefix is preserved instead of stripped)

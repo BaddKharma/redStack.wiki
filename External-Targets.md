@@ -17,7 +17,7 @@
 
 ---
 
-## How It Works
+## • How It Works
 
 ```mermaid
 flowchart TB
@@ -57,7 +57,7 @@ WireGuard configuration is fully automatic, Guacamole generates both keypairs at
 
 ---
 
-## Step 1: Configure tfvars
+## • Step 1: Configure tfvars
 
 Edit `terraform.tfvars`:
 
@@ -81,7 +81,7 @@ external_vpn_cidrs = ["10.10.0.0/16", "10.13.0.0/16", "10.129.0.0/16"]
 
 ---
 
-## Step 2: Deploy and Obtain Your .ovpn File
+## • Step 2: Deploy and Obtain Your .ovpn File
 
 1. Deploy with `terraform apply`.
 2. Wait for cloud-init on all instances (~5 minutes). Guacamole automatically configures the WireGuard tunnel during this window.
@@ -89,7 +89,7 @@ external_vpn_cidrs = ["10.10.0.0/16", "10.13.0.0/16", "10.129.0.0/16"]
 
 ---
 
-## Step 3: Get the .ovpn File to the Redirector
+## • Step 3: Get the .ovpn File to the Redirector
 
 Drop any `.ovpn` file into `~/vpn/` on the redirector. The service picks up whichever file is there.
 
@@ -111,7 +111,7 @@ scp lab.ovpn admin@<REDIR_PRIVATE_IP>:~/vpn/
 
 ---
 
-## Step 4: Start the Tunnel
+## • Step 4: Start the Tunnel
 
 SSH to the redirector from windows:
 
@@ -149,7 +149,7 @@ The service uses `--pull-filter ignore "redirect-gateway"` (critical: prevents t
 
 ---
 
-## Step 5: Get the tun0 IP for C2 Callbacks
+## • Step 5: Get the tun0 IP for C2 Callbacks
 
 The OpenVPN server assigns a dynamic IP to `tun0` at connect time. In a closed environment where target machines can only reach IPs on the VPN network (not the public internet), this `tun0` IP is what you use as the C2 callback address.
 
@@ -181,7 +181,7 @@ If the target has outbound internet access (most HTB standalone boxes and many P
 
 ---
 
-## Step 6: Verify Connectivity from Internal Machines
+## • Step 6: Verify Connectivity from Internal Machines
 
 From the Windows workstation:
 
@@ -200,7 +200,7 @@ ping 10.10.10.2
 
 ---
 
-## Step 7: Stop the VPN
+## • Step 7: Stop the VPN
 
 ```bash
 sudo systemctl stop ext-vpn
@@ -210,7 +210,7 @@ Stops OpenVPN and removes the `tun0` MASQUERADE rules. The `.ovpn` file is prese
 
 ---
 
-## Important Notes
+## • Important Notes
 
 - **Only the configured CIDRs are routed:** Traffic to other destinations is unaffected. Add CIDRs to `external_vpn_cidrs` in tfvars if your platform uses different subnets.
 - **The `.ovpn` file persists across reboots:** The tunnel itself doesn't auto-start. Run `sudo systemctl start ext-vpn` after a reboot. WireGuard (`wg-quick@wg0`) is enabled at boot on both instances and comes up automatically.
@@ -220,7 +220,7 @@ Stops OpenVPN and removes the `tun0` MASQUERADE rules. The `.ovpn` file is prese
 
 ---
 
-## Kali + ExtVPN Mode
+## • Kali + ExtVPN Mode
 
 Kali sits in the same Teamserver VPC, so it inherits the routing. To use Kali for AD enumeration / attack against an ExtVPN target:
 
@@ -232,7 +232,7 @@ For Meterpreter / msf callbacks back into the lab in this mode, see [[Kali]] > P
 
 ---
 
-## See Also
+## • See Also
 
 - [[Redirector]], redirector config and security layers
 - [[Kali]], port forwarding workflows when callbacks come back through tun0

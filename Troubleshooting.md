@@ -4,7 +4,7 @@ Reference for components misbehaving after deployment. Each section names a spec
 
 ---
 
-## Connectivity Checks
+## • Connectivity Checks
 
 ### - C2 Server Isolation
 
@@ -41,7 +41,7 @@ URI prefixes identify which C2 is receiving traffic:
 
 ---
 
-## Component Health Checks
+## • Component Health Checks
 
 ### - Mythic
 
@@ -137,7 +137,7 @@ Kali (SSH)      > admin@kali:~$
 
 ---
 
-## redirect.rules Download Fails
+## • redirect.rules Download Fails
 
 **Symptoms:** Apache fails to start. `apache2ctl -S` shows:
 
@@ -163,7 +163,7 @@ sudo apache2ctl configtest && sudo systemctl reload apache2
 
 ---
 
-## Mythic nginx SSL Certificate Missing
+## • Mythic nginx SSL Certificate Missing
 
 **Symptoms:** `mythic_nginx` container keeps restarting. Logs show:
 
@@ -194,7 +194,7 @@ sudo ./mythic-cli status
 
 ---
 
-## Guacamole Connections Not Auto-Created
+## • Guacamole Connections Not Auto-Created
 
 **Symptoms:** Some or all of the connections don't appear in Guacamole UI after deployment.
 
@@ -211,7 +211,7 @@ If missing, create them manually via the Guacamole UI under **Settings > Connect
 
 ---
 
-## Mythic Not Starting
+## • Mythic Not Starting
 
 **Symptoms:** `mythic-cli status` shows containers not running.
 
@@ -230,7 +230,7 @@ Common issues:
 
 ---
 
-## Sliver Not Installed
+## • Sliver Not Installed
 
 **Symptoms:** `sliver-server` command not found.
 
@@ -241,7 +241,7 @@ curl https://sliver.sh/install | sudo bash  # re-run the installer
 
 ---
 
-## Havoc Build Failed
+## • Havoc Build Failed
 
 **Symptoms:** Havoc teamserver binary not found or service fails to start.
 
@@ -259,7 +259,7 @@ sudo -E /usr/local/go/bin/go build -o teamserver .
 
 ---
 
-## Guacamole RDP Fails
+## • Guacamole RDP Fails
 
 **Symptoms:** Can't connect to Windows via Guacamole.
 
@@ -276,7 +276,7 @@ Common issues:
 
 ---
 
-## Agent Won't Callback
+## • Agent Won't Callback
 
 **Symptoms:** Agent executes but no callback in Mythic / Sliver / Havoc.
 
@@ -306,7 +306,7 @@ sudo /home/admin/test_redirector.sh
 
 ---
 
-## Terraform Errors
+## • Terraform Errors
 
 ### - `OptInRequired` on first apply
 
@@ -330,7 +330,7 @@ If at the limit, either delete unused VPCs or switch to the existing default VPC
 
 ---
 
-## Kali-Specific Issues
+## • Kali-Specific Issues
 
 These are mirrored on the [[Kali]] page where they sit alongside the workflow context. Quick reference:
 
@@ -344,7 +344,7 @@ See [[Kali]] for full detail on each.
 
 ---
 
-## See Also
+## • See Also
 
 - [[Redirector]], security layers, log review
 - [[Mythic]], [[Sliver]], [[Havoc]], per-C2 setup walkthroughs

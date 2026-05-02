@@ -18,7 +18,7 @@
 
 ---
 
-## Default Instance Sizing
+## • Default Instance Sizing
 
 | Host | Instance type | vCPU | RAM | Disk | Why this size |
 |------|---------------|------|-----|------|---------------|
@@ -35,7 +35,7 @@ All are tunable via tfvars (`mythic_instance_type`, `kali_instance_type`, etc.).
 
 ---
 
-## What Gets Created in AWS
+## • What Gets Created in AWS
 
 Beyond the seven instances, `terraform apply` creates ~50 AWS resources:
 
@@ -59,7 +59,7 @@ Beyond the seven instances, `terraform apply` creates ~50 AWS resources:
 
 ---
 
-## What Doesn't Get Created
+## • What Doesn't Get Created
 
 These are deliberate omissions. None are required.
 
@@ -71,7 +71,7 @@ These are deliberate omissions. None are required.
 
 ---
 
-## See Also
+## • See Also
 
 - **[[Lab-Architecture]]**, topology diagram showing how these hosts connect
 - **[[SSH-Access]]**, access patterns for each host

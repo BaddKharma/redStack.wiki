@@ -15,7 +15,7 @@
 
 ---
 
-## Step 1: Configure tfvars
+## • Step 1: Configure tfvars
 
 ```bash
 cp terraform.tfvars.example terraform.tfvars
@@ -87,7 +87,7 @@ tags = {
 
 ---
 
-## Step 2: Initialize Terraform
+## • Step 2: Initialize Terraform
 
 ```bash
 terraform init
@@ -107,7 +107,7 @@ Terraform has been successfully initialized!
 
 ---
 
-## Step 3: Review the Plan
+## • Step 3: Review the Plan
 
 ```bash
 terraform plan
@@ -126,7 +126,7 @@ Expected:
 
 ---
 
-## Step 4: Apply
+## • Step 4: Apply
 
 ```bash
 terraform apply
@@ -144,7 +144,7 @@ Apply complete! Resources: 50+ added, 0 changed, 0 destroyed.
 
 ---
 
-## Step 5: Capture Deployment Info
+## • Step 5: Capture Deployment Info
 
 There are two outputs:
 
@@ -166,7 +166,7 @@ terraform output deployment_info > ../deployment_info.txt
 
 ---
 
-## Step 6 (Open Mode Only): Point Domain to Redirector
+## • Step 6 (Open Mode Only): Point Domain to Redirector
 
 > [!NOTE]
 > **Closed environment:** skip this step. Proceed to [[Verify]].
@@ -194,7 +194,7 @@ The IP returned should match your redirector EIP. Once it resolves, proceed to [
 
 ---
 
-## What's Happening During Cloud-Init
+## • What's Happening During Cloud-Init
 
 After `terraform apply` finishes, instances are launched but provisioning continues for ~5-10 minutes:
 
@@ -213,13 +213,13 @@ After `terraform apply` finishes, instances are launched but provisioning contin
 
 ---
 
-## Next: [[Verify]]
+## • Next: [[Verify]]
 
 Confirm Guacamole is accessible, the Windows operator is reachable via RDP, and internal hostname resolution works across the lab.
 
 ---
 
-## See Also
+## • See Also
 
 - **[[Verify]]**, post-deploy checks before moving to C2 setup
 - **[[Redirector]]**, Certbot SSL cert + connectivity test (open mode)

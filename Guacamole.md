@@ -21,7 +21,7 @@
 <details open>
 <summary>
 
-## Considerations
+## • Considerations
 
 </summary>
 
@@ -54,7 +54,7 @@ Default `t3.small` (2 vCPU, 2 GB RAM) handles 1-2 concurrent operator sessions c
 <details open>
 <summary>
 
-## Configuration
+## • Configuration
 
 </summary>
 
@@ -120,7 +120,7 @@ This model means the Guacamole web UI itself never sees raw operator credentials
 <details open>
 <summary>
 
-## Initial Use
+## • Initial Use
 
 </summary>
 
@@ -161,7 +161,7 @@ Open the sidebar, click **Devices**. You'll see a virtual "GuacShare" drive that
 <details open>
 <summary>
 
-## Connection Reference
+## • Connection Reference
 
 </summary>
 
@@ -186,7 +186,7 @@ What each pre-registered connection does and when to use it.
 <details open>
 <summary>
 
-## Troubleshooting
+## • Troubleshooting
 
 </summary>
 
@@ -269,7 +269,7 @@ The lab password is stored in Terraform state and printed by `terraform output d
 
 ---
 
-## See Also
+## • See Also
 
 - **[[SSH-Access]]**, three ways to get a shell on internal hosts
 - **[[Verify]]**, confirms portal access during initial deployment

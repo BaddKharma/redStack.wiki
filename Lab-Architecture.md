@@ -13,7 +13,7 @@
 
 ---
 
-## Network Topology
+## • Network Topology
 
 ```mermaid
 flowchart TB
@@ -56,7 +56,7 @@ flowchart TB
 
 ---
 
-## C2 Callback Flow (Public Internet Mode)
+## • C2 Callback Flow (Public Internet Mode)
 
 A target on the internet runs an agent that calls back through the redirector. The redirector validates and forwards.
 
@@ -79,7 +79,7 @@ See **[[Redirector]]** for the security model in full detail.
 
 ---
 
-## Why Two VPCs?
+## • Why Two VPCs?
 
 The redirector is intentionally isolated in its own VPC to simulate the real-world architecture where C2 backends live on private infrastructure and only the redirector is exposed to the internet. This means:
 
@@ -89,7 +89,7 @@ The redirector is intentionally isolated in its own VPC to simulate the real-wor
 
 ---
 
-## Cross-Host DNS
+## • Cross-Host DNS
 
 Every Linux host has `/etc/hosts` entries for every other lab machine populated at deploy time:
 
@@ -109,7 +109,7 @@ This means you never type IPs from inside the lab. `ssh admin@mythic`, `ping kal
 
 ---
 
-## Default CIDRs and Why They Matter
+## • Default CIDRs and Why They Matter
 
 | Resource | Default CIDR | Where it lives |
 |----------|--------------|----------------|
@@ -121,7 +121,7 @@ Adjust if these collide with your home network or VPN. Both VPC CIDRs are fully 
 
 ---
 
-## Replay the Diagram with Your Actual IPs
+## • Replay the Diagram with Your Actual IPs
 
 ```bash
 terraform output network_architecture
@@ -131,7 +131,7 @@ The output is a populated version of the topology diagram with your real Elastic
 
 ---
 
-## See Also
+## • See Also
 
 - **[[Lab-Inventory]]**, host-by-host table of what's deployed
 - **[[Redirector]]**, the three-layer security model on the redirector

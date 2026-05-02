@@ -16,7 +16,7 @@
 
 ---
 
-## The Two-Mode SSH Model
+## • The Two-Mode SSH Model
 
 Two facts make the access pattern simple:
 
@@ -36,7 +36,7 @@ Practically, this means:
 
 ---
 
-## Three Ways to Get a Shell
+## • Three Ways to Get a Shell
 
 ### - 1. Guacamole Web Portal (easiest)
 
@@ -75,7 +75,7 @@ The hostname (`mythic`, `sliver`, etc.) is resolved on `guac` via `/etc/hosts`. 
 
 ---
 
-## From Inside the Lab
+## • From Inside the Lab
 
 From a shell already on `guac` (or any other lab Linux host), hostnames resolve directly:
 
@@ -99,7 +99,7 @@ scp ./payload.exe admin@havoc:/tmp/
 
 ---
 
-## SCP and File Transfer
+## • SCP and File Transfer
 
 Same pattern as SSH. From your host:
 
@@ -118,7 +118,7 @@ admin@guac:~$ scp ./localfile admin@mythic:/tmp/
 
 ---
 
-## Special Cases
+## • Special Cases
 
 ### - Kali
 
@@ -140,13 +140,13 @@ There is no SSH server on Windows. Access is RDP only, via Guacamole > **Windows
 
 ---
 
-## SSH Port Forwarding (Advanced)
+## • SSH Port Forwarding (Advanced)
 
 For tunneling Meterpreter / msf callbacks back through the redirector, see **[[Kali]] > Port Forwarding for Callbacks**. The redirector's sshd is configured with `GatewayPorts clientspecified` to support `ssh -R *:port:host:port` patterns from Kali.
 
 ---
 
-## See Also
+## • See Also
 
 - **[[Lab-Inventory]]**, host-by-host table
 - **[[Lab-Architecture]]**, topology of how hosts connect

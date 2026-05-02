@@ -12,7 +12,7 @@
 
 ---
 
-## Checklist
+## • Checklist
 
 - [ ] AWS account (a dedicated throwaway is strongly recommended)
 - [ ] AWS CLI installed and configured
@@ -24,7 +24,7 @@
 
 ---
 
-## Step 1: Clone the Repository and Install Tools
+## • Step 1: Clone the Repository and Install Tools
 
 ```bash
 git clone https://github.com/BaddKharma/redStack.git
@@ -55,7 +55,7 @@ cd redStack
 
 ---
 
-## Step 2: AWS IAM Permissions
+## • Step 2: AWS IAM Permissions
 
 redStack provisions EC2, VPC, security group, Elastic IP, network interface, and key pair resources. Your AWS credentials need permissions for all of these.
 
@@ -156,7 +156,7 @@ aws configure
 
 ---
 
-## Step 3: Verification Commands
+## • Step 3: Verification Commands
 
 ```bash
 # Check AWS access
@@ -179,7 +179,7 @@ curl -s ifconfig.me
 
 ---
 
-## Step 4: Create AWS SSH Key Pair
+## • Step 4: Create AWS SSH Key Pair
 
 > [!IMPORTANT]
 > Terraform does NOT create the SSH key pair. You create it manually first; Terraform references it by name.
@@ -217,7 +217,7 @@ aws ec2 describe-key-pairs --key-names rs-rsa-key
 
 ---
 
-## Step 5: Subscribe to the Kali Linux AMI
+## • Step 5: Subscribe to the Kali Linux AMI
 
 redStack provisions an official Kali Linux operator workstation alongside the C2 lab. Kali AMIs are publicly shared by the Kali project on AWS Marketplace at no charge, but AWS requires a one-time EULA acceptance per account.
 
@@ -237,13 +237,13 @@ You don't need to launch anything from the Marketplace UI, Terraform picks up th
 
 ---
 
-## You're Ready to Deploy
+## • You're Ready to Deploy
 
 Continue to **[[Deploy]]** for the `terraform apply` walkthrough, or jump to **[[Quick-Start]]** if you want the abbreviated path.
 
 ---
 
-## See Also
+## • See Also
 
 - **[[Deployment-Modes]]**, open vs closed environment decision point (affects which tfvars you set in [[Deploy]])
 - **[[Lab-Architecture]]**, what gets created in your account

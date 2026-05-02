@@ -25,7 +25,7 @@
 <details open>
 <summary>
 
-## Considerations
+## • Considerations
 
 </summary>
 
@@ -82,7 +82,7 @@ A `terraform destroy && apply` cycle wipes all of this. A `systemctl restart sli
 <details open>
 <summary>
 
-## Configuration
+## • Configuration
 
 </summary>
 
@@ -235,7 +235,7 @@ This survives a `terraform destroy && apply` cycle automatically (since destroy 
 <details open>
 <summary>
 
-## Initial Beacon
+## • Initial Beacon
 
 </summary>
 
@@ -360,7 +360,7 @@ Look for regular GET/POST requests to `/cloud/storage/objects/...`. If you see t
 <details open>
 <summary>
 
-## Troubleshooting
+## • Troubleshooting
 
 </summary>
 
@@ -481,7 +481,7 @@ aws ec2 describe-security-groups --filters "Name=tag:Hostname,Values=sliver" --q
 
 ---
 
-## See Also
+## • See Also
 
 - [[Mythic]], [[Havoc]] for the other C2 walkthroughs in this lab
 - [[Redirector]] for the security model that gates traffic before it reaches Sliver

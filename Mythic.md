@@ -26,7 +26,7 @@
 <details open>
 <summary>
 
-## Considerations
+## • Considerations
 
 </summary>
 
@@ -80,7 +80,7 @@ For longer engagements where you want to preserve callbacks across sessions, see
 <details open>
 <summary>
 
-## Configuration
+## • Configuration
 
 </summary>
 
@@ -190,7 +190,7 @@ Same applies for `mythic-cli` ops if you want to drive Mythic remotely instead o
 <details open>
 <summary>
 
-## Initial Beacon
+## • Initial Beacon
 
 </summary>
 
@@ -314,7 +314,7 @@ You should see regular GET/POST requests to `/cdn/media/stream/status` and `/cdn
 <details open>
 <summary>
 
-## Troubleshooting
+## • Troubleshooting
 
 </summary>
 
@@ -435,7 +435,7 @@ sudo ./mythic-cli start
 
 ---
 
-## See Also
+## • See Also
 
 - [[Sliver]], [[Havoc]] for the other C2 walkthroughs in this lab
 - [[Redirector]] for the security model that gates traffic before it reaches Mythic

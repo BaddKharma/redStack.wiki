@@ -21,7 +21,7 @@
 <details open>
 <summary>
 
-## Before You Deploy: AMI Subscription
+## • Before You Deploy: AMI Subscription
 
 </summary>
 
@@ -42,7 +42,7 @@ This is documented in the main README's **Part 0: Pre-Deployment Checklist** as 
 <details open>
 <summary>
 
-## Deployment Modes
+## • Deployment Modes
 
 </summary>
 
@@ -64,7 +64,7 @@ The Security Group always permits XRDP (3389) from the Guacamole SG regardless o
 <details open>
 <summary>
 
-## First SSH Login
+## • First SSH Login
 
 </summary>
 
@@ -87,7 +87,7 @@ After `terraform apply` finishes, the connection details appear in the Terraform
 <details open>
 <summary>
 
-## Installing the Curated Tool Lineup
+## • Installing the Curated Tool Lineup
 
 </summary>
 
@@ -125,7 +125,7 @@ If you need something not in the list (BloodHound CE GUI on the box, sqlmap, wir
 <details open>
 <summary>
 
-## Switching Headless → GUI Post-Deploy
+## • Switching Headless → GUI Post-Deploy
 
 </summary>
 
@@ -153,7 +153,7 @@ The MOTD banner updates after conversion to reflect GUI mode.
 <details open>
 <summary>
 
-## Port Forwarding for Callbacks
+## • Port Forwarding for Callbacks
 
 </summary>
 
@@ -240,7 +240,7 @@ If the redirector is in public internet mode and you genuinely need a non-HTTP c
 <details open>
 <summary>
 
-## Common Workflows
+## • Common Workflows
 
 </summary>
 
@@ -287,7 +287,7 @@ hashcat -m 18200 asreproasted.hash /usr/share/seclists/Passwords/Common-Credenti
 <details open>
 <summary>
 
-## Troubleshooting
+## • Troubleshooting
 
 </summary>
 
@@ -329,7 +329,7 @@ If port 3389 is not bound, check `/var/log/xrdp.log` and `/var/log/xrdp-sesman.l
 
 ---
 
-## See Also
+## • See Also
 
 - [[Redirector]], redirector internals, URI/header gating, SSL setup
 - [[Troubleshooting]], broader lab troubleshooting reference

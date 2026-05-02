@@ -13,7 +13,7 @@
 
 ---
 
-## The 5-Minute Path
+## • The 5-Minute Path
 
 Assumes you've done this before, IAM is set up, `aws configure` is done, the SSH key pair exists in AWS, and you've accepted the Kali Marketplace EULA.
 
@@ -40,7 +40,7 @@ sudo certbot --apache -d yourdomain.tld
 
 ---
 
-## Then Pick a C2
+## • Then Pick a C2
 
 Each C2 has its own walkthrough for first beacon:
 
@@ -54,7 +54,7 @@ Or work from Kali for AD enumeration:
 
 ---
 
-## Closed Environment (HTB / VL / PG)?
+## • Closed Environment (HTB / VL / PG)?
 
 Skip the domain step and the Certbot step. In `terraform.tfvars`:
 
@@ -68,7 +68,7 @@ Then follow **[[External-Targets]]** for the OpenVPN + WireGuard routing setup.
 
 ---
 
-## Cleanup
+## • Cleanup
 
 ```bash
 terraform destroy -auto-approve
@@ -78,7 +78,7 @@ Releases EIPs, terminates instances, removes VPCs. ~5 min. State is gone, for st
 
 ---
 
-## See Also
+## • See Also
 
 - **[[Prerequisites]]**, full first-time setup (IAM, CLI, SSH key, Marketplace)
 - **[[Deploy]]**, annotated walkthrough of `terraform apply`

@@ -21,7 +21,7 @@ terraform output deployment_info
 
 ---
 
-## Step 1: Access the Guacamole Portal
+## • Step 1: Access the Guacamole Portal
 
 ```
 https://<GUAC_PUBLIC_IP>/guacamole
@@ -55,7 +55,7 @@ All SSH connections use password auth (no key prompt) pre-configured with the au
 
 ---
 
-## Step 2: Access the Windows Operator
+## • Step 2: Access the Windows Operator
 
 In Guacamole, click **Windows (RDP)**. RDP connects automatically, wait 10-30 seconds for the desktop to load.
 
@@ -77,7 +77,7 @@ Verify the pre-installed tools are present:
 
 ---
 
-## Step 3: Verify Internal Connectivity
+## • Step 3: Verify Internal Connectivity
 
 From the Windows workstation, open PowerShell and ping each lab machine to confirm hostname resolution and network connectivity:
 
@@ -99,7 +99,7 @@ Expected: all hostnames resolve and respond.
 
 ---
 
-## Optional: Quick Sanity Check on Each C2 Host
+## • Optional: Quick Sanity Check on Each C2 Host
 
 Before diving into C2 setup, you can confirm each backend is healthy. These commands run on each Linux host, accessed via Guacamole SSH connections:
 
@@ -115,7 +115,7 @@ If anything looks off, [[Troubleshooting]] has the recipes for common failure mo
 
 ---
 
-## What's Next
+## • What's Next
 
 | Goal | Page |
 |------|------|

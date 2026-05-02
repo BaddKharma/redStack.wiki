@@ -25,7 +25,7 @@
 <details open>
 <summary>
 
-## Considerations
+## • Considerations
 
 </summary>
 
@@ -92,7 +92,7 @@ The Apache rewrite rules are different per backend to handle this. See `redirect
 <details open>
 <summary>
 
-## Configuration
+## • Configuration
 
 </summary>
 
@@ -287,7 +287,7 @@ Total: ~2-3 minutes after instance boot.
 <details open>
 <summary>
 
-## Initial Use
+## • Initial Use
 
 </summary>
 
@@ -428,7 +428,7 @@ You'll see regular GET/POST requests at the agent's `callback_interval`. The URI
 <details open>
 <summary>
 
-## Troubleshooting
+## • Troubleshooting
 
 </summary>
 
@@ -561,7 +561,7 @@ Not specifically a redirector issue but worth flagging: the Kali Marketplace acc
 
 ---
 
-## See Also
+## • See Also
 
 - [[Mythic]], [[Sliver]], [[Havoc]] for the backend listeners that the redirector forwards to
 - [[Lab-Architecture]] for how the redirector sits between internet targets and the C2 backends

@@ -22,7 +22,7 @@
 <details open>
 <summary>
 
-## Considerations
+## • Considerations
 
 </summary>
 
@@ -59,7 +59,7 @@ Disk is 50 GB by default to accommodate the Server 2022 base + tools + agent gen
 <details open>
 <summary>
 
-## Configuration
+## • Configuration
 
 </summary>
 
@@ -110,7 +110,7 @@ Empty by default; convention is to drop your scratch payloads, scripts, and note
 <details open>
 <summary>
 
-## Initial Use
+## • Initial Use
 
 </summary>
 
@@ -131,7 +131,7 @@ For Sliver and Havoc, the corresponding flows are in [[Sliver]] and [[Havoc]].
 <details open>
 <summary>
 
-## File Transfer Patterns
+## • File Transfer Patterns
 
 </summary>
 
@@ -151,7 +151,7 @@ The `scp` direction works because OpenSSH client is built into Windows Server 20
 <details open>
 <summary>
 
-## Troubleshooting
+## • Troubleshooting
 
 </summary>
 
@@ -230,7 +230,7 @@ Rename-Computer -NewName "windows" -Force -Restart
 
 ---
 
-## See Also
+## • See Also
 
 - **[[Mythic]]**, Mythic UI walkthrough (run from this Windows host)
 - **[[Sliver]]**, **[[Havoc]]**, C2 walkthroughs that involve transferring payloads to this box

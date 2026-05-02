@@ -18,7 +18,7 @@
 
 ---
 
-## Recommended: Destroy Between Sessions
+## • Recommended: Destroy Between Sessions
 
 For 5-10 hr/wk study, the cheapest pattern is `terraform destroy` after each session and `terraform apply` next time. You pay only for hours the lab actually runs. No idle EBS, no idle Elastic IPs, no licensed Windows volume sitting around.
 
@@ -50,7 +50,7 @@ For 5-10 hr/wk study, the cheapest pattern is `terraform destroy` after each ses
 
 ---
 
-## Alternative: Stop Between Sessions
+## • Alternative: Stop Between Sessions
 
 Faster to resume (~5-10 min boot vs ~30-45 min redeploy) and preserves all C2 state, at the cost of ~$21/mo of always-on storage and Elastic IPs.
 
@@ -66,7 +66,7 @@ The fixed $21/mo is roughly:
 
 ---
 
-## Reference: Always On
+## • Reference: Always On
 
 | Item | Calculation | Cost |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Data transfer is excluded from all three scenarios, the first 100 GB/mo of outbo
 
 ---
 
-## How to Run Each Pattern
+## • How to Run Each Pattern
 
 ### - Destroy after each session (recommended)
 
@@ -116,7 +116,7 @@ To resume: `aws ec2 start-instances --instance-ids ...` or via Console. Instance
 
 ---
 
-## Reducing Costs Further
+## • Reducing Costs Further
 
 In priority order:
 
@@ -127,7 +127,7 @@ In priority order:
 
 ---
 
-## See Also
+## • See Also
 
 - **[[Deploy]]**, `terraform apply` walkthrough
 - **[[Lab-Inventory]]**, what gets created (and billed)

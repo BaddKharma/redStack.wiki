@@ -11,7 +11,7 @@
 
 ---
 
-## The Two Modes
+## • The Two Modes
 
 | | **🌐 Open Environment** (default) | **🔐 Closed Environment** (HTB / VL / PG) |
 | --- | --- | --- |
@@ -25,7 +25,7 @@
 
 ---
 
-## Open Environment (Default)
+## • Open Environment (Default)
 
 The internet-facing public deployment. C2 callbacks come from real targets across the internet via DNS.
 
@@ -51,7 +51,7 @@ enable_redirector_htaccess_filtering = true   # default
 
 ---
 
-## Closed Environment (HTB / VulnLab / Proving Grounds)
+## • Closed Environment (HTB / VulnLab / Proving Grounds)
 
 Targets are inside an OpenVPN-only network. The redirector becomes your VPN gateway and the entire internal lab can reach the target subnets.
 
@@ -83,7 +83,7 @@ Full walkthrough: **[[External-Targets]]**.
 
 ---
 
-## Can I Switch Modes Later?
+## • Can I Switch Modes Later?
 
 Sort of, but it's not seamless:
 
@@ -94,7 +94,7 @@ In both directions, expect a full destroy/redeploy. Cheap (~30-45 min) but not i
 
 ---
 
-## Mixed Mode? (Advanced)
+## • Mixed Mode? (Advanced)
 
 You can run open mode but enable the OpenVPN tunnel only when needed by setting:
 
@@ -110,7 +110,7 @@ The downside: scanner blocking is enabled (`enable_redirector_htaccess_filtering
 
 ---
 
-## See Also
+## • See Also
 
 - **[[Deploy]]**, `terraform apply` walkthrough (mode-specific tfvar examples)
 - **[[Redirector]]**, Certbot step (open mode)
