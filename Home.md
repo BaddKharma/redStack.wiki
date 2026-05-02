@@ -52,10 +52,10 @@ All three sit behind the redirector with header validation and URI-prefix routin
 
 ---
 
-## 🛠️ Operator Workstations
+## 🛠️ Workstations
 
-- **Windows Operator**, Server 2022 with Mythic / Sliver / Havoc clients, Chromium, MobaXterm, 7-Zip pre-installed. Access via Guacamole RDP.
-- **[[Kali]]**, Headless or GUI Kali Linux with a curated 21-package AD enumeration + attack lineup behind a single command. SSH port forwarding documented for Meterpreter callbacks through the redirector.
+- **[[Windows]]:** Windows Server 2022 with Mythic / Sliver / Havoc clients, Chromium, MobaXterm, and 7-Zip pre-installed. Access via Guacamole RDP. Doubles as the host for the Mythic web UI (`https://mythic:7443`).
+- **[[Kali]]:** Headless or GUI Kali Linux with a curated 21-package AD enumeration + attack lineup behind a single command (`sudo install-kali-tools`). SSH port forwarding documented for Meterpreter callbacks through the redirector.
 
 ---
 
