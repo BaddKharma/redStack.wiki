@@ -4,7 +4,7 @@
 
 [[Home]] > Deploy
 
-> Walk through `terraform apply` end-to-end: configure tfvars, init, plan, apply, capture deployment info, and (open mode only) point DNS to the redirector. Assumes [[Prerequisites]] is complete.
+> Walk through `terraform apply` end-to-end: configure tfvars, init, plan, apply, capture deployment info, and (open mode only) point DNS to the redirector. Assumes [[Prerequisites|02-Prerequisites]] is complete.
 
 | At a glance |  |
 |--|--|
@@ -13,7 +13,7 @@
 | **Output** | `terraform output deployment_info` prints all IPs, passwords, and connection info |
 
 > [!CAUTION]
-> **EC2 instances bill 24/7 once running.** Forgetting a deployed lab is the #1 cause of unexpected AWS bills. The recommended pattern is `terraform destroy` after each session. See [[Cost-Management]] for the full breakdown.
+> **EC2 instances bill 24/7 once running.** Forgetting a deployed lab is the #1 cause of unexpected AWS bills. The recommended pattern is `terraform destroy` after each session. See [[Cost Management|17-Cost-Management]] for the full breakdown.
 
 ---
 
@@ -35,7 +35,7 @@ ssh_private_key_path = "./rs-rsa-key.pem"     # Path to your .pem file (decrypts
 
 ### - Pick your mode
 
-The choice affects three tfvars and a couple of post-deploy steps. See [[Deployment-Modes]] for the full decision matrix.
+The choice affects three tfvars and a couple of post-deploy steps. See [[Deployment Modes|07-Deployment-Modes]] for the full decision matrix.
 
 **Open environment** (default, public domain + Let's Encrypt):
 
@@ -43,7 +43,7 @@ The choice affects three tfvars and a couple of post-deploy steps. See [[Deploym
 redirector_domain = "c2.yourdomain.tld"
 ```
 
-You'll need to point your domain's A record at the redirector EIP after deploy, then run Certbot. See [[Redirector]] for the cert step.
+You'll need to point your domain's A record at the redirector EIP after deploy, then run Certbot. See [[Redirector|09-Redirector]] for the cert step.
 
 **Closed environment** (HTB / VL / PG over OpenVPN):
 
@@ -53,7 +53,7 @@ enable_external_vpn                  = true   # OpenVPN client + WireGuard tunne
 enable_redirector_htaccess_filtering = false  # disable scanner blocking
 ```
 
-Skip the DNS step. See [[External-Targets]] for the OpenVPN routing setup.
+Skip the DNS step. See [[External Targets|16-External-Targets]] for the OpenVPN routing setup.
 
 ### - Optional values worth knowing
 
@@ -171,7 +171,7 @@ terraform output deployment_info > ../deployment_info.txt
 ## • Step 6 (Open Mode Only): Point Domain to Redirector
 
 > [!NOTE]
-> **Closed environment:** skip this step. Proceed to [[Verify]].
+> **Closed environment:** skip this step. Proceed to [[Verify|04-Verify]].
 
 Get the redirector EIP from `deployment_info` (look under **APACHE REDIRECTOR**). Then create A records at your registrar / DNS provider:
 
@@ -190,7 +190,7 @@ dig +short yourdomain.tld     # Linux/macOS
 Resolve-DnsName yourdomain.tld # Windows PowerShell
 ```
 
-The IP returned should match your redirector EIP. Once it resolves, proceed to [[Redirector]] for Certbot.
+The IP returned should match your redirector EIP. Once it resolves, proceed to [[Redirector|09-Redirector]] for Certbot.
 
 **Checkpoint:** Domain pointed at redirector, DNS resolves correctly.
 
@@ -215,7 +215,7 @@ After `terraform apply` finishes, instances are launched but provisioning contin
 
 ---
 
-## • Next: [[Verify]]
+## • Next: [[Verify|04-Verify]]
 
 Confirm Guacamole is accessible, the Windows operator is reachable via RDP, and internal hostname resolution works across the lab.
 
@@ -223,12 +223,12 @@ Confirm Guacamole is accessible, the Windows operator is reachable via RDP, and 
 
 ## • See Also
 
-- **[[Verify]]**, post-deploy checks before moving to C2 setup
-- **[[Redirector]]**, Certbot SSL cert + connectivity test (open mode)
-- **[[External-Targets]]**, OpenVPN routing setup (closed mode)
-- **[[Troubleshooting]]**, when an instance doesn't come up cleanly
-- **[[Cost-Management]]**, destroy vs stop tradeoffs after this session
+- **[[Verify|04-Verify]]**, post-deploy checks before moving to C2 setup
+- **[[Redirector|09-Redirector]]**, Certbot SSL cert + connectivity test (open mode)
+- **[[External Targets|16-External-Targets]]**, OpenVPN routing setup (closed mode)
+- **[[Troubleshooting|18-Troubleshooting]]**, when an instance doesn't come up cleanly
+- **[[Cost Management|17-Cost-Management]]**, destroy vs stop tradeoffs after this session
 
 ---
 
-← **Previous:** [[Prerequisites]] | **Next:** [[Verify]] →
+← **Previous:** [[Prerequisites|02-Prerequisites]] | **Next:** [[Verify|04-Verify]] →

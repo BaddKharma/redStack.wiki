@@ -333,6 +333,6 @@ If port 3389 is not bound, check `/var/log/xrdp.log` and `/var/log/xrdp-sesman.l
 
 ## • See Also
 
-- [[Redirector]], redirector internals, URI/header gating, SSL setup
-- [[Troubleshooting]], broader lab troubleshooting reference
-- [[External-Targets]], HTB / VulnLab / Proving Grounds OpenVPN setup
+- [[Redirector|09-Redirector]], redirector internals, URI/header gating, SSL setup
+- [[Troubleshooting|18-Troubleshooting]], broader lab troubleshooting reference
+- [[External Targets|16-External-Targets]], HTB / VulnLab / Proving Grounds OpenVPN setup

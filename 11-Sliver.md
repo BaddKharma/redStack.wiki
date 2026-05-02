@@ -241,7 +241,7 @@ This survives a `terraform destroy && apply` cycle automatically (since destroy 
 
 </summary>
 
-The walkthrough to confirm Sliver is wired correctly. Assumes [[Verify]] is complete and the [[Redirector]] cert step is done (open mode).
+The walkthrough to confirm Sliver is wired correctly. Assumes [[Verify|04-Verify]] is complete and the [[Redirector|09-Redirector]] cert step is done (open mode).
 
 ### - Step 1: Access the Sliver Host
 
@@ -353,7 +353,7 @@ Look for regular GET/POST requests to `/cloud/storage/objects/...`. If you see t
 
 > **[GIF PLACEHOLDER]:** Split-pane recording, Sliver console on the left running `whoami` and `pwd`, redirector log on the right showing matching POST entries.
 
-**Checkpoint:** Lab is fully operational for Sliver. Move to [[Mythic]] or [[Havoc]] for the other C2 walkthroughs, or [[Kali]] for AD enum / attack tooling.
+**Checkpoint:** Lab is fully operational for Sliver. Move to [[Mythic|10-Mythic]] or [[Havoc|12-Havoc]] for the other C2 walkthroughs, or [[Kali|14-Kali]] for AD enum / attack tooling.
 
 </details>
 
@@ -418,7 +418,7 @@ In order:
 4. **C2 profile baked the right header:** Compare the `X-Request-ID` value in `redstack-c2-profile.json` against `terraform output deployment_info`. If they don't match, re-generate the profile.
 5. **Defender on Windows:** Check Event Viewer for Defender quarantine. Implant never executes if quarantined.
 
-See [[Troubleshooting]] > Agent Won't Callback for the full checklist applying to all C2s.
+See [[Troubleshooting|18-Troubleshooting]] > Agent Won't Callback for the full checklist applying to all C2s.
 
 ### - "Operator config has no permissions" on connect
 
@@ -469,7 +469,7 @@ sudo systemctl start sliver
 # All sessions/listeners/operators are gone but the daemon comes up clean
 ```
 
-For prod-like state preservation, see [[Cost-Management]] > Stop Between Sessions.
+For prod-like state preservation, see [[Cost Management|17-Cost-Management]] > Stop Between Sessions.
 
 ### - Multiplexer port 31337 reachable from outside the VPC
 
@@ -485,12 +485,12 @@ aws ec2 describe-security-groups --filters "Name=tag:Hostname,Values=sliver" --q
 
 ## • See Also
 
-- [[Mythic]], [[Havoc]] for the other C2 walkthroughs in this lab
-- [[Redirector]] for the security model that gates traffic before it reaches Sliver
-- [[Lab-Architecture]] for how Sliver sits in the topology
-- [[Windows]] for the operator workstation that executes the generated implant
-- [[Troubleshooting]] for broader lab issues
+- [[Mythic|10-Mythic]], [[Havoc|12-Havoc]] for the other C2 walkthroughs in this lab
+- [[Redirector|09-Redirector]] for the security model that gates traffic before it reaches Sliver
+- [[Lab Architecture|05-Lab-Architecture]] for how Sliver sits in the topology
+- [[Windows|13-Windows]] for the operator workstation that executes the generated implant
+- [[Troubleshooting|18-Troubleshooting]] for broader lab issues
 
 ---
 
-← **Previous:** [[Redirector]]
+← **Previous:** [[Redirector|09-Redirector]]

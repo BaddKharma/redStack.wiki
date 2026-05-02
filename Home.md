@@ -16,19 +16,19 @@ Follow these in order:
 
 | Step | Page                                                          | What you'll do                                                          |
 | ---- | ------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 1    | **[[Prerequisites]]**                                         | AWS account, IAM, CLI, SSH key, Kali Marketplace subscription           |
-| 2    | **[[Deploy]]**                                                | Configure tfvars, `terraform apply`, point DNS                          |
-| 3    | **[[Verify]]**                                                | Access Guacamole, Windows, confirm internal connectivity                |
-| 4    | **[[Redirector]]**                                     | SSL certificate + connectivity test                                     |
-| 5    | One of: **[[Mythic]]** / **[[Sliver]]** / **[[Havoc]]** | Generate first agent, confirm callback through redirector            |
+| 1    | **[[Prerequisites|02-Prerequisites]]**                                         | AWS account, IAM, CLI, SSH key, Kali Marketplace subscription           |
+| 2    | **[[Deploy|03-Deploy]]**                                                | Configure tfvars, `terraform apply`, point DNS                          |
+| 3    | **[[Verify|04-Verify]]**                                                | Access Guacamole, Windows, confirm internal connectivity                |
+| 4    | **[[Redirector|09-Redirector]]**                                     | SSL certificate + connectivity test                                     |
+| 5    | One of: **[[Mythic|10-Mythic]]** / **[[Sliver|11-Sliver]]** / **[[Havoc|12-Havoc]]** | Generate first agent, confirm callback through redirector            |
 
 Total clock time: 45-90 minutes. The first deploy is the longest because Havoc compiles from source on first boot.
 
 > [!TIP]
-> Returning operator who's done this before? Skip to **[[Quick-Start]]** for the abbreviated path.
+> Returning operator who's done this before? Skip to **[[Quick Start|01-Quick-Start]]** for the abbreviated path.
 
 > [!NOTE]
-> **After your first beacon:** explore [[Kali]] for AD enumeration tooling, [[External-Targets]] for HTB / VulnLab / Proving Grounds routing, and [[Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting]].
+> **After your first beacon:** explore [[Kali|14-Kali]] for AD enumeration tooling, [[External Targets|16-External-Targets]] for HTB / VulnLab / Proving Grounds routing, and [[Cost Management|17-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|18-Troubleshooting]].
 
 ---
 
@@ -65,7 +65,7 @@ Total clock time: 45-90 minutes. The first deploy is the longest because Havoc c
 
 **Two VPCs, peered.** The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable through Guacamole.
 
-See **[[Lab-Architecture]]** for the full diagram and traffic flow, **[[Lab-Inventory]]** for the host-by-host table, and **[[Deployment-Modes]]** for choosing between public-internet mode (Let's Encrypt + domain) and closed-environment mode (HTB / VulnLab / Proving Grounds via OpenVPN).
+See **[[Lab Architecture|05-Lab-Architecture]]** for the full diagram and traffic flow, **[[Lab Inventory|06-Lab-Inventory]]** for the host-by-host table, and **[[Deployment Modes|07-Deployment-Modes]]** for choosing between public-internet mode (Let's Encrypt + domain) and closed-environment mode (HTB / VulnLab / Proving Grounds via OpenVPN).
 
 ---
 
@@ -73,36 +73,36 @@ See **[[Lab-Architecture]]** for the full diagram and traffic flow, **[[Lab-Inve
 
 | Framework | Style                                       | Web UI                          | First-beacon walkthrough |
 | --------- | ------------------------------------------- | ------------------------------- | ------------------------ |
-| Mythic    | Modular, multi-operator, web-driven         | Yes (port 7443 from Windows op) | **[[Mythic]]**        |
-| Sliver    | CLI console, BishopFox                      | No (CLI only)                   | **[[Sliver]]**        |
-| Havoc     | GUI client (Katana), C demons, evasion-focused | Qt client over Guacamole VNC | **[[Havoc]]**         |
+| Mythic    | Modular, multi-operator, web-driven         | Yes (port 7443 from Windows op) | **[[Mythic|10-Mythic]]**        |
+| Sliver    | CLI console, BishopFox                      | No (CLI only)                   | **[[Sliver|11-Sliver]]**        |
+| Havoc     | GUI client (Katana), C demons, evasion-focused | Qt client over Guacamole VNC | **[[Havoc|12-Havoc]]**         |
 
-All three sit behind the redirector with header validation and URI-prefix routing. See **[[Redirector]]** for the security model.
+All three sit behind the redirector with header validation and URI-prefix routing. See **[[Redirector|09-Redirector]]** for the security model.
 
 ---
 
 ## 🛠️ Workstations
 
-- **[[Windows]]:** Windows Server 2022 staging workstation. Pre-installed with Chromium, VS Code, MobaXterm (SSH bookmarks for every lab Linux host), and 7-Zip. Central operator hub for browsing the Mythic UI, shuttling payloads between hosts, and running Windows-side tooling. Access via Guacamole RDP.
-- **[[Kali]]:** Headless or GUI Kali Linux with a curated 21-package AD enumeration + attack lineup behind a single command (`sudo install-kali-tools`). SSH port forwarding documented for Meterpreter callbacks through the redirector.
+- **[[Windows|13-Windows]]:** Windows Server 2022 staging workstation. Pre-installed with Chromium, VS Code, MobaXterm (SSH bookmarks for every lab Linux host), and 7-Zip. Central operator hub for browsing the Mythic UI, shuttling payloads between hosts, and running Windows-side tooling. Access via Guacamole RDP.
+- **[[Kali|14-Kali]]:** Headless or GUI Kali Linux with a curated 21-package AD enumeration + attack lineup behind a single command (`sudo install-kali-tools`). SSH port forwarding documented for Meterpreter callbacks through the redirector.
 
 ---
 
 ## 🌐 External Target Environments
 
-If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the target network. See **[[External-Targets]]**.
+If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the target network. See **[[External Targets|16-External-Targets]]**.
 
 ---
 
 ## 🆘 When Something Breaks
 
-**[[Troubleshooting]]**, connectivity checks, component health, fixes for the failure modes that actually come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
+**[[Troubleshooting|18-Troubleshooting]]**, connectivity checks, component health, fixes for the failure modes that actually come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
 
 ---
 
 ## 💰 Cost Management
 
-The default deploy is roughly **$0.21/hour** of compute. With `terraform destroy` between sessions, expected monthly cost lands around **$5-9/month** for typical 5-10 hr/week study cadence. See **[[Cost-Management]]** for the full breakdown and stop-vs-destroy tradeoffs.
+The default deploy is roughly **$0.21/hour** of compute. With `terraform destroy` between sessions, expected monthly cost lands around **$5-9/month** for typical 5-10 hr/week study cadence. See **[[Cost Management|17-Cost-Management]]** for the full breakdown and stop-vs-destroy tradeoffs.
 
 ---
 

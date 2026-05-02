@@ -53,7 +53,7 @@ The redirector behaves differently based on `redirector_domain` and `enable_exte
 | `redirect.rules` | Loaded and active | Loaded but bypassed by OpenVPN tunnel traffic |
 | Operator workflow | DNS A record > Certbot > done | `.ovpn` file > `systemctl start ext-vpn` |
 
-See [[Deployment-Modes]] for the full decision matrix and [[External-Targets]] for the closed-mode walkthrough.
+See [[Deployment Modes|07-Deployment-Modes]] for the full decision matrix and [[External Targets|16-External-Targets]] for the closed-mode walkthrough.
 
 ### - Sizing tradeoffs
 
@@ -265,7 +265,7 @@ Configured in `/etc/ssh/sshd_config`:
 GatewayPorts clientspecified
 ```
 
-This enables `ssh -R '*:port:host:port' admin@redirector` workflows where Kali publishes a listener on the redirector's tun0 interface for receiving Meterpreter / msf callbacks from external CTF targets. See [[Kali]] > Port Forwarding for Callbacks for the full pattern.
+This enables `ssh -R '*:port:host:port' admin@redirector` workflows where Kali publishes a listener on the redirector's tun0 interface for receiving Meterpreter / msf callbacks from external CTF targets. See [[Kali|14-Kali]] > Port Forwarding for Callbacks for the full pattern.
 
 `clientspecified` means non-localhost binds are opt-in per command (must use `*:port` or `<bind>:port` in the `-R` flag). Without it, all `ssh -R` listeners would silently bind to 127.0.0.1 only.
 
@@ -293,7 +293,7 @@ Total: ~2-3 minutes after instance boot.
 
 </summary>
 
-The walkthrough to confirm the redirector is wired correctly. Assumes [[Verify]] is complete.
+The walkthrough to confirm the redirector is wired correctly. Assumes [[Verify|04-Verify]] is complete.
 
 ### - Step 1: Obtain SSL Certificate (Open Mode Only)
 
@@ -352,7 +352,7 @@ Expected output sections:
 ```
 
 > [!NOTE]
-> **Sliver and Havoc show FAILED initially** because their listeners aren't started yet. Mythic shows OK because its HTTP port is reachable (the Docker stack is up; Mythic's HTTP profile is running). Re-run this script after completing [[Sliver]] and [[Havoc]] walkthroughs to see all three show OK.
+> **Sliver and Havoc show FAILED initially** because their listeners aren't started yet. Mythic shows OK because its HTTP port is reachable (the Docker stack is up; Mythic's HTTP profile is running). Re-run this script after completing [[Sliver|11-Sliver]] and [[Havoc|12-Havoc]] walkthroughs to see all three show OK.
 
 > **[IMAGE PLACEHOLDER]:** Browser screenshot of the CloudEdge CDN decoy page served at `https://<redirector-domain>/`. Shows what an unauthorized visitor sees.
 
@@ -413,7 +413,7 @@ curl -sk -A "Nmap NSE" https://$HOST/
 
 ### - Step 5: Tail the Logs During a Real Callback
 
-Once you complete a C2 walkthrough ([[Mythic]] / [[Sliver]] / [[Havoc]]) and an agent is calling back, watch the redirector ssl-access log to see live C2 traffic:
+Once you complete a C2 walkthrough ([[Mythic|10-Mythic]] / [[Sliver|11-Sliver]] / [[Havoc|12-Havoc]]) and an agent is calling back, watch the redirector ssl-access log to see live C2 traffic:
 
 ```bash
 sudo tail -f /var/log/apache2/redirector-ssl-access.log
@@ -524,7 +524,7 @@ echo "GatewayPorts clientspecified" | sudo tee -a /etc/ssh/sshd_config
 sudo systemctl reload sshd
 ```
 
-See [[Kali]] for the full callback workflow.
+See [[Kali|14-Kali]] for the full callback workflow.
 
 ### - Apache logs are growing too fast
 
@@ -565,12 +565,12 @@ Not specifically a redirector issue but worth flagging: the Kali Marketplace acc
 
 ## • See Also
 
-- [[Mythic]], [[Sliver]], [[Havoc]] for the backend listeners that the redirector forwards to
-- [[Lab-Architecture]] for how the redirector sits between internet targets and the C2 backends
-- [[External-Targets]] for the closed-mode workflow (OpenVPN + WireGuard)
-- [[Kali]] for SSH port forwarding patterns through the redirector
-- [[Troubleshooting]] for broader lab issues
+- [[Mythic|10-Mythic]], [[Sliver|11-Sliver]], [[Havoc|12-Havoc]] for the backend listeners that the redirector forwards to
+- [[Lab Architecture|05-Lab-Architecture]] for how the redirector sits between internet targets and the C2 backends
+- [[External Targets|16-External-Targets]] for the closed-mode workflow (OpenVPN + WireGuard)
+- [[Kali|14-Kali]] for SSH port forwarding patterns through the redirector
+- [[Troubleshooting|18-Troubleshooting]] for broader lab issues
 
 ---
 
-← **Previous:** [[Verify]] | **Next:** [[Mythic]], [[Sliver]], or [[Havoc]] →
+← **Previous:** [[Verify|04-Verify]] | **Next:** [[Mythic|10-Mythic]], [[Sliver|11-Sliver]], or [[Havoc|12-Havoc]] →
