@@ -17,43 +17,49 @@
 
 ## • Network Topology
 
-```mermaid
-flowchart TB
-    op(["👤 Operator<br/>browser + MobaXterm"])
+```text
++----------------------------------------------------------------------+
+|                    redStack Network Architecture                     |
++----------------------------------------------------------------------+
 
-    subgraph TS["🏢 TeamServer VPC (10.50.0.0/16)"]
-        direction TB
-        guac["guacamole<br/>10.50.x.x + Public EIP<br/>HTTPS :443  ·  SSH :22"]
-        clients[/"Guacamole-managed sessions<br/>RDP · SSH · VNC · XRDP"/]
-        guac -.-> clients
-        win["windows<br/>(Windows)"]
-        kali["kali<br/>(Linux)"]
-        mythic["mythic"]
-        sliver["sliver"]
-        havoc["havoc"]
-        clients --> win
-        clients --> kali
-        clients --> mythic
-        clients --> sliver
-        clients --> havoc
-    end
-
-    subgraph RD["🌍 Redirector VPC (10.60.0.0/16)"]
-        redir["redirector<br/>10.60.x.x + Public EIP<br/>Apache :80/:443<br/>header + URI validation"]
-    end
-
-    op -->|HTTPS| guac
-    TS <-->|VPC Peering<br/>C2 callbacks via Apache proxy| RD
-    redir <-->|public internet| internet["🌐 Internet<br/>(C2 callbacks from targets)"]
-
-    style guac fill:#1a3a5a,stroke:#6bb6ff,color:#fff
-    style redir fill:#5a3a1a,stroke:#ffb86b,color:#fff
-    style win fill:#3a3a5a,stroke:#9b9bff,color:#fff
-    style kali fill:#1a3a1a,stroke:#6bcf6b,color:#fff
-    style mythic fill:#2a4a4a,stroke:#6bdada,color:#fff
-    style sliver fill:#2a4a4a,stroke:#6bdada,color:#fff
-    style havoc fill:#2a4a4a,stroke:#6bdada,color:#fff
-    style internet fill:#4a4a4a,stroke:#aaa,color:#fff
+                          [ Operator ]
+                       Browser / MobaXterm
+                              |
+                   HTTPS :443  |  SSH (key)
+                              |
++-----------------------------+----------------------------------+
+|             TeamServer VPC (10.50.0.0/16)                      |
+|   +--------------------------------------------------------+   |
+|   | guacamole                Elastic IP: <Public IP>       |   |
+|   | 10.50.x.x                                              |   |
+|   +--+----+----+-----+----+----+----------------------------+   |
+|      |    |    |     |    |    |   Guacamole-managed sessions   |
+|     SSH  SSH  SSH   RDP  SSH                                    |
+|      v    v    v     v    v                                     |
+|  +------++------++------++--------++------+                     |
+|  |mythic||sliver||havoc ||windows ||kali  |                     |
+|  +------++------++------++--------++------+                     |
+|                ( no public IPs )                                |
++-----------------------------+----------------------------------+
+                              |
+              VPC Peering: 10.50.0.0/16 <-> 10.60.0.0/16
+              C2 callbacks: Apache proxy -> teamservers
+                              |
++-----------------------------+----------------------------------+
+|             Redirector VPC (10.60.0.0/16)                      |
+|   +--------------------------------------------------------+   |
+|   | redirector              Elastic IP: <Public IP>        |   |
+|   | 10.60.x.x                                              |   |
+|   | Apache :80/:443  (X-Request-ID + URI validation)       |   |
+|   | Decoy page served to unvalidated requests              |   |
+|   +--------------------------------------------------------+   |
++-----------------------------+----------------------------------+
+                              ^
+                              |
+                       public internet / cloud DNS
+                              |
+                              v
+                   [ Targets / Implants ]
 ```
 
 ---
@@ -62,17 +68,40 @@ flowchart TB
 
 A target on the internet runs an agent that calls back through the redirector. The redirector validates and forwards.
 
-```mermaid
-sequenceDiagram
-    participant Target as 🎯 Target / implant
-    participant Redirector as 🛡️ Redirector<br/>(public EIP)
-    participant Backend as 📡 Mythic / Sliver / Havoc<br/>(internal only)
+```text
+[ target / implant ]
+        |
+        |  HTTPS POST yourdomain.tld/cdn/media/stream/update
+        |  X-Request-ID: <valid token>
+        v
++--------------------------------------+
+|             Redirector              |
+|   1. redirect.rules check           |
+|      (scanner / IP block)           |
+|   2. X-Request-ID header validation |
+|   3. URI prefix routing             |
++------------------+------------------+
+                   |
+                   |  forward over VPC peering
+                   |  (prefix stripped: Mythic / Sliver)
+                   |  (prefix preserved: Havoc)
+                   v
++--------------------------------------+
+|     mythic / sliver / havoc         |
+|         ( no public IP )            |
++------------------+------------------+
+                   |
+                   |  response
+                   v
+              Redirector
+                   |
+                   v
+          [ target / implant ]
 
-    Target->>Redirector: HTTPS POST yourdomain.tld/cdn/media/stream/update<br/>X-Request-ID: &lt;valid token&gt;
-    Note over Redirector: 1. redirect.rules check (scanner blocks)<br/>2. X-Request-ID header validation<br/>3. URI prefix routing
-    Redirector->>Backend: HTTP forward (over VPC peering)<br/>prefix stripped (Mythic/Sliver) or preserved (Havoc)
-    Backend-->>Redirector: response
-    Redirector-->>Target: HTTPS response
+Failure paths at the redirector:
+  scanner match          ->  403 Forbidden
+  missing/wrong header   ->  CloudEdge decoy page
+  no URI prefix match    ->  CloudEdge decoy page
 ```
 
 If any check fails: scanner match → `403 Forbidden`, missing/wrong header → CloudEdge decoy page, no URI match → CloudEdge decoy page.

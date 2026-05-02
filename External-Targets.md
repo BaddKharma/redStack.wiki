@@ -21,30 +21,45 @@
 
 ## • How It Works
 
-```mermaid
-flowchart TB
-    subgraph TS["🏢 TeamServer VPC (10.50.0.0/16)"]
-        direction TB
-        clients["mythic · sliver · havoc<br/>windows · kali"]
-        guac["guacamole<br/>10.50.x.x<br/>wg0: 10.100.0.2/30<br/>① VPC route → guacamole ENI<br/>② MASQUERADE on wg0"]
-        clients -->|ExtVPN-bound traffic<br/>10.10/13/129.0.0/16| guac
-    end
-
-    subgraph RD["🌍 Redirector VPC (10.60.0.0/16)"]
-        direction TB
-        redir["redirector<br/>10.60.x.x  +  Elastic IP<br/>wg0: 10.100.0.1/30<br/>③ decapsulate WG → forward to tun0<br/>④ MASQUERADE on tun0"]
-    end
-
-    guac -->|③ WireGuard UDP :51820<br/>(over VPC peering)| redir
-
-    redir -->|⑤ OpenVPN UDP<br/>from Elastic IP| vpnsrv["🔐 HTB / VL / PG<br/>VPN Server"]
-    vpnsrv --> targets["🎯 Target Networks<br/>10.10.0.0/16<br/>10.13.0.0/16<br/>10.129.0.0/16"]
-
-    style clients fill:#1a3a5a,stroke:#6bb6ff,color:#fff
-    style guac fill:#2a4a6a,stroke:#6bb6ff,color:#fff
-    style redir fill:#5a3a1a,stroke:#ffb86b,color:#fff
-    style vpnsrv fill:#3a1a3a,stroke:#ff6bff,color:#fff
-    style targets fill:#1a3a1a,stroke:#6bcf6b,color:#fff
+```text
++----------------------------------------------------------------+
+|         TeamServer VPC (10.50.0.0/16)                          |
+|                                                                |
+|   mythic / sliver / havoc / windows / kali                     |
+|       (clients sending traffic to ExtVPN target IPs)           |
+|                          |                                     |
+|                          |  ExtVPN-bound traffic               |
+|                          |  10.10/13/129.0.0/16                |
+|                          v                                     |
+|   guacamole                                                    |
+|   10.50.x.x                                                    |
+|   wg0: 10.100.0.2/30                                           |
+|   (1) VPC route -> guacamole ENI                               |
+|   (2) MASQUERADE on wg0                                        |
++--------------------------+-------------------------------------+
+                           |
+                           |  (3) WireGuard UDP :51820
+                           |       over VPC peering
+                           v
++--------------------------+-------------------------------------+
+|         Redirector VPC (10.60.0.0/16)                          |
+|                                                                |
+|   redirector                                                   |
+|   10.60.x.x  +  Elastic IP                                     |
+|   wg0: 10.100.0.1/30                                           |
+|   (3) decapsulate WG -> forward to tun0                        |
+|   (4) MASQUERADE on tun0                                       |
++--------------------------+-------------------------------------+
+                           |
+                           |  (5) OpenVPN UDP from Elastic IP
+                           v
+                  HTB / VL / PG VPN Server
+                           |
+                           v
+                  Target Networks:
+                    10.10.0.0/16
+                    10.13.0.0/16
+                    10.129.0.0/16
 ```
 
 **Double NAT path:** teamserver source IP → `10.100.0.2` (guacamole MASQUERADE on wg0) → tun0 IP (redirector MASQUERADE on tun0). The ExtVPN target replies to tun0 IP; conntrack reverses both NATs on the way back.

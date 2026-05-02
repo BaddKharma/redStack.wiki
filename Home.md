@@ -34,34 +34,33 @@ Total clock time: 45-90 minutes. The first deploy is the longest because Havoc c
 
 ## 🗺️ Lab at a Glance
 
-```mermaid
-flowchart TB
-    operator(["🧑 Operator Browser"])
-    target(["🎯 Beacons / Targets"])
-
-    operator ==>|"HTTPS 443"| guac
-    target ==>|"HTTPS callback"| redirector
-
-    subgraph rv["Redirector VPC"]
-        redirector["redirector<br/>public IP<br/>Apache header + URI filter"]
-    end
-
-    subgraph mv["Teamserver VPC (peered)"]
-        guac["guacamole<br/>public IP, HTTPS portal"]
-        subgraph c2["C2 servers (private)"]
-            mythic["mythic"]
-            sliver["sliver"]
-            havoc["havoc"]
-        end
-        subgraph ws["Workstations (private)"]
-            windows["windows"]
-            kali["kali"]
-        end
-    end
-
-    redirector -->|"validated traffic<br/>routed by URI prefix"| c2
-    guac -.->|"RDP / SSH<br/>in-browser"| ws
-    guac -.->|"SSH"| c2
+```text
+                          [ Operator ]
+                       Browser / MobaXterm
+                              |
+                          HTTPS :443
+                              |
++-----------------------------+-------------------------------+
+|             TeamServer VPC (10.50.0.0/16)                   |
+|   guacamole               Elastic IP: <Public IP>           |
+|       |                                                     |
+|       +-- RDP / SSH -->  windows   kali     (workstations)  |
+|       +-- SSH -------->  mythic   sliver   havoc   (C2)     |
+|                          ( no public IPs )                  |
++-----------------------------+-------------------------------+
+                              |
+              VPC Peering: 10.50.0.0/16 <-> 10.60.0.0/16
+                              |
++-----------------------------+-------------------------------+
+|             Redirector VPC (10.60.0.0/16)                   |
+|   redirector             Elastic IP: <Public IP>            |
+|   Apache :80/:443  (X-Request-ID + URI validation)          |
++-----------------------------+-------------------------------+
+                              ^
+                              |
+                       Public Internet
+                              |
+                  [ Targets / Implants ]
 ```
 
 **Two VPCs, peered.** The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable through Guacamole.
