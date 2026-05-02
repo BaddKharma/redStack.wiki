@@ -77,7 +77,7 @@ The default deploy is roughly **$0.21/hour** of compute. With `terraform destroy
 
 ---
 
-## How This Wiki Is Structured
+## 🧭 How This Wiki Is Structured
 
 Pages are organized around what you're trying to do, not around the codebase layout. Most assume you have a running redStack deployment and are looking for a specific operation. They are not tutorials from scratch, that's what the deployment pages are for.
 
