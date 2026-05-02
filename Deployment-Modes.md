@@ -2,6 +2,8 @@
 
 # 🎯 Deployment Modes
 
+[[Home]] > Deployment Modes
+
 > redStack runs in one of two modes. Pick before filling out `terraform.tfvars`. The choice changes only a handful of variables and a couple of post-deploy steps. Both modes use the same network architecture, the same C2 stack, and the same Guacamole portal. Only the front door changes.
 
 | At a glance |  |

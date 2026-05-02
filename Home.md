@@ -27,14 +27,44 @@ Total clock time: 45-90 minutes. The first deploy is the longest because Havoc c
 > [!TIP]
 > Returning operator who's done this before? Skip to **[[Quick-Start]]** for the abbreviated path.
 
+> [!NOTE]
+> **After your first beacon:** explore [[Kali]] for AD enumeration tooling, [[External-Targets]] for HTB / VulnLab / Proving Grounds routing, and [[Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting]].
+
 ---
 
 ## 🗺️ Lab at a Glance
 
-> [!IMPORTANT]
-> **[!IMAGE PLACEHOLDER: lab architecture diagram]** A clean architecture overview screenshot or hand-drawn diagram showing the two VPCs, the redirector as the public entry point, the C2 servers behind it, and the operator workstations (Windows + Kali) attached to Guacamole.
+```mermaid
+flowchart TB
+    operator(["🧑 Operator Browser"])
+    target(["🎯 Beacons / Targets"])
 
-**Two VPCs, peered.** The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows operator / Kali operator. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable through Guacamole.
+    operator ==>|"HTTPS 443"| guac
+    target ==>|"HTTPS callback"| redirector
+
+    subgraph rv["Redirector VPC"]
+        redirector["redirector<br/>public IP<br/>Apache header + URI filter"]
+    end
+
+    subgraph mv["Teamserver VPC (peered)"]
+        guac["guacamole<br/>public IP, HTTPS portal"]
+        subgraph c2["C2 servers (private)"]
+            mythic["mythic"]
+            sliver["sliver"]
+            havoc["havoc"]
+        end
+        subgraph ws["Workstations (private)"]
+            windows["windows"]
+            kali["kali"]
+        end
+    end
+
+    redirector -->|"validated traffic<br/>routed by URI prefix"| c2
+    guac -.->|"RDP / SSH<br/>in-browser"| ws
+    guac -.->|"SSH"| c2
+```
+
+**Two VPCs, peered.** The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable through Guacamole.
 
 See **[[Lab-Architecture]]** for the full diagram and traffic flow, **[[Lab-Inventory]]** for the host-by-host table, and **[[Deployment-Modes]]** for choosing between public-internet mode (Let's Encrypt + domain) and closed-environment mode (HTB / VulnLab / Proving Grounds via OpenVPN).
 

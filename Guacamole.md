@@ -2,6 +2,8 @@
 
 # 🚪 Guacamole
 
+[[Home]] > Guacamole
+
 > The lab's web-based remote access portal. Apache Guacamole runs in Docker on a dedicated EC2 host, exposes HTTPS publicly, and brokers SSH / RDP / VNC sessions to every other lab machine. **It is the only public SSH endpoint** in the deployment.
 
 **On this page:** Considerations · Configuration · Initial Use · Connection Reference · Troubleshooting · See Also.

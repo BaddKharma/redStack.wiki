@@ -2,6 +2,8 @@
 
 # 🛡️ Redirector
 
+[[Home]] > Redirector
+
 > The public face of the lab. Apache with mod_proxy/mod_rewrite/mod_ssl serves a CloudEdge CDN decoy page when traffic fails ingress criteria, and proxies legitimate C2 traffic to Mythic / Sliver / Havoc based on URI prefix and a custom HTTP header.
 
 **On this page:** Considerations · Configuration · Initial Use · Troubleshooting · See Also.
@@ -568,3 +570,7 @@ Not specifically a redirector issue but worth flagging: the Kali Marketplace acc
 - [[External-Targets]] for the closed-mode workflow (OpenVPN + WireGuard)
 - [[Kali]] for SSH port forwarding patterns through the redirector
 - [[Troubleshooting]] for broader lab issues
+
+---
+
+← **Previous:** [[Verify]] | **Next:** [[Mythic]], [[Sliver]], or [[Havoc]] →

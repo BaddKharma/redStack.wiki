@@ -2,6 +2,8 @@
 
 # 💰 Cost Management
 
+[[Home]] > Cost Management
+
 > AWS billing for redStack, three scenarios, full breakdown. The recommended `terraform destroy` between sessions costs **~$5-9/mo** for typical 5-10 hr/wk study. The other extreme, leaving the lab running 24/7, is **~$172/mo**.
 
 | At a glance |  |

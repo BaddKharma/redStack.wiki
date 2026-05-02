@@ -1,5 +1,7 @@
 # Troubleshooting
 
+[[Home]] > Troubleshooting
+
 Reference for components misbehaving after deployment. Each section names a specific failure mode with symptoms, root cause, and fix. If you don't find your issue here, check `/var/log/user-data.log` on the affected instance, that captures the full provisioning output.
 
 ---

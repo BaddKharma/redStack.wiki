@@ -2,6 +2,8 @@
 
 # 🔧 Prerequisites
 
+[[Home]] > Prerequisites
+
 > Everything you need before running `terraform apply` for the first time. Once these five steps are done, this is a one-time setup, you won't need to repeat them on subsequent deploys.
 
 | At a glance |  |
@@ -248,3 +250,7 @@ Continue to **[[Deploy]]** for the `terraform apply` walkthrough, or jump to **[
 - **[[Deployment-Modes]]**, open vs closed environment decision point (affects which tfvars you set in [[Deploy]])
 - **[[Lab-Architecture]]**, what gets created in your account
 - **[[Cost-Management]]**, billing expectations
+
+---
+
+**Next:** [[Deploy]] →

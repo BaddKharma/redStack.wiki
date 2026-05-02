@@ -2,6 +2,8 @@
 
 # ✅ Verify
 
+[[Home]] > Verify
+
 > Three quick checks after `terraform apply` finishes: Guacamole portal reachable, Windows operator reachable via RDP, internal hostname resolution working. Total time: ~5 minutes.
 
 | At a glance |  |
@@ -126,3 +128,7 @@ If anything looks off, [[Troubleshooting]] has the recipes for common failure mo
 | Set up Kali for AD work | **[[Kali]]** |
 | Connect to HTB / VL / PG | **[[External-Targets]]** |
 | Tear down | `terraform destroy` (see **[[Cost-Management]]**) |
+
+---
+
+← **Previous:** [[Deploy]] | **Next:** [[Redirector]] →

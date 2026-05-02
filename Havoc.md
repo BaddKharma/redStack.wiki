@@ -2,6 +2,8 @@
 
 # 📡 Havoc
 
+[[Home]] > Havoc
+
 > Modern open-source C2 framework with a Qt GUI client and evasion-focused C demons. Built by Paul Ungur (5pider). The default redStack configuration ships the source ready to compile on first use; the build runs in ~20 minutes and is the only one-time manual step in the C2 stack.
 
 **On this page:** Considerations · Configuration · Initial Beacon · Troubleshooting · See Also.
@@ -522,3 +524,7 @@ aws ec2 describe-security-groups --filters "Name=tag:Hostname,Values=havoc" --qu
 - [[Lab-Architecture]] for how Havoc sits in the topology
 - [[Windows]] for the operator workstation that executes the generated demon
 - [[Troubleshooting]] for broader lab issues
+
+---
+
+← **Previous:** [[Redirector]]

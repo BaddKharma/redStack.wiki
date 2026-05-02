@@ -2,6 +2,8 @@
 
 # 🗺️ Lab Architecture
 
+[[Home]] > Lab Architecture
+
 > Two peered VPCs, seven EC2 instances, two public Elastic IPs. Everything else lives behind Guacamole. This page covers the topology, the C2 callback flow, and why the redirector is in its own VPC.
 
 | At a glance |  |

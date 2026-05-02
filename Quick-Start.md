@@ -2,6 +2,8 @@
 
 # 🚀 Quick Start
 
+[[Home]] > Quick Start
+
 > Abbreviated path for returning operators. If this is your first deploy, work through **[[Prerequisites]] → [[Deploy]] → [[Verify]]** instead.
 
 | At a glance |  |

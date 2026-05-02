@@ -2,6 +2,8 @@
 
 # 🔑 SSH Access
 
+[[Home]] > SSH Access
+
 > The lab uses two-mode SSH: keys from public sources, password from internal CIDRs. This page covers all three operator entry points and the jump pattern for hopping to internal hosts.
 
 | At a glance |  |

@@ -2,6 +2,8 @@
 
 # 📡 Mythic
 
+[[Home]] > Mythic
+
 > Modular, multi-operator, web-driven C2 framework. The default redStack configuration ships with the HTTP profile and Apollo agent pre-installed; add more containers from the official catalog as needed.
 
 **On this page:** Considerations · Configuration · Initial Beacon · Troubleshooting · See Also.
@@ -442,3 +444,7 @@ sudo ./mythic-cli start
 - [[Lab-Architecture]] for how Mythic sits in the topology
 - [[Windows]] for the operator workstation that drives the Mythic UI
 - [[Troubleshooting]] for broader lab issues
+
+---
+
+← **Previous:** [[Redirector]]

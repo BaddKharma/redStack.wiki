@@ -2,6 +2,8 @@
 
 # 🪟 Windows
 
+[[Home]] > Windows
+
 > Windows Server 2022 operator workstation. The primary GUI workstation for driving the lab: Mythic web UI, Havoc Katana client (over VNC), file shuttling between C2 hosts and your local machine, and any payload work that needs a real Windows host.
 
 **On this page:** Considerations · Configuration · Initial Use · File Transfer Patterns · Troubleshooting · See Also.

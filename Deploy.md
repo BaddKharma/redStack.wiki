@@ -2,6 +2,8 @@
 
 # 🚀 Deploy
 
+[[Home]] > Deploy
+
 > Walk through `terraform apply` end-to-end: configure tfvars, init, plan, apply, capture deployment info, and (open mode only) point DNS to the redirector. Assumes [[Prerequisites]] is complete.
 
 | At a glance |  |
@@ -226,3 +228,7 @@ Confirm Guacamole is accessible, the Windows operator is reachable via RDP, and 
 - **[[External-Targets]]**, OpenVPN routing setup (closed mode)
 - **[[Troubleshooting]]**, when an instance doesn't come up cleanly
 - **[[Cost-Management]]**, destroy vs stop tradeoffs after this session
+
+---
+
+← **Previous:** [[Prerequisites]] | **Next:** [[Verify]] →

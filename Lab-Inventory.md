@@ -2,6 +2,8 @@
 
 # 📋 Lab Inventory
 
+[[Home]] > Lab Inventory
+
 > Seven instances deployed by default. Two have public Elastic IPs (Guacamole portal + redirector); everything else lives in private VPCs and is reached through Guacamole.
 
 | Hostname | Role | Public IP | Default access | Credentials source |

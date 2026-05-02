@@ -2,6 +2,8 @@
 
 # 🌐 External Target Environments (HTB / VL / PG)
 
+[[Home]] > External Targets
+
 > Route traffic from the internal lab (Windows operator, Kali, C2 servers) to external CTF / training platforms, HackTheBox, VulnLab, Proving Grounds Pro Labs, through the redirector's OpenVPN tunnel.
 
 > [!NOTE]

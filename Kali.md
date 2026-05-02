@@ -2,6 +2,8 @@
 
 # 🐉 Kali
 
+[[Home]] > Kali
+
 > A dedicated Linux box for the AD enumeration, attack, and tunneling work that doesn't fit cleanly on the Windows operator. Lives in the Teamserver VPC, reachable through Guacamole (SSH always; XRDP when in GUI mode).
 
 **On this page:** AMI subscription · headless vs GUI mode selection · admin user rename · post-deploy GUI conversion · the curated 21-package install-kali-tools script · SSH port-forwarding for Meterpreter callbacks · common AD attack workflows · troubleshooting.
