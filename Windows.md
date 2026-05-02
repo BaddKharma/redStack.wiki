@@ -53,6 +53,7 @@ Default is `t3.medium` (2 vCPU, 4 GB RAM). That's enough for browser + a couple 
 Disk is 50 GB by default to accommodate the Server 2022 base + tools + agent generation artifacts. You can shrink to 30 GB if you're careful but cloud-init has more headroom at 50 GB.
 
 </details>
+
 ---
 
 <details open>
@@ -103,6 +104,7 @@ Use it for:
 Empty by default; convention is to drop your scratch payloads, scripts, and notes here. Excluded from any later `terraform destroy` since EBS volumes are wiped on destroy regardless.
 
 </details>
+
 ---
 
 <details open>
@@ -123,6 +125,7 @@ After [[Verify]] confirms the desktop loads:
 For Sliver and Havoc, the corresponding flows are in [[Sliver]] and [[Havoc]].
 
 </details>
+
 ---
 
 <details open>
@@ -142,6 +145,7 @@ For Sliver and Havoc, the corresponding flows are in [[Sliver]] and [[Havoc]].
 The `scp` direction works because OpenSSH client is built into Windows Server 2022. Hostnames resolve via `C:\Windows\System32\drivers\etc\hosts`.
 
 </details>
+
 ---
 
 <details open>
@@ -223,6 +227,7 @@ Rename-Computer -NewName "windows" -Force -Restart
 ```
 
 </details>
+
 ---
 
 ## See Also

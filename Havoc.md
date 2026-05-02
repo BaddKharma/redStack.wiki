@@ -87,6 +87,7 @@ Compare:
 This is configured in `terraform/setup_scripts/redirector_setup.sh` via different `RewriteRule` patterns per backend.
 
 </details>
+
 ---
 
 <details open>
@@ -241,6 +242,7 @@ If you want to run Katana on your laptop instead of via the lab desktop:
 Tradeoff: native Katana on your laptop has zero VNC latency (much smoother). But you maintain a Qt5 build environment locally.
 
 </details>
+
 ---
 
 <details open>
@@ -403,6 +405,7 @@ All three entries under **Testing direct backend connectivity** should show `OK`
 > **[IMAGE PLACEHOLDER]:** Screenshot of `test_redirector.sh` output with Mythic / Sliver / Havoc all `OK`. The "lab fully operational" milestone screenshot.
 
 </details>
+
 ---
 
 <details open>
@@ -509,6 +512,7 @@ aws ec2 describe-security-groups --filters "Name=tag:Hostname,Values=havoc" --qu
 ```
 
 </details>
+
 ---
 
 ## See Also

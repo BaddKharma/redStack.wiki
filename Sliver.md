@@ -76,6 +76,7 @@ Sliver state lives on disk in `/root/.sliver/`:
 A `terraform destroy && apply` cycle wipes all of this. A `systemctl restart sliver` preserves it. The `[Service] UMask=0022` override in `/etc/systemd/system/sliver.service.d/` ensures generated implants are world-readable so the `admin` user can `scp` them off the server without `sudo`.
 
 </details>
+
 ---
 
 <details open>
@@ -228,6 +229,7 @@ sudo systemctl start sliver
 This survives a `terraform destroy && apply` cycle automatically (since destroy wipes the EBS volume).
 
 </details>
+
 ---
 
 <details open>
@@ -352,6 +354,7 @@ Look for regular GET/POST requests to `/cloud/storage/objects/...`. If you see t
 **Checkpoint:** Lab is fully operational for Sliver. Move to [[Mythic]] or [[Havoc]] for the other C2 walkthroughs, or [[Kali]] for AD enum / attack tooling.
 
 </details>
+
 ---
 
 <details open>
@@ -475,6 +478,7 @@ aws ec2 describe-security-groups --filters "Name=tag:Hostname,Values=sliver" --q
 ```
 
 </details>
+
 ---
 
 ## See Also

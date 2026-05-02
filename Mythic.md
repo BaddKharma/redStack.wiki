@@ -74,6 +74,7 @@ Mythic is designed to outlive a single operator session. The Postgres database p
 For longer engagements where you want to preserve callbacks across sessions, see [[Cost-Management]] > Stop Between Sessions; the Mythic DB volume rides along with the stopped instance.
 
 </details>
+
 ---
 
 <details open>
@@ -183,6 +184,7 @@ ssh -i rs-rsa-key.pem -L 7443:mythic:7443 admin@<GUAC_PUBLIC_IP>
 Same applies for `mythic-cli` ops if you want to drive Mythic remotely instead of via Guacamole SSH.
 
 </details>
+
 ---
 
 <details open>
@@ -306,6 +308,7 @@ You should see regular GET/POST requests to `/cdn/media/stream/status` and `/cdn
 **Checkpoint:** Lab is fully operational for Mythic. Move to [[Sliver]] or [[Havoc]] for the other C2 walkthroughs, or [[Kali]] for AD enum / attack tooling.
 
 </details>
+
 ---
 
 <details open>
@@ -429,6 +432,7 @@ sudo ./mythic-cli start
 **Warning:** removing the volume wipes ALL Mythic state (callbacks, payloads, operators). Only do this if state is recoverable elsewhere or you're starting fresh.
 
 </details>
+
 ---
 
 ## See Also

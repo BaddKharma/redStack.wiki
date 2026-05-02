@@ -36,6 +36,7 @@ This is documented in the main README's **Part 0: Pre-Deployment Checklist** as 
 > **[IMAGE PLACEHOLDER]:** Screenshot of the AWS Marketplace subscription page for the Kali Linux AMI showing the "Continue to Subscribe" button. Caption: "One-time AMI acceptance, required before first deploy."
 
 </details>
+
 ---
 
 <details open>
@@ -57,6 +58,7 @@ The mode picks the instance type and root disk size automatically. Override eith
 The Security Group always permits XRDP (3389) from the Guacamole SG regardless of mode. This means switching from headless to GUI later does not require Terraform changes, see [Switching headless → GUI post-deploy](#switching-headless--gui-post-deploy) below.
 
 </details>
+
 ---
 
 <details open>
@@ -79,6 +81,7 @@ After `terraform apply` finishes, the connection details appear in the Terraform
 > The AMI ships with a `kali` user by default. redStack renames this user to `admin` during user-data so SSH usernames stay consistent across all Linux lab hosts (Mythic, Sliver, Havoc, Redirector, Guacamole, Kali). The rename runs as the very first user-data action, wait for the MOTD banner before logging in to ensure it has completed.
 
 </details>
+
 ---
 
 <details open>
@@ -116,6 +119,7 @@ If you need something not in the list (BloodHound CE GUI on the box, sqlmap, wir
 > **[IMAGE PLACEHOLDER]:** Screenshot of `which nmap netexec impacket-secretsdump certipy bloodhound-python` after install completes, showing all binaries found in PATH. Confirms the install worked.
 
 </details>
+
 ---
 
 <details open>
@@ -143,6 +147,7 @@ The MOTD banner updates after conversion to reflect GUI mode.
 > **[IMAGE PLACEHOLDER]:** Screenshot of the Kali XFCE desktop loaded inside a Guacamole RDP session, with a terminal open showing `whoami` returning `admin`. Confirms the GUI conversion worked end-to-end.
 
 </details>
+
 ---
 
 <details open>
@@ -229,6 +234,7 @@ If the redirector is in public internet mode and you genuinely need a non-HTTP c
 6. Consider whether you should be doing this at all. Mythic on the redirector handles 99% of public-mode callback workflows with proper authentication.
 
 </details>
+
 ---
 
 <details open>
@@ -275,6 +281,7 @@ hashcat -m 18200 asreproasted.hash /usr/share/seclists/Passwords/Common-Credenti
 > **[GIF PLACEHOLDER]:** Terminal recording of the Kerberos AS-REP roasting workflow above (`kerbrute` finding users, `GetNPUsers` extracting hashes, `hashcat` cracking one). Demonstrates a complete enum→attack→cred chain. ~45 seconds.
 
 </details>
+
 ---
 
 <details open>
@@ -319,6 +326,7 @@ If port 3389 is not bound, check `/var/log/xrdp.log` and `/var/log/xrdp-sesman.l
 `GatewayPorts clientspecified` requires the explicit bind address syntax: `ssh -R '*:4444:localhost:4444'` or `ssh -R 'tun0:4444:localhost:4444'`. Plain `ssh -R 4444:localhost:4444` will silently bind to localhost only and fail to receive external traffic.
 
 </details>
+
 ---
 
 ## See Also

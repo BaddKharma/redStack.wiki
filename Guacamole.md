@@ -48,6 +48,7 @@ Guacamole stores its connection database in Postgres (vs the alternative MySQL b
 Default `t3.small` (2 vCPU, 2 GB RAM) handles 1-2 concurrent operator sessions cleanly. Bump to `t3.medium` if multiple operators will be working simultaneously or if you start enabling session recording (which writes captures to disk under `/var/lib/guacamole/recordings/`).
 
 </details>
+
 ---
 
 <details open>
@@ -113,6 +114,7 @@ mythic / sliver / havoc / windows / kali / redirector
 This model means the Guacamole web UI itself never sees raw operator credentials except at the initial login. Per-connection credentials (the lab password baked into each connection) are stored encrypted in Postgres.
 
 </details>
+
 ---
 
 <details open>
@@ -153,6 +155,7 @@ By default, the host's clipboard and the session's clipboard are isolated. To en
 Open the sidebar, click **Devices**. You'll see a virtual "GuacShare" drive that maps to the **GuacShare** folder visible in the Windows operator's File Explorer. Drag files onto the sidebar to upload to the Windows host; click any file in the sidebar to download to your laptop.
 
 </details>
+
 ---
 
 <details open>
@@ -177,6 +180,7 @@ What each pre-registered connection does and when to use it.
 | **Kali (XRDP)** | RDP | Kali XFCE desktop (only registered if `kali_deployment_mode = "gui"`) | `admin` + lab password |
 
 </details>
+
 ---
 
 <details open>
@@ -262,6 +266,7 @@ The Guacamole protocol is sensitive to network round-trip time. If your operator
 The lab password is stored in Terraform state and printed by `terraform output deployment_info`. Run that. If state is gone, your only path is `terraform destroy && terraform apply` to regenerate.
 
 </details>
+
 ---
 
 ## See Also
