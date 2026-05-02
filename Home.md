@@ -20,7 +20,7 @@ Follow these in order:
 | 2    | **[[Deploy\|03.-Deploy]]**                                                | Configure tfvars, `terraform apply`, point DNS                          |
 | 3    | **[[Verify\|04.-Verify]]**                                                | Access Guacamole, Windows, confirm internal connectivity                |
 | 4    | **[[Redirector\|09.-Redirector]]**                                     | SSL certificate + connectivity test                                     |
-| 5    | One of: **[[Mythic\|10.-Mythic]]** / **[[Sliver\|11.-Sliver]]** / **[[Havoc\|12.-Havoc]]** | Generate first agent, confirm callback through redirector            |
+| 5    | **[[Mythic\|10.-Mythic]]** · **[[Sliver\|11.-Sliver]]** · **[[Havoc\|12.-Havoc]]** | Pick a C2: generate first agent, confirm callback through redirector |
 
 Total clock time: 45-90 minutes. The first deploy is the longest because Havoc compiles from source on first boot.
 
