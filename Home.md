@@ -54,7 +54,7 @@ All three sit behind the redirector with header validation and URI-prefix routin
 
 ## 🛠️ Workstations
 
-- **[[Windows]]:** Windows Server 2022 with Mythic / Sliver / Havoc clients, Chromium, MobaXterm, and 7-Zip pre-installed. Access via Guacamole RDP. Doubles as the host for the Mythic web UI (`https://mythic:7443`).
+- **[[Windows]]:** Windows Server 2022 staging workstation. Pre-installed with Chromium, VS Code, MobaXterm (SSH bookmarks for every lab Linux host), and 7-Zip. Central operator hub for browsing the Mythic UI, shuttling payloads between hosts, and running Windows-side tooling. Access via Guacamole RDP.
 - **[[Kali]]:** Headless or GUI Kali Linux with a curated 21-package AD enumeration + attack lineup behind a single command (`sudo install-kali-tools`). SSH port forwarding documented for Meterpreter callbacks through the redirector.
 
 ---
