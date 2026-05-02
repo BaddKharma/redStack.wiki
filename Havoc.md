@@ -26,17 +26,17 @@
 
 ### When Havoc is the right pick
 
-- **Evasion-focused work.** Havoc demons are stronger than Apollo / Sliver against modern Defender out of the box. Indirect syscalls, sleep obfuscation, and configurable injection chains. If you're practicing AV/EDR evasion, this is the C2 to reach for first.
-- **Cobalt-Strike-like idiom.** If you've used Cobalt Strike, Havoc's Katana GUI feels familiar. Listener / Payload / Sessions / Tasking layout maps directly. Often used as a Cobalt replacement in non-licensed contexts.
-- **Single-operator visual workflow.** The GUI is responsive, the demon listing is clean, the tasking pane is well-designed. Comfortable for a single operator running an engagement end-to-end.
-- **C-based payload work.** If you're writing custom BOFs (Beacon Object Files) or shellcode-loader extensions, Havoc supports them via its module system. Mythic supports BOFs too (via Apollo) but Havoc's flow is more direct.
+- **Evasion-focused work:** Havoc demons are stronger than Apollo / Sliver against modern Defender out of the box. Indirect syscalls, sleep obfuscation, and configurable injection chains. If you're practicing AV/EDR evasion, this is the C2 to reach for first.
+- **Cobalt-Strike-like idiom:** If you've used Cobalt Strike, Havoc's Katana GUI feels familiar. Listener / Payload / Sessions / Tasking layout maps directly. Often used as a Cobalt replacement in non-licensed contexts.
+- **Single-operator visual workflow:** The GUI is responsive, the demon listing is clean, the tasking pane is well-designed. Comfortable for a single operator running an engagement end-to-end.
+- **C-based payload work:** If you're writing custom BOFs (Beacon Object Files) or shellcode-loader extensions, Havoc supports them via its module system. Mythic supports BOFs too (via Apollo) but Havoc's flow is more direct.
 
 ### When to skip Havoc
 
-- **Multi-operator at scale.** Havoc supports multiple operators via the teamserver but there's no UI for callback assignment, no per-operator audit trail, no shared file browser. For 5+ operator engagements, Mythic's tasking model wins.
-- **CLI-only environments.** Havoc REQUIRES the GUI for any meaningful work. There's a `havoc-client` CLI but it's a thin wrapper. If you can't run the Katana client (over VNC or natively), use Sliver instead.
-- **Quick demos / training.** The 15-25 min first-deploy build is the longest phase in redStack provisioning. For a workshop where you want a beacon in 5 minutes, lean Mythic.
-- **Budget-constrained deploy.** Havoc compiles from source on first boot; needs t3.medium minimum. Smaller instance types fail or take an hour.
+- **Multi-operator at scale:** Havoc supports multiple operators via the teamserver but there's no UI for callback assignment, no per-operator audit trail, no shared file browser. For 5+ operator engagements, Mythic's tasking model wins.
+- **CLI-only environments:** Havoc REQUIRES the GUI for any meaningful work. There's a `havoc-client` CLI but it's a thin wrapper. If you can't run the Katana client (over VNC or natively), use Sliver instead.
+- **Quick demos / training:** The 15-25 min first-deploy build is the longest phase in redStack provisioning. For a workshop where you want a beacon in 5 minutes, lean Mythic.
+- **Budget-constrained deploy:** Havoc compiles from source on first boot; needs t3.medium minimum. Smaller instance types fail or take an hour.
 
 ### Sizing tradeoffs
 
@@ -399,9 +399,9 @@ grep -E 'error|fail|FAIL' ~/havoc_build.log
 
 Most common failures:
 
-- **Out of memory during Qt5 client compile.** `make: *** [Makefile:nn: client-build] Killed`. Bump instance to `t3.large` in tfvars and re-apply, then re-run `~/build_havoc.sh`. The build is incremental so the second run is faster.
-- **Go module download fails.** Network blip during `go mod download`. Re-run the script; idempotent.
-- **mingw / gcc missing.** Cloud-init may not have finished installing build deps. Wait 5 min after `terraform apply` before running build.
+- **Out of memory during Qt5 client compile:** `make: *** [Makefile:nn: client-build] Killed`. Bump instance to `t3.large` in tfvars and re-apply, then re-run `~/build_havoc.sh`. The build is incremental so the second run is faster.
+- **Go module download fails:** Network blip during `go mod download`. Re-run the script; idempotent.
+- **mingw / gcc missing:** Cloud-init may not have finished installing build deps. Wait 5 min after `terraform apply` before running build.
 
 ### Teamserver crashes immediately on start
 
@@ -423,19 +423,19 @@ This is destructive (loses all state) but fast. The teamserver creates a fresh D
 
 Three checks:
 
-1. **Teamserver is up.** From the Havoc SSH session: `sudo ss -tlnp | grep 40056`. Should show the binary listening.
-2. **Username matches profile.** Default in redStack is `admin`. If you used `operator` from older docs, that user no longer exists; the profile was updated in iteration 1.
-3. **Password matches.** From `/opt/Havoc/profiles/default.yaotl`: `grep -A1 'user "admin"' /opt/Havoc/profiles/default.yaotl`. Should show your lab password.
+1. **Teamserver is up:** From the Havoc SSH session: `sudo ss -tlnp | grep 40056`. Should show the binary listening.
+2. **Username matches profile:** Default in redStack is `admin`. If you used `operator` from older docs, that user no longer exists; the profile was updated in iteration 1.
+3. **Password matches:** From `/opt/Havoc/profiles/default.yaotl`: `grep -A1 'user "admin"' /opt/Havoc/profiles/default.yaotl`. Should show your lab password.
 
 ### Demon doesn't call back
 
 In order:
 
-1. **Listener is running.** Listeners tab > listener row > Status column shows running.
-2. **URI starts with `/edge/cache/assets/`.** This prefix must match what's in the redirector's Apache config. The full path is preserved on forward, so the demon's URI must match what the listener expects.
-3. **Header includes `X-Request-ID: <token>`.** Token comes from `terraform output deployment_info`. Mismatch = decoy page from redirector.
-4. **Defender / AV.** Even Havoc's evasion-friendly demon trips Defender on Windows Server 2022. Re-disable Defender if you re-enabled it (`Set-MpPreference -DisableRealtimeMonitoring $true`).
-5. **Demon process actually launched.** Run from cmd: `demon.x64.exe`. If it exits silently, check Spawn64/Spawn32 paths exist (they should; both notepad copies ship with Server 2022).
+1. **Listener is running:** Listeners tab > listener row > Status column shows running.
+2. **URI starts with `/edge/cache/assets/`:** This prefix must match what's in the redirector's Apache config. The full path is preserved on forward, so the demon's URI must match what the listener expects.
+3. **Header includes `X-Request-ID: <token>`:** Token comes from `terraform output deployment_info`. Mismatch = decoy page from redirector.
+4. **Defender / AV:** Even Havoc's evasion-friendly demon trips Defender on Windows Server 2022. Re-disable Defender if you re-enabled it (`Set-MpPreference -DisableRealtimeMonitoring $true`).
+5. **Demon process actually launched:** Run from cmd: `demon.x64.exe`. If it exits silently, check Spawn64/Spawn32 paths exist (they should; both notepad copies ship with Server 2022).
 
 See [[Troubleshooting]] > Agent Won't Callback for the universal checklist.
 
@@ -453,8 +453,8 @@ Reconnect the VNC connection in Guacamole.
 
 Two causes:
 
-1. **Network round-trip time.** If you're in EU and the lab is `us-east-1`, every keystroke goes browser > HTTPS > guac > VNC > Havoc desktop. Latency adds up. Consider deploying to a closer AWS region.
-2. **Guacamole VNC default codec is text-friendly, not graphics-friendly.** Open the Guacamole connection settings and try the "raw" or "tight" encoding for graphics-heavy work like Katana.
+1. **Network round-trip time:** If you're in EU and the lab is `us-east-1`, every keystroke goes browser > HTTPS > guac > VNC > Havoc desktop. Latency adds up. Consider deploying to a closer AWS region.
+2. **Guacamole VNC default codec is text-friendly, not graphics-friendly:** Open the Guacamole connection settings and try the "raw" or "tight" encoding for graphics-heavy work like Katana.
 
 For sustained Katana work, the SSH-tunnel-and-native-client option in the Configuration section is significantly smoother.
 

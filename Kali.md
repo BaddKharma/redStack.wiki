@@ -141,9 +141,9 @@ The redirector terminates the OpenVPN tunnel; the CTF target sees the redirector
 
 Three reasonable patterns:
 
-1. **Run the handler on the redirector itself.** Simplest. SSH to the redirector, run `msfconsole`, set `LHOST=<tun0 ip>`. Listener and ingress co-located, no tunnel required. Best for one-off engagements.
-2. **Run the handler on Kali, expose it via `ssh -R`.** Listener stays on Kali (where your project files live), but the inbound port is published on the redirector's tun0 interface. Best when you want session control on Kali and the handler integrates with other tooling there.
-3. **Run the handler on Kali, expose it via iptables DNAT.** Persistent forwarder. Not part of v0.3, deferred. Use pattern 2 instead.
+1. **Run the handler on the redirector itself:** Simplest. SSH to the redirector, run `msfconsole`, set `LHOST=<tun0 ip>`. Listener and ingress co-located, no tunnel required. Best for one-off engagements.
+2. **Run the handler on Kali, expose it via `ssh -R`:** Listener stays on Kali (where your project files live), but the inbound port is published on the redirector's tun0 interface. Best when you want session control on Kali and the handler integrates with other tooling there.
+3. **Run the handler on Kali, expose it via iptables DNAT:** Persistent forwarder. Not part of v0.3, deferred. Use pattern 2 instead.
 
 ### Pattern: SSH Reverse Forward (Kali → Redirector)
 
@@ -176,11 +176,11 @@ ssh admin@redirector "ip -4 -o addr show tun0 | awk '{print \$4}'"
 
 Operational discipline matters more here than architecture:
 
-- **Run tunnels in `screen`.** A bare `ssh -R` dies with your terminal. `screen -dmS callback ssh -R '*:4444:localhost:4444' admin@redirector` keeps it persistent and easy to find.
-- **List active sessions before you start a new engagement.** `screen -ls` on Kali; `ss -tlnp` on the redirector. Forgotten tunnels mean stale listeners answering for the wrong target.
-- **Bind to a specific interface when possible.** `ssh -R 'tun0:4444:...'` is safer than `ssh -R '*:4444:...'` because it won't accidentally bind on the redirector's public ENI. The SG would block public traffic anyway, but defense in depth.
-- **Rotate ports per engagement.** Don't reuse `4444` for every box. The next operator scanning the range will find it; so will the wrong target if your tunnel survives between sessions.
-- **Tear down explicitly.** `ssh -O exit -R '*:4444:localhost:4444' admin@redirector` from a control-master session, or just kill the screen session: `screen -S callback -X quit`. Then verify with `ss -tlnp` that the listener is gone.
+- **Run tunnels in `screen`:** A bare `ssh -R` dies with your terminal. `screen -dmS callback ssh -R '*:4444:localhost:4444' admin@redirector` keeps it persistent and easy to find.
+- **List active sessions before you start a new engagement:** `screen -ls` on Kali; `ss -tlnp` on the redirector. Forgotten tunnels mean stale listeners answering for the wrong target.
+- **Bind to a specific interface when possible:** `ssh -R 'tun0:4444:...'` is safer than `ssh -R '*:4444:...'` because it won't accidentally bind on the redirector's public ENI. The SG would block public traffic anyway, but defense in depth.
+- **Rotate ports per engagement:** Don't reuse `4444` for every box. The next operator scanning the range will find it; so will the wrong target if your tunnel survives between sessions.
+- **Tear down explicitly:** `ssh -O exit -R '*:4444:localhost:4444' admin@redirector` from a control-master session, or just kill the screen session: `screen -S callback -X quit`. Then verify with `ss -tlnp` that the listener is gone.
 
 ### Public Mode Escape Hatch
 

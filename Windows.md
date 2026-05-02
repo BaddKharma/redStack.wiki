@@ -26,7 +26,7 @@
 Three things only Windows can do well:
 
 1. **Run the Mythic web UI** in a browser. Mythic UI works on any browser, but having it on the lab box means you avoid the noise of routing browser traffic from your laptop through the redirector or messing with `localhost:7443` SSH tunnels.
-2. **Run the Havoc Katana client.** Havoc's GUI is Qt-based and can run on Linux, but in this lab the Havoc desktop session runs **on the Havoc host** via VNC; Windows here is for parallel ops, not for running the Katana client itself. (You can launch a second Katana session on Windows if you like, but it's redundant.)
+2. **Run the Havoc Katana client:** Havoc's GUI is Qt-based and can run on Linux, but in this lab the Havoc desktop session runs **on the Havoc host** via VNC; Windows here is for parallel ops, not for running the Katana client itself. (You can launch a second Katana session on Windows if you like, but it's redundant.)
 3. **Generic Windows-side ops:** explore C# / .NET payload behavior, run native AD tooling like `RSAT`, test OPSEC against Windows Defender (re-enable it first), or just use it as a generic Windows endpoint for testing payload execution.
 
 ### Why not skip Windows entirely?
@@ -97,10 +97,10 @@ Empty by default; convention is to drop your scratch payloads, scripts, and note
 
 After [[Verify]] confirms the desktop loads:
 
-1. **Open Chromium.** It's pinned to the taskbar.
-2. **Navigate to `https://mythic:7443`.** Hostname resolves via `hosts` file. Accept the self-signed cert warning. Login as `mythic_admin` (password from `terraform output deployment_info`).
-3. **Generate an Apollo agent.** Follow the [[Mythic]] walkthrough.
-4. **Execute the agent.** From File Explorer, navigate to `C:\Users\Administrator\Downloads\apollo.exe` and double-click. (No prompt because Defender + UAC are out of the way.)
+1. **Open Chromium:** It's pinned to the taskbar.
+2. **Navigate to `https://mythic:7443`:** Hostname resolves via `hosts` file. Accept the self-signed cert warning. Login as `mythic_admin` (password from `terraform output deployment_info`).
+3. **Generate an Apollo agent:** Follow the [[Mythic]] walkthrough.
+4. **Execute the agent:** From File Explorer, navigate to `C:\Users\Administrator\Downloads\apollo.exe` and double-click. (No prompt because Defender + UAC are out of the way.)
 5. **Watch the callback** appear in Mythic Active Callbacks within ~10 seconds.
 
 For Sliver and Havoc, the corresponding flows are in [[Sliver]] and [[Havoc]].

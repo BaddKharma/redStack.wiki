@@ -29,16 +29,16 @@
 
 Reach for Mythic when any of these matter:
 
-- **Multi-operator engagement.** Mythic was built for teams. Operator accounts, callback assignment, task review, file browser sharing, all native. Sliver supports multiplayer too but is CLI-driven; Havoc's multi-operator story is weaker.
-- **Visual / UI-driven workflow.** Web UI in a browser. Easier for newcomers than `sliver-client` or the Havoc Katana client. Easier to demo or screen-share.
-- **Cross-platform agents.** Apollo (Windows .NET) is what redStack ships, but the Mythic ecosystem includes Poseidon (macOS/Linux), Athena (.NET / Linux / macOS), Medusa (Python), Hannibal (Linux), Freyja (Go cross-platform), and others. Add via `mythic-cli install github <agent-repo>`.
-- **Built-in tasking history.** Every operator command, payload spawn, and callback event is recorded with operator attribution. Useful for training reviews.
+- **Multi-operator engagement:** Mythic was built for teams. Operator accounts, callback assignment, task review, file browser sharing, all native. Sliver supports multiplayer too but is CLI-driven; Havoc's multi-operator story is weaker.
+- **Visual / UI-driven workflow:** Web UI in a browser. Easier for newcomers than `sliver-client` or the Havoc Katana client. Easier to demo or screen-share.
+- **Cross-platform agents:** Apollo (Windows .NET) is what redStack ships, but the Mythic ecosystem includes Poseidon (macOS/Linux), Athena (.NET / Linux / macOS), Medusa (Python), Hannibal (Linux), Freyja (Go cross-platform), and others. Add via `mythic-cli install github <agent-repo>`.
+- **Built-in tasking history:** Every operator command, payload spawn, and callback event is recorded with operator attribution. Useful for training reviews.
 
 ### When to skip Mythic
 
-- **Quick one-off shells.** `sliver-client` is faster for a single operator who just needs a short reverse shell.
-- **Evasion-focused work.** Apollo is well-known to AV vendors. For modern evasion, Havoc demons (with their indirect-syscall and sleep-obfuscation features) are stronger out of the box.
-- **Resource-constrained deploy.** The Mythic Docker stack is the heaviest single component in redStack. If you bumped instance types down to save money, Mythic is the first thing to feel it.
+- **Quick one-off shells:** `sliver-client` is faster for a single operator who just needs a short reverse shell.
+- **Evasion-focused work:** Apollo is well-known to AV vendors. For modern evasion, Havoc demons (with their indirect-syscall and sleep-obfuscation features) are stronger out of the box.
+- **Resource-constrained deploy:** The Mythic Docker stack is the heaviest single component in redStack. If you bumped instance types down to save money, Mythic is the first thing to feel it.
 
 ### Sizing tradeoffs
 
@@ -330,13 +330,13 @@ Look for repeated errors. Common: Postgres still initializing on first boot (giv
 
 Two possible causes:
 
-1. **Mythic generated its own admin password and you didn't read it.** The lab password works because cloud-init writes it to `MYTHIC_ADMIN_PASSWORD` in `.env` before Mythic boots. If that injection failed, Mythic falls back to a random password.
+1. **Mythic generated its own admin password and you didn't read it:** The lab password works because cloud-init writes it to `MYTHIC_ADMIN_PASSWORD` in `.env` before Mythic boots. If that injection failed, Mythic falls back to a random password.
 
    ```bash
    sudo cat /opt/Mythic/.env | grep MYTHIC_ADMIN_PASSWORD
    ```
 
-2. **You're using the wrong username.** It's `mythic_admin`, not `admin` (which is the SSH user) or `mythic` (which is the hostname).
+2. **You're using the wrong username:** It's `mythic_admin`, not `admin` (which is the SSH user) or `mythic` (which is the hostname).
 
 ### Apollo build hangs or fails
 
@@ -354,11 +354,11 @@ Look for compilation errors. Most common: missing build parameter (Mythic UI fla
 
 In order:
 
-1. **Listener is running.** Mythic UI > **Installed Services** > **C2 Profiles** > `http` shows "Accepting Connections."
-2. **Network path is clear.** From the redirector: `curl -k -H "X-Request-ID: <token>" -A "Mozilla/5.0..." https://yourdomain.tld/cdn/media/stream/test`. Should return Mythic's 404 (since `/test` isn't a real callback path). 200-with-decoy means the header check failed.
-3. **Agent build parameters match.** In the Apollo agent build, the `headers` field MUST include `X-Request-ID: <token>`, and `post_uri` must start with the configured URI prefix (`cdn/media/stream/...`). Mismatch = decoy page.
-4. **Defender / AV on Windows.** Open Event Viewer, check for Defender quarantine events. The agent never executes.
-5. **Agent is wedged at startup.** Run `apollo.exe` from a cmd prompt and watch for errors / silent exit. If silent, build with `Debug` output format to get verbose logs.
+1. **Listener is running:** Mythic UI > **Installed Services** > **C2 Profiles** > `http` shows "Accepting Connections."
+2. **Network path is clear:** From the redirector: `curl -k -H "X-Request-ID: <token>" -A "Mozilla/5.0..." https://yourdomain.tld/cdn/media/stream/test`. Should return Mythic's 404 (since `/test` isn't a real callback path). 200-with-decoy means the header check failed.
+3. **Agent build parameters match:** In the Apollo agent build, the `headers` field MUST include `X-Request-ID: <token>`, and `post_uri` must start with the configured URI prefix (`cdn/media/stream/...`). Mismatch = decoy page.
+4. **Defender / AV on Windows:** Open Event Viewer, check for Defender quarantine events. The agent never executes.
+5. **Agent is wedged at startup:** Run `apollo.exe` from a cmd prompt and watch for errors / silent exit. If silent, build with `Debug` output format to get verbose logs.
 
 See [[Troubleshooting]] > Agent Won't Callback for the full checklist applying to all C2s.
 

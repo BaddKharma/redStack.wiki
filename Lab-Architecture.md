@@ -83,9 +83,9 @@ See **[[Redirector]]** for the security model in full detail.
 
 The redirector is intentionally isolated in its own VPC to simulate the real-world architecture where C2 backends live on private infrastructure and only the redirector is exposed to the internet. This means:
 
-- **C2 servers have no public IPs.** They are unreachable from the internet by design. The only path to them is through the redirector via VPC peering.
-- **The redirector simulates an external VPS provider.** A real engagement might use a Linode/Vultr/DigitalOcean box for the redirector and corp infrastructure for the C2 backends. This lab mirrors that with VPCs instead of separate cloud providers.
-- **Failure containment.** If the redirector is compromised or burns, the C2 backends are still isolated. Operationally, you can `terraform destroy` and rebuild the redirector while preserving the team server stack (advanced, most users destroy/redeploy the whole lab).
+- **C2 servers have no public IPs:** They are unreachable from the internet by design. The only path to them is through the redirector via VPC peering.
+- **The redirector simulates an external VPS provider:** A real engagement might use a Linode/Vultr/DigitalOcean box for the redirector and corp infrastructure for the C2 backends. This lab mirrors that with VPCs instead of separate cloud providers.
+- **Failure containment:** If the redirector is compromised or burns, the C2 backends are still isolated. Operationally, you can `terraform destroy` and rebuild the redirector while preserving the team server stack (advanced, most users destroy/redeploy the whole lab).
 
 ---
 

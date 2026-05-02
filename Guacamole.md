@@ -24,15 +24,15 @@
 
 Three reasons:
 
-1. **Single public ingress.** The redirector exposes only 80/443 (for C2 callbacks); the seven other lab hosts have no public IPs. Without Guacamole you'd need either: (a) a public SSH endpoint on every host (sprawl + risk), or (b) a separate bastion host (extra cost + complexity). Guacamole IS the bastion, plus it gives you RDP and VNC for free.
-2. **No client install.** Web browser, that's it. Useful when working from a kiosk, a locked-down corporate laptop, an iPad, or any environment where you can't install a full SSH/RDP/VNC client stack.
-3. **Centralized session recording (potential).** Guacamole supports session recording natively. Not enabled in redStack default but can be flipped on for training scenarios where you want to review what an operator did during a session.
+1. **Single public ingress:** The redirector exposes only 80/443 (for C2 callbacks); the seven other lab hosts have no public IPs. Without Guacamole you'd need either: (a) a public SSH endpoint on every host (sprawl + risk), or (b) a separate bastion host (extra cost + complexity). Guacamole IS the bastion, plus it gives you RDP and VNC for free.
+2. **No client install:** Web browser, that's it. Useful when working from a kiosk, a locked-down corporate laptop, an iPad, or any environment where you can't install a full SSH/RDP/VNC client stack.
+3. **Centralized session recording (potential):** Guacamole supports session recording natively. Not enabled in redStack default but can be flipped on for training scenarios where you want to review what an operator did during a session.
 
 ### Tradeoffs
 
-- **Latency.** A web-based RDP session has more latency than a native RDP client because every keystroke and frame goes browser → HTTPS → guacd → RDP. Most operators don't notice for terminal work; you do notice for graphical work like the Havoc Katana client.
-- **Single point of failure.** If `guac` is down, the entire lab is unreachable from the public internet. Mitigations: SSH directly via the AWS instance public IP (Guacamole has its own EIP and an SG rule for instructor SSH from `localPub_ip`), or rebuild via `terraform apply -replace`.
-- **Public attack surface.** HTTPS to `guacadmin/lab_password` is exposed to the entire internet. The lab password is randomly generated per deploy (16 chars + special) but it's still a credential pair on the public internet. Mitigation: `localPub_ip` SG restriction is strongly recommended; consider not deploying to a public IP at all if your threat model warrants it.
+- **Latency:** A web-based RDP session has more latency than a native RDP client because every keystroke and frame goes browser → HTTPS → guacd → RDP. Most operators don't notice for terminal work; you do notice for graphical work like the Havoc Katana client.
+- **Single point of failure:** If `guac` is down, the entire lab is unreachable from the public internet. Mitigations: SSH directly via the AWS instance public IP (Guacamole has its own EIP and an SG rule for instructor SSH from `localPub_ip`), or rebuild via `terraform apply -replace`.
+- **Public attack surface:** HTTPS to `guacadmin/lab_password` is exposed to the entire internet. The lab password is randomly generated per deploy (16 chars + special) but it's still a credential pair on the public internet. Mitigation: `localPub_ip` SG restriction is strongly recommended; consider not deploying to a public IP at all if your threat model warrants it.
 
 ### Why Postgres backend?
 
@@ -109,7 +109,7 @@ After [[Verify]] confirms portal access:
 
 1. **Open the portal URL** from `terraform output deployment_info`.
 2. **Login** as `guacadmin` / lab password.
-3. **You see the connection list.** Click any pre-registered entry to open it in a new browser tab.
+3. **You see the connection list:** Click any pre-registered entry to open it in a new browser tab.
 
 Recommended first session: click **Windows (RDP)**, wait ~10-30 seconds for the desktop to load, confirm the operator workstation is reachable. Then back to the portal and click **Mythic (SSH)** to land in a shell.
 

@@ -26,17 +26,17 @@
 
 ### When Sliver is the right pick
 
-- **CLI-first workflow.** If you prefer a terminal over a browser GUI, Sliver feels natural. Tab-completion, command history, scriptable. Useful for muscle memory transfer to/from real engagements.
-- **Cross-platform implants.** Sliver cross-compiles to Windows / Linux / macOS from a single command. The `--os` and `--arch` flags do the work; no separate builders.
-- **Multi-transport.** HTTP/S is what redStack wires up to the redirector, but Sliver also supports DNS, mTLS, and WireGuard out of the box. Useful when you want to compare beacon characteristics across transports.
-- **One operator, one box, fast.** No Docker stack, no UI server, no DB to manage. Just a daemon and a client. Boots fast, restarts fast.
-- **Cobalt-Strike-like idiom.** If you've used Cobalt or are migrating away from it, Sliver's `sessions`, `use`, `tasks`, `interact` mental model is familiar.
+- **CLI-first workflow:** If you prefer a terminal over a browser GUI, Sliver feels natural. Tab-completion, command history, scriptable. Useful for muscle memory transfer to/from real engagements.
+- **Cross-platform implants:** Sliver cross-compiles to Windows / Linux / macOS from a single command. The `--os` and `--arch` flags do the work; no separate builders.
+- **Multi-transport:** HTTP/S is what redStack wires up to the redirector, but Sliver also supports DNS, mTLS, and WireGuard out of the box. Useful when you want to compare beacon characteristics across transports.
+- **One operator, one box, fast:** No Docker stack, no UI server, no DB to manage. Just a daemon and a client. Boots fast, restarts fast.
+- **Cobalt-Strike-like idiom:** If you've used Cobalt or are migrating away from it, Sliver's `sessions`, `use`, `tasks`, `interact` mental model is familiar.
 
 ### When to skip Sliver
 
-- **Multi-operator coordination at scale.** Sliver supports multiplayer, but Mythic's UI for assigning callbacks to operators, reviewing tasking, and sharing files between operators is more refined. For a 5+ operator engagement, Mythic wins.
-- **Visual demos / training.** A web UI with a callback table is easier to point at on a screen than a CLI. For workshops, lean Mythic or Havoc.
-- **Modern evasion testing.** Sliver implants are well-known to AV vendors. The default Windows implant lights up Defender immediately. For evasion practice, Havoc demons are stronger out of the box.
+- **Multi-operator coordination at scale:** Sliver supports multiplayer, but Mythic's UI for assigning callbacks to operators, reviewing tasking, and sharing files between operators is more refined. For a 5+ operator engagement, Mythic wins.
+- **Visual demos / training:** A web UI with a callback table is easier to point at on a screen than a CLI. For workshops, lean Mythic or Havoc.
+- **Modern evasion testing:** Sliver implants are well-known to AV vendors. The default Windows implant lights up Defender immediately. For evasion practice, Havoc demons are stronger out of the box.
 
 ### Sizing tradeoffs
 
@@ -384,11 +384,11 @@ If missing, generate it manually. The profile is just JSON; copy from the latest
 
 In order:
 
-1. **Listener is running.** `sliver > jobs` should list the HTTP listener on port 80.
-2. **Network path is clear.** From the Sliver host: `curl -k -H "X-Request-ID: <token>" -A "Mozilla/5.0..." https://yourdomain.tld/cloud/storage/objects/test`. Should reach the Sliver listener (404 from Sliver = good). 200 with decoy HTML = redirector header check failed.
-3. **Implant URL matches.** `--http` flag must include the full `/cloud/storage/objects/` prefix and use `https://` (the redirector terminates SSL).
-4. **C2 profile baked the right header.** Compare the `X-Request-ID` value in `redstack-c2-profile.json` against `terraform output deployment_info`. If they don't match, re-generate the profile.
-5. **Defender on Windows.** Check Event Viewer for Defender quarantine. Implant never executes if quarantined.
+1. **Listener is running:** `sliver > jobs` should list the HTTP listener on port 80.
+2. **Network path is clear:** From the Sliver host: `curl -k -H "X-Request-ID: <token>" -A "Mozilla/5.0..." https://yourdomain.tld/cloud/storage/objects/test`. Should reach the Sliver listener (404 from Sliver = good). 200 with decoy HTML = redirector header check failed.
+3. **Implant URL matches:** `--http` flag must include the full `/cloud/storage/objects/` prefix and use `https://` (the redirector terminates SSL).
+4. **C2 profile baked the right header:** Compare the `X-Request-ID` value in `redstack-c2-profile.json` against `terraform output deployment_info`. If they don't match, re-generate the profile.
+5. **Defender on Windows:** Check Event Viewer for Defender quarantine. Implant never executes if quarantined.
 
 See [[Troubleshooting]] > Agent Won't Callback for the full checklist applying to all C2s.
 

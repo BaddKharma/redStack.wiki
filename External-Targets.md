@@ -212,11 +212,11 @@ Stops OpenVPN and removes the `tun0` MASQUERADE rules. The `.ovpn` file is prese
 
 ## Important Notes
 
-- **Only the configured CIDRs are routed.** Traffic to other destinations is unaffected. Add CIDRs to `external_vpn_cidrs` in tfvars if your platform uses different subnets.
-- **The `.ovpn` file persists across reboots.** The tunnel itself doesn't auto-start. Run `sudo systemctl start ext-vpn` after a reboot. WireGuard (`wg-quick@wg0`) is enabled at boot on both instances and comes up automatically.
-- **All internal machines can reach ExtVPN targets.** Routing is configured at the VPC level, Windows, all C2 servers, Kali, and Guacamole can all reach targets through the tunnel.
-- **tun0 IP is dynamic.** It changes with each VPN reconnect. Agents baked with a stale `tun0` IP stop working after reconnect. Check after each reconnect and regenerate if the IP changed.
-- **Callback address choice.** Targets with internet access: use the public Elastic IP (stable, no regeneration). Targets isolated to the VPN: use the `tun0` IP with HTTP.
+- **Only the configured CIDRs are routed:** Traffic to other destinations is unaffected. Add CIDRs to `external_vpn_cidrs` in tfvars if your platform uses different subnets.
+- **The `.ovpn` file persists across reboots:** The tunnel itself doesn't auto-start. Run `sudo systemctl start ext-vpn` after a reboot. WireGuard (`wg-quick@wg0`) is enabled at boot on both instances and comes up automatically.
+- **All internal machines can reach ExtVPN targets:** Routing is configured at the VPC level, Windows, all C2 servers, Kali, and Guacamole can all reach targets through the tunnel.
+- **tun0 IP is dynamic:** It changes with each VPN reconnect. Agents baked with a stale `tun0` IP stop working after reconnect. Check after each reconnect and regenerate if the IP changed.
+- **Callback address choice:** Targets with internet access: use the public Elastic IP (stable, no regeneration). Targets isolated to the VPN: use the `tun0` IP with HTTP.
 
 ---
 

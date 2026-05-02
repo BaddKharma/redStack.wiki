@@ -120,9 +120,9 @@ To resume: `aws ec2 start-instances --instance-ids ...` or via Console. Instance
 
 In priority order:
 
-1. **Default: `terraform destroy` after each session.** Cheapest by far.
-2. **Smaller instance types for short demos.** Mythic and Havoc can run on t3.small for low-load testing (memory pressure, but feasible).
-3. **Skip Kali if not using AD work.** Add `count = 0` lifecycle to `kali.tf` (advanced, not officially supported but trivial).
+1. **Default: `terraform destroy` after each session:** Cheapest by far.
+2. **Smaller instance types for short demos:** Mythic and Havoc can run on t3.small for low-load testing (memory pressure, but feasible).
+3. **Skip Kali if not using AD work:** Add `count = 0` lifecycle to `kali.tf` (advanced, not officially supported but trivial).
 4. **Set a CloudWatch billing alarm** in the AWS Billing Console. Triggers an email if monthly charges exceed a threshold. Best safeguard against forgotten resources.
 
 ---

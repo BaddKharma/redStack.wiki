@@ -28,9 +28,9 @@
 
 Three reasons C2 traffic should never hit the C2 server directly:
 
-1. **Burn isolation.** When the redirector's IP/domain gets flagged or burned during an engagement, you destroy and rebuild only the redirector. The C2 server retains its callbacks and tasking history. With redStack, this is a `terraform taint aws_instance.redirector && terraform apply` away (advanced; not the default flow). Without a redirector, a burn requires rebuilding everything.
-2. **OPSEC.** A redirector lets you blend C2 traffic into "normal" looking patterns: legitimate-looking URI prefixes (CDN/cloud paths), scanner blocking via `redirect.rules`, decoy responses for unauthorized requests. The C2 server itself doesn't have to look HTTP-fluent; the redirector handles the appearance.
-3. **Multiple C2 backends behind one front door.** Mythic, Sliver, and Havoc all sit behind the same redirector with different URI prefixes. From the target's perspective, all callbacks go to a single domain. Operators can run multiple C2s in parallel for redundancy or compartmentalization.
+1. **Burn isolation:** When the redirector's IP/domain gets flagged or burned during an engagement, you destroy and rebuild only the redirector. The C2 server retains its callbacks and tasking history. With redStack, this is a `terraform taint aws_instance.redirector && terraform apply` away (advanced; not the default flow). Without a redirector, a burn requires rebuilding everything.
+2. **OPSEC:** A redirector lets you blend C2 traffic into "normal" looking patterns: legitimate-looking URI prefixes (CDN/cloud paths), scanner blocking via `redirect.rules`, decoy responses for unauthorized requests. The C2 server itself doesn't have to look HTTP-fluent; the redirector handles the appearance.
+3. **Multiple C2 backends behind one front door:** Mythic, Sliver, and Havoc all sit behind the same redirector with different URI prefixes. From the target's perspective, all callbacks go to a single domain. Operators can run multiple C2s in parallel for redundancy or compartmentalization.
 
 ### Public mode vs. closed mode
 

@@ -63,11 +63,11 @@ Beyond the seven instances, `terraform apply` creates ~50 AWS resources:
 
 These are deliberate omissions. None are required.
 
-- **No S3 buckets, RDS, Lambda, or other services.** redStack is EC2-only.
-- **No IAM roles or instance profiles.** Operator credentials are passed via SSH key + lab password.
-- **No CloudWatch logs or alarms.** Local logs only on each host (`/var/log/user-data.log`, Apache logs, etc.). You can add a billing alarm in the AWS Billing Console if you want, see [[Cost-Management]].
-- **No Route 53 records.** You point your domain via your registrar (open mode only). Closed mode uses the public IP directly.
-- **No SSH key pair.** You create this in [[Prerequisites]] before deploy; Terraform references it by name.
+- **No S3 buckets, RDS, Lambda, or other services:** redStack is EC2-only.
+- **No IAM roles or instance profiles:** Operator credentials are passed via SSH key + lab password.
+- **No CloudWatch logs or alarms:** Local logs only on each host (`/var/log/user-data.log`, Apache logs, etc.). You can add a billing alarm in the AWS Billing Console if you want, see [[Cost-Management]].
+- **No Route 53 records:** You point your domain via your registrar (open mode only). Closed mode uses the public IP directly.
+- **No SSH key pair:** You create this in [[Prerequisites]] before deploy; Terraform references it by name.
 
 ---
 
