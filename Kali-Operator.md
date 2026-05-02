@@ -1,8 +1,20 @@
-# Kali Operator
+<!-- markdownlint-disable MD041 MD060 MD033 MD040 MD028 -->
 
-The Kali Linux operator workstation is a dedicated Linux box for the AD enumeration, attack, and tunneling work that doesn't fit cleanly on the Windows operator. It lives in the Teamserver VPC alongside the C2 servers and is reachable only through Guacamole (SSH always; XRDP when in GUI mode).
+# 🐉 Kali Operator
 
-This page covers the deployment-time choices, the post-deployment workflow, the curated tool installer, and the SSH port-forwarding patterns for getting Meterpreter / msf callbacks back through the redirector.
+> A dedicated Linux box for the AD enumeration, attack, and tunneling work that doesn't fit cleanly on the Windows operator. Lives in the Teamserver VPC, reachable through Guacamole (SSH always; XRDP when in GUI mode).
+
+**On this page:** AMI subscription · headless vs GUI mode selection · admin user rename · post-deploy GUI conversion · the curated 21-package install-kali-tools script · SSH port-forwarding for Meterpreter callbacks · common AD attack workflows · troubleshooting.
+
+| At a glance |  |
+|--|--|
+| **Hostname** | `kali` (private VPC only) |
+| **SSH user** | `admin` (renamed from AMI default `kali`) |
+| **Default mode** | `headless` (t3.medium, 30 GB) |
+| **GUI mode** | `gui` (t3.large, 50 GB, XFCE + XRDP) |
+| **Post-deploy GUI conversion** | `sudo kali-go-gui` |
+| **Tool installer** | `sudo install-kali-tools` (21-package AD/enum lineup) |
+| **Marketplace EULA** | one-time per AWS account, see Step 0.5 |
 
 ---
 

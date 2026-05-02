@@ -1,6 +1,19 @@
-# Mythic C2
+<!-- markdownlint-disable MD041 MD060 MD033 MD040 -->
 
-This page walks through getting an initial Apollo beacon back to Mythic through the redirector. The goal isn't to teach Mythic — it's to confirm the redStack environment is wired correctly end-to-end. For full Mythic documentation, see the [official Mythic docs](https://docs.mythic-c2.net).
+# 📡 Mythic C2
+
+> Get an initial Apollo beacon back to Mythic through the redirector and confirm the lab is wired correctly end-to-end.
+
+**On this page:** verify pre-installed profiles · access the Mythic UI · generate Apollo agent · deploy on Windows operator · confirm callback flow through the redirector.
+
+| At a glance |  |
+|--|--|
+| **Style** | Modular, multi-operator, web-driven |
+| **Web UI** | `https://mythic:7443` from the Windows operator workstation |
+| **URI prefix** | `/cdn/media/stream/` (stripped before forward to Mythic) |
+| **Default agent** | Apollo (.NET, Windows) |
+| **Time to first beacon** | ~5 minutes once you reach this page |
+| **Full docs** | [official Mythic docs](https://docs.mythic-c2.net) |
 
 > [!NOTE]
 > About Mythic: a collaborative C2 framework with a modern web GUI. Modular architecture where agents (called "payloads") and communication profiles install separately as Docker containers. Built-in task manager, file browser, and credential storage. Well suited for multi-operator engagements.

@@ -1,23 +1,39 @@
-### Getting Started
+<!-- markdownlint-disable MD041 -->
+
+### 🚀 Getting Started
 
 - [[Home]]
-- [README (deploy)](https://github.com/BaddKharma/redStack/blob/main/README.md)
+- [[Quick-Start]]
 
-### C2 Frameworks
+### 🔧 Deploy the Lab
+
+- [[Prerequisites]]
+- [[Deployment-Modes]]
+- [[Deploy]]
+- [[Verify]]
+
+### 🗺️ Reference
+
+- [[Lab-Architecture]]
+- [[Lab-Inventory]]
+- [[SSH-Access]]
+- [[Cost-Management]]
+
+### 📡 C2 Frameworks
 
 - [[Mythic-C2]]
 - [[Sliver-C2]]
 - [[Havoc-C2]]
 
-### Operator Workstations
+### 🛠️ Operator Workstations
 
 - [[Kali-Operator]]
 
-### Infrastructure
+### 🌍 Infrastructure
 
 - [[Apache-Redirector]]
 - [[External-Targets]]
 
-### Reference
+### 🆘 Help
 
 - [[Troubleshooting]]

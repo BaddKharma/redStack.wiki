@@ -1,8 +1,35 @@
-# Apache Redirector
+<!-- markdownlint-disable MD041 MD060 -->
 
-This page covers post-deployment configuration of the redirector: SSL certificate provisioning, the three-layer security model (redirect.rules + header + URI prefix), and log review.
+# 🛡️ Apache Redirector
 
-The redirector is the public face of the lab. It runs Apache with mod_proxy/mod_rewrite/mod_ssl, serves a CloudEdge CDN decoy page when traffic doesn't match the C2 ingress criteria, and proxies legitimate C2 traffic to the appropriate backend (Mythic, Sliver, or Havoc) based on URI prefix and a custom HTTP header.
+> The public face of the lab. Apache with mod_proxy/mod_rewrite/mod_ssl serves a CloudEdge CDN decoy page when traffic fails ingress criteria, and proxies legitimate C2 traffic to Mythic / Sliver / Havoc based on URI prefix and a custom HTTP header.
+
+**On this page:** SSL certificate provisioning · three-layer security model (redirect.rules + header + URI prefix) · log review.
+
+---
+
+## How a Request Flows Through
+
+Every request that hits the redirector goes through three sequential checks before traffic is proxied to a backend. If any check fails, the request gets dropped or redirected to the decoy.
+
+```mermaid
+flowchart TD
+    A[Internet request<br/>https://redirector] --> B{Layer 1<br/>redirect.rules<br/>scanner / AV / TOR check}
+    B -->|matches blocklist| C[❌ 403 Forbidden]
+    B -->|passes| D{Layer 2<br/>X-Request-ID header<br/>matches token?}
+    D -->|missing / wrong| E[🪧 CloudEdge CDN<br/>decoy page]
+    D -->|valid| F{Layer 3<br/>URI prefix routing}
+    F -->|/cdn/media/stream/| G[✅ Mythic backend<br/>prefix stripped]
+    F -->|/cloud/storage/objects/| H[✅ Sliver backend<br/>prefix stripped]
+    F -->|/edge/cache/assets/| I[✅ Havoc backend<br/>full path preserved]
+    F -->|no match| E
+
+    style C fill:#5a1a1a,stroke:#ff6b6b
+    style E fill:#3a3a1a,stroke:#ffd93d
+    style G fill:#1a4a1a,stroke:#6bcf6b
+    style H fill:#1a4a1a,stroke:#6bcf6b
+    style I fill:#1a4a1a,stroke:#6bcf6b
+```
 
 ---
 

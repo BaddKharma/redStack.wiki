@@ -1,38 +1,84 @@
+<!-- markdownlint-disable MD041 MD060 -->
+
+![redStack Banner](redStack-banner.png)
+
 # redStack Wiki
 
-Welcome to the redStack operator reference. The main repository's [README](https://github.com/BaddKharma/redStack/blob/main/README.md) covers everything you need to **deploy** the lab. This wiki covers everything you need to **operate** it.
+> A self-contained Boot-to-Breach lab on AWS. Deploy a full red-team training environment in ~30 minutes — three C2 frameworks, a Linux operator, a Windows operator, an Apache redirector, and a Guacamole portal.
 
-If you're new here, deploy first using the README, then come back here when you have a running lab and want to start doing things with it.
-
----
-
-## What's in this wiki
-
-### Per-C2 walkthroughs
-
-Each C2 framework has its own page covering server access, listener setup, payload generation, and the full flow to land an initial beacon on the Windows operator workstation.
-
-- [[Mythic-C2]] — Pre-installed C2 profiles, agent generation, deployment, callback verification
-- [[Sliver-C2]] — Server access, C2 profile import, HTTP listener, implant generation, callback verification
-- [[Havoc-C2]] — Build script, teamserver, desktop client, listener, demon generation, callback verification
-
-### Operator workstations
-
-- [[Kali-Operator]] — Headless vs GUI, the curated 21-package AD/enum tool installer, SSH port forwarding for callbacks, AD attack workflows
-
-### Infrastructure deep dives
-
-- [[Apache-Redirector]] — SSL certificate management, header + URI gating, request flow, log review
-- [[External-Targets]] — HTB / VulnLab / Proving Grounds Pro Lab routing via OpenVPN + WireGuard
-
-### Reference
-
-- [[Troubleshooting]] — Connectivity checks, component health, fixes for common failures
+This wiki is the operator handbook. The [main repository's README](https://github.com/BaddKharma/redStack/blob/main/README.md) is a thin landing page; everything you actually need to deploy and run the lab lives here.
 
 ---
 
-## How this wiki is structured
+## 🚀 Just Want to Deploy?
 
-The wiki is intentionally light. Most pages assume you have a running redStack deployment and want to do something specific with one component. They're not tutorials from scratch — the README handles that. Cross-links between pages use `[[Page-Name]]` syntax.
+Follow these in order:
 
-Image and GIF placeholders are scattered through pages where a screenshot or short terminal recording would help — these will be filled in over time. If you've taken a useful screenshot of a redStack workflow, contributions welcome.
+| Step | Page                                                          | What you'll do                                                          |
+| ---- | ------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1    | **[[Prerequisites]]**                                         | AWS account, IAM, CLI, SSH key, Kali Marketplace subscription           |
+| 2    | **[[Deploy]]**                                                | Configure tfvars, `terraform apply`, point DNS                          |
+| 3    | **[[Verify]]**                                                | Access Guacamole, Windows, confirm internal connectivity                |
+| 4    | **[[Apache-Redirector]]**                                     | SSL certificate + connectivity test                                     |
+| 5    | One of: **[[Mythic-C2]]** / **[[Sliver-C2]]** / **[[Havoc-C2]]** | Generate first agent, confirm callback through redirector            |
+
+Total clock time: 45-90 minutes. The first deploy is the longest because Havoc compiles from source on first boot.
+
+> [!TIP]
+> Returning operator who's done this before? Skip to **[[Quick-Start]]** for the abbreviated path.
+
+---
+
+## 🗺️ Lab at a Glance
+
+> [!IMPORTANT]
+> **[!IMAGE PLACEHOLDER — lab architecture diagram]** A clean architecture overview screenshot or hand-drawn diagram showing the two VPCs, the redirector as the public entry point, the C2 servers behind it, and the operator workstations (Windows + Kali) attached to Guacamole.
+
+**Two VPCs, peered.** The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows operator / Kali operator. The Redirector VPC holds the public-facing Apache redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable through Guacamole.
+
+See **[[Lab-Architecture]]** for the full diagram and traffic flow, **[[Lab-Inventory]]** for the host-by-host table, and **[[Deployment-Modes]]** for choosing between public-internet mode (Let's Encrypt + domain) and closed-environment mode (HTB / VulnLab / Proving Grounds via OpenVPN).
+
+---
+
+## 📡 The Three C2 Frameworks
+
+| Framework | Style                                       | Web UI                          | First-beacon walkthrough |
+| --------- | ------------------------------------------- | ------------------------------- | ------------------------ |
+| Mythic    | Modular, multi-operator, web-driven         | Yes (port 7443 from Windows op) | **[[Mythic-C2]]**        |
+| Sliver    | CLI console, BishopFox                      | No (CLI only)                   | **[[Sliver-C2]]**        |
+| Havoc     | GUI client (Katana), C demons, evasion-focused | Qt client over Guacamole VNC | **[[Havoc-C2]]**         |
+
+All three sit behind the Apache redirector with header validation and URI-prefix routing. See **[[Apache-Redirector]]** for the security model.
+
+---
+
+## 🛠️ Operator Workstations
+
+- **Windows Operator** — Server 2022 with Mythic / Sliver / Havoc clients, Chromium, MobaXterm, 7-Zip pre-installed. Access via Guacamole RDP.
+- **[[Kali-Operator]]** — Headless or GUI Kali Linux with a curated 21-package AD enumeration + attack lineup behind a single command. SSH port forwarding documented for Meterpreter callbacks through the redirector.
+
+---
+
+## 🌐 External Target Environments
+
+If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the target network. See **[[External-Targets]]**.
+
+---
+
+## 🆘 When Something Breaks
+
+**[[Troubleshooting]]** — connectivity checks, component health, fixes for the failure modes that actually come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
+
+---
+
+## 💰 Cost Management
+
+The default deploy is roughly **$0.21/hour** of compute. With `terraform destroy` between sessions, expected monthly cost lands around **$5-9/month** for typical 5-10 hr/week study cadence. See **[[Cost-Management]]** for the full breakdown and stop-vs-destroy tradeoffs.
+
+---
+
+## How This Wiki Is Structured
+
+Pages are organized around what you're trying to do, not around the codebase layout. Most assume you have a running redStack deployment and are looking for a specific operation. They are not tutorials from scratch — that's what the deployment pages are for.
+
+Cross-page links use `[[Page-Name]]` syntax. Image and GIF placeholders are scattered through pages where a screenshot or short terminal recording would help — these will be filled in over time. If you've taken a useful screenshot of a redStack workflow, contributions welcome via the wiki repo.

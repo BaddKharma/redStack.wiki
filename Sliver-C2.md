@@ -1,6 +1,19 @@
-# Sliver C2
+<!-- markdownlint-disable MD041 MD060 MD033 MD040 -->
 
-This page walks through getting an initial Sliver implant back through the redirector. The goal isn't to teach Sliver — it's to confirm the redStack environment is wired correctly end-to-end. For full Sliver documentation, see the [Sliver wiki](https://github.com/BishopFox/sliver/wiki).
+# 📡 Sliver C2
+
+> Get an initial Sliver implant back through the redirector and confirm the lab is wired correctly end-to-end.
+
+**On this page:** access the Sliver server · import the redstack C2 profile · start the HTTP listener · generate a Windows implant · deploy on the Windows operator · verify callback flow.
+
+| At a glance |  |
+|--|--|
+| **Style** | CLI console, multi-operator daemon |
+| **Console** | `sliver-client` after SSH-ing into the Sliver host |
+| **URI prefix** | `/cloud/storage/objects/` (stripped before forward to Sliver) |
+| **Default implant** | Cross-compiled Windows `.exe` |
+| **Time to first beacon** | ~3 minutes once you reach this page |
+| **Full docs** | [Sliver wiki](https://github.com/BishopFox/sliver/wiki) |
 
 > [!NOTE]
 > About Sliver: an open-source C2 framework developed by BishopFox, designed as a modern alternative to Cobalt Strike. Supports HTTP/S, DNS, mTLS, and WireGuard transports. Cross-compiles implants for Windows, Linux, and macOS. CLI-driven through an interactive console with multiplayer support so multiple operators can attach to a shared daemon simultaneously.

@@ -1,6 +1,19 @@
-# Havoc C2
+<!-- markdownlint-disable MD041 MD060 MD033 MD040 -->
 
-This page walks through getting an initial Havoc demon back through the redirector. The goal isn't to teach Havoc — it's to confirm the redStack environment is wired correctly end-to-end. For full Havoc documentation, see the [Havoc Framework docs](https://havocframework.com/docs).
+# 📡 Havoc C2
+
+> Get an initial Havoc demon back through the redirector and confirm the lab is wired correctly end-to-end.
+
+**On this page:** build Havoc from source (one-time, ~20 min) · connect the Katana GUI client over VNC · create the listener · generate a demon · deploy on the Windows operator · verify callback flow.
+
+| At a glance |  |
+|--|--|
+| **Style** | Qt GUI client, evasion-focused C demons |
+| **Client access** | Guacamole > **Havoc C2 Desktop (VNC)** > XFCE > Katana client |
+| **URI prefix** | `/edge/cache/assets/` (full path preserved on forward) |
+| **First-deploy build time** | 15-25 minutes (Go + Qt5) |
+| **Time to first beacon (after build)** | ~5 minutes |
+| **Full docs** | [Havoc Framework docs](https://havocframework.com/docs) |
 
 > [!NOTE]
 > About Havoc: a modern open-source C2 framework developed by Paul Ungur (5pider) with a focus on evasion and advanced post-exploitation. Qt-based GUI client (the "Katana" client) connects to a remote teamserver, similar in model to Cobalt Strike. Demons are written in C and include features like indirect syscalls and sleep obfuscation, popular for practicing modern evasion techniques.

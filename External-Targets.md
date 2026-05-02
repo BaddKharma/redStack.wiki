@@ -1,68 +1,51 @@
-# External Target Environments (HTB / VL / PG)
+<!-- markdownlint-disable MD041 MD060 MD033 MD040 MD028 -->
 
-This page covers routing traffic from the internal lab (Windows operator, Kali, C2 servers) to external CTF / training platforms — HackTheBox, VulnLab, Proving Grounds Pro Labs, etc. — through the redirector's OpenVPN tunnel.
+# 🌐 External Target Environments (HTB / VL / PG)
+
+> Route traffic from the internal lab (Windows operator, Kali, C2 servers) to external CTF / training platforms — HackTheBox, VulnLab, Proving Grounds Pro Labs — through the redirector's OpenVPN tunnel.
 
 > [!NOTE]
-> This page is for **closed-environment** deployments only. The default redStack deployment uses a public domain, trusted TLS, and htaccess scanner filtering. Only follow this page if you are connecting to an isolated platform via OpenVPN where targets cannot reach the public internet.
+> **Closed-environment only.** The default redStack uses a public domain, trusted TLS, and htaccess scanner filtering. Only follow this page when connecting to an isolated platform via OpenVPN where targets cannot reach the public internet.
+
+| At a glance |  |
+|--|--|
+| **tfvar to enable** | `enable_external_vpn = true` |
+| **Recommended companion** | `enable_redirector_htaccess_filtering = false` |
+| **Default routed CIDRs** | `10.10.0.0/16`, `10.13.0.0/16`, `10.129.0.0/16` |
+| **Setup time** | Fully automatic at boot. ~5 min after `apply`. |
+| **Manual step per session** | drop `.ovpn` file in `~/vpn/` on redirector, `sudo systemctl start ext-vpn` |
 
 ---
 
 ## How It Works
 
-```
-+----------------------------------------------------------------------+
-|             EXTERNAL VPN ROUTING ARCHITECTURE                        |
-+----------------------------------------------------------------------+
+```mermaid
+flowchart TB
+    subgraph TS["🏢 TeamServer VPC (10.50.0.0/16)"]
+        direction TB
+        clients["mythic · sliver · havoc<br/>WIN-OPERATOR · kali"]
+        guac["guacamole<br/>10.50.x.x<br/>wg0: 10.100.0.2/30<br/>① VPC route → guacamole ENI<br/>② MASQUERADE on wg0"]
+        clients -->|ExtVPN-bound traffic<br/>10.10/13/129.0.0/16| guac
+    end
 
-+--------------------------------------------------+
-|  TeamServer VPC (10.50.0.0/16)                   |
-|                                                  |
-|  [mythic] [sliver] [havoc] [WIN-OPERATOR] [kali] |
-|       \        |        /          /        /   |
-|        +-------+---------+--------+---------+    |
-|                |                                 |
-|   (1) VPC route table -- ExtVPN CIDRs:           |
-|       10.10.0.0/16  }                            |
-|       10.13.0.0/16  } -> guacamole ENI           |
-|       10.129.0.0/16 }   (same VPC, no drop)      |
-|                |                                 |
-|                v                                 |
-|   +------------------------------------------+   |
-|   | guacamole (10.50.x.x)                    |   |
-|   | wg0: 10.100.0.2/30                       |   |
-|   | (2) MASQUERADE on wg0                    |   |
-|   |     src -> 10.100.0.2                    |   |
-|   +------------------------------------------+   |
-+-------------------------|------------------------+
-                          |
-                          | (2) WireGuard UDP :51820
-                          |     travels via VPC peering
-                          |     frames dst: 10.60.x.x  <- passes peering
-                          |
-+-------------------------|------------------------+
-|  Redirector VPC (10.60.0.0/16)                   |
-|                         v                        |
-|   +------------------------------------------+   |
-|   | redirector (10.60.x.x) ELST IP: <Pub.IP> |   |
-|   | wg0: 10.100.0.1/30 (server, UDP :51820)  |   |
-|   | (3) decapsulate / FORWARD wg0 -> tun0    |   |
-|   | (4) MASQUERADE on tun0 (src -> tun0 IP)  |   |
-|   | tun0: <dynamic>                          |   |
-|   +------------------------------------------+   |
-+-------------------------|------------------------+
-                          |
-                          | (5) OpenVPN UDP (ext-vpn service)
-                          |     outbound from redirector Elastic IP
-                          v
-             [HTB / VL / PG VPN Server]
-              assigns tun0 IP, routes into target network
-                          |
-                          v
-             [ExtVPN Target Networks]
-              10.10.0.0/16, 10.13.0.0/16, 10.129.0.0/16
+    subgraph RD["🌍 Redirector VPC (10.60.0.0/16)"]
+        direction TB
+        redir["redirector<br/>10.60.x.x  +  Elastic IP<br/>wg0: 10.100.0.1/30<br/>③ decapsulate WG → forward to tun0<br/>④ MASQUERADE on tun0"]
+    end
+
+    guac -->|③ WireGuard UDP :51820<br/>(over VPC peering)| redir
+
+    redir -->|⑤ OpenVPN UDP<br/>from Elastic IP| vpnsrv["🔐 HTB / VL / PG<br/>VPN Server"]
+    vpnsrv --> targets["🎯 Target Networks<br/>10.10.0.0/16<br/>10.13.0.0/16<br/>10.129.0.0/16"]
+
+    style clients fill:#1a3a5a,stroke:#6bb6ff,color:#fff
+    style guac fill:#2a4a6a,stroke:#6bb6ff,color:#fff
+    style redir fill:#5a3a1a,stroke:#ffb86b,color:#fff
+    style vpnsrv fill:#3a1a3a,stroke:#ff6bff,color:#fff
+    style targets fill:#1a3a1a,stroke:#6bcf6b,color:#fff
 ```
 
-**Double NAT:** teamserver source IP > `10.100.0.2` (guacamole MASQUERADE on wg0) > tun0 IP (redirector MASQUERADE on tun0). ExtVPN target replies to tun0 IP; conntrack reverses both NATs on the way back.
+**Double NAT path:** teamserver source IP → `10.100.0.2` (guacamole MASQUERADE on wg0) → tun0 IP (redirector MASQUERADE on tun0). The ExtVPN target replies to tun0 IP; conntrack reverses both NATs on the way back.
 
 ### Why WireGuard?
 
