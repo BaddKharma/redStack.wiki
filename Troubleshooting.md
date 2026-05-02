@@ -6,7 +6,7 @@ Reference for components misbehaving after deployment. Each section names a spec
 
 ## Connectivity Checks
 
-### C2 Server Isolation
+### - C2 Server Isolation
 
 All three C2 servers (Mythic, Sliver, Havoc) have no public IPs. All C2 traffic must flow through the redirector. From the redirector:
 
@@ -16,7 +16,7 @@ ping -c 3 sliver
 ping -c 3 havoc
 ```
 
-### Verify Agent Callbacks
+### - Verify Agent Callbacks
 
 | C2 | Where to look |
 | -- | ------------- |
@@ -24,7 +24,7 @@ ping -c 3 havoc
 | Sliver | `sessions` command in the Sliver console |
 | Havoc | Active sessions in the Havoc client |
 
-### Review Redirector Logs
+### - Review Redirector Logs
 
 ```bash
 sudo tail -20 /var/log/apache2/redirector-ssl-access.log
@@ -43,7 +43,7 @@ URI prefixes identify which C2 is receiving traffic:
 
 ## Component Health Checks
 
-### Mythic
+### - Mythic
 
 ```bash
 cd /opt/Mythic
@@ -60,7 +60,7 @@ sudo cat /opt/Mythic/.env | grep MYTHIC_ADMIN_PASSWORD
 
 Web UI from the Windows workstation: `https://mythic:7443`. Login `mythic_admin` / password from above.
 
-### Guacamole
+### - Guacamole
 
 ```bash
 docker ps
@@ -68,7 +68,7 @@ docker ps
 
 Expected: 3 containers all up: `guacamole/guacamole`, `postgres:15`, `guacamole/guacd`.
 
-### Redirector
+### - Redirector
 
 ```bash
 sudo /home/admin/test_redirector.sh
@@ -102,7 +102,7 @@ curl -sk -A "$UA" -H "X-Request-ID: $HEADER_VALUE" https://$TARGET/cdn/media/str
 > [!NOTE]
 > AWS and Azure cloud IP blocks are **commented out by default** in `redirect.rules` because this lab runs in AWS. If you deploy outside cloud environments you can re-enable them by editing `/etc/apache2/redirect.rules` and uncommenting the relevant blocks, then `sudo systemctl reload apache2`.
 
-### Sliver
+### - Sliver
 
 ```bash
 which sliver-server
@@ -110,7 +110,7 @@ which sliver-server
 
 If missing, see [Sliver not installed](#sliver-not-installed) below.
 
-### Havoc
+### - Havoc
 
 ```bash
 sudo systemctl status havoc
@@ -118,7 +118,7 @@ sudo systemctl status havoc
 
 If not running: `sudo systemctl start havoc`. If the binary is missing, see [Havoc build failed](#havoc-build-failed) below.
 
-### SSH Connections via Guacamole
+### - SSH Connections via Guacamole
 
 Each Guacamole SSH connection should connect without a password prompt and land at the correct hostname:
 
@@ -308,13 +308,13 @@ sudo /home/admin/test_redirector.sh
 
 ## Terraform Errors
 
-### `OptInRequired` on first apply
+### - `OptInRequired` on first apply
 
 **Cause:** AWS Marketplace EULA for the Kali Linux AMI hasn't been accepted on this account.
 
 **Fix:** Visit <https://aws.amazon.com/marketplace/pp/prodview-fznsw3f7mq7to>, click **Continue to Subscribe**, then **Accept Terms**. Re-run `terraform apply`, no state cleanup needed. See README Step 0.5.
 
-### `InvalidKeyPair.NotFound`
+### - `InvalidKeyPair.NotFound`
 
 ```bash
 # List available keys
@@ -322,7 +322,7 @@ aws ec2 describe-key-pairs --query 'KeyPairs[].KeyName'
 # Update terraform.tfvars with correct name
 ```
 
-### `VPCLimitExceeded`
+### - `VPCLimitExceeded`
 
 AWS accounts have a default limit of 5 VPCs per region. redStack creates 2 (team server + redirector), so you need at least 2 free slots.
 

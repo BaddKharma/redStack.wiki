@@ -30,7 +30,7 @@
 
 </summary>
 
-### When Mythic is the right pick
+### - When Mythic is the right pick
 
 Reach for Mythic when any of these matter:
 
@@ -39,13 +39,13 @@ Reach for Mythic when any of these matter:
 - **Cross-platform agents:** Apollo (Windows .NET) is what redStack ships, but the Mythic ecosystem includes Poseidon (macOS/Linux), Athena (.NET / Linux / macOS), Medusa (Python), Hannibal (Linux), Freyja (Go cross-platform), and others. Add via `mythic-cli install github <agent-repo>`.
 - **Built-in tasking history:** Every operator command, payload spawn, and callback event is recorded with operator attribution. Useful for training reviews.
 
-### When to skip Mythic
+### - When to skip Mythic
 
 - **Quick one-off shells:** `sliver-client` is faster for a single operator who just needs a short reverse shell.
 - **Evasion-focused work:** Apollo is well-known to AV vendors. For modern evasion, Havoc demons (with their indirect-syscall and sleep-obfuscation features) are stronger out of the box.
 - **Resource-constrained deploy:** The Mythic Docker stack is the heaviest single component in redStack. If you bumped instance types down to save money, Mythic is the first thing to feel it.
 
-### Sizing tradeoffs
+### - Sizing tradeoffs
 
 Default `t3.medium` (2 vCPU, 4 GB RAM, 30 GB disk):
 
@@ -55,7 +55,7 @@ Default `t3.medium` (2 vCPU, 4 GB RAM, 30 GB disk):
 
 Disk: 30 GB is enough for the core stack + a couple of extra agents. Each additional agent container is ~500 MB pulled. Bump root volume size if you plan to test many agent types.
 
-### What ships pre-installed
+### - What ships pre-installed
 
 | Component | Where |
 |-----------|-------|
@@ -67,7 +67,7 @@ Disk: 30 GB is enough for the core stack + a couple of extra agents. Each additi
 
 The HTTP profile is pre-configured with the redStack `X-Request-ID` token at boot time so agents you generate Just Work with the redirector.
 
-### Operations model
+### - Operations model
 
 Mythic is designed to outlive a single operator session. The Postgres database persists callbacks, payloads, tasking history, and operator accounts in a Docker volume. If you `terraform destroy`, that volume is wiped. If you `mythic-cli stop && mythic-cli start`, state survives.
 
@@ -84,7 +84,7 @@ For longer engagements where you want to preserve callbacks across sessions, see
 
 </summary>
 
-### What runs where
+### - What runs where
 
 ```
 mythic (Debian 12) [t3.medium, EBS gp3 30 GB]
@@ -98,7 +98,7 @@ mythic (Debian 12) [t3.medium, EBS gp3 30 GB]
 └── /etc/hosts                         pre-populated with all lab hostnames
 ```
 
-### mythic-cli quick reference
+### - mythic-cli quick reference
 
 All commands run from `/opt/Mythic/` as root.
 
@@ -112,7 +112,7 @@ All commands run from `/opt/Mythic/` as root.
 | `sudo ./mythic-cli uninstall <service>` | Remove an installed profile / agent |
 | `sudo ./mythic-cli config` | Print current config from `.env` |
 
-### Adding more agents
+### - Adding more agents
 
 Common additions from the official catalog:
 
@@ -136,7 +136,7 @@ sudo ./mythic-cli start
 
 Browse the full catalog at [github.com/MythicAgents](https://github.com/MythicAgents). Each agent's README documents its build parameters and supported OS.
 
-### Adding more C2 profiles
+### - Adding more C2 profiles
 
 ```bash
 # DNS C2
@@ -149,7 +149,7 @@ sudo ./mythic-cli install github https://github.com/MythicC2Profiles/websocket
 > [!IMPORTANT]
 > If you add profiles other than HTTP, the redStack Apache redirector won't proxy them out of the box. The redirector is only configured for HTTP-on-port-80-from-Mythic. DNS and websocket profiles need separate ingress paths (DNS resolver on the redirector, additional WebSocket VirtualHost, etc.). Out of scope for redStack default; possible to add manually.
 
-### HTTP profile customization
+### - HTTP profile customization
 
 The default HTTP profile is configured at boot via `mythic_setup.sh`. Key generation parameters:
 
@@ -159,7 +159,7 @@ The default HTTP profile is configured at boot via `mythic_setup.sh`. Key genera
 
 To customize after deploy: open the Mythic UI > **Installed Services** > **C2 Profiles** > **http** > edit profile config. Restart the profile (the Start/Stop buttons in the UI).
 
-### Resetting between sessions
+### - Resetting between sessions
 
 ```bash
 # Wipe ALL state (callbacks, payloads, tasking history)
@@ -171,7 +171,7 @@ sudo ./mythic-cli start
 
 This survives a `terraform destroy && apply` cycle automatically (since destroy wipes the EBS volume entirely). Use the `docker volume prune` only when you want to reset within a running session.
 
-### Web UI access from outside the Windows workstation
+### - Web UI access from outside the Windows workstation
 
 By default Mythic UI is reachable only at `https://mythic:7443` from inside the lab (because Mythic has no public IP and the Windows hostname-resolution magic). If you want to reach it from your host laptop:
 
@@ -196,7 +196,7 @@ Same applies for `mythic-cli` ops if you want to drive Mythic remotely instead o
 
 The walkthrough to confirm Mythic is wired correctly. Assumes [[Verify]] is complete and the [[Redirector]] cert step is done (open mode).
 
-### Step 1: Verify Pre-Installed Profiles and Agents
+### - Step 1: Verify Pre-Installed Profiles and Agents
 
 ```bash
 ssh admin@mythic
@@ -219,7 +219,7 @@ sudo ./mythic-cli stop && sleep 10 && sudo ./mythic-cli start
 
 **Checkpoint:** `apollo` and `http` both show running.
 
-### Step 2: Verify HTTP C2 Profile is Accepting Connections
+### - Step 2: Verify HTTP C2 Profile is Accepting Connections
 
 From the Windows workstation (via Guacamole RDP), open Chromium and navigate to `https://mythic:7443`.
 
@@ -237,7 +237,7 @@ If it shows **Stopped**, click the **Start Profile** button.
 
 **Checkpoint:** HTTP profile online and listening.
 
-### Step 3: Generate the Apollo Agent
+### - Step 3: Generate the Apollo Agent
 
 In the left sidebar, click **Create Payload**. Five-step wizard:
 
@@ -271,7 +271,7 @@ Wait 30-60 seconds. The popup confirms when done. Navigate to **Payloads** in th
 
 **Checkpoint:** `apollo.exe` downloaded to `C:\Users\Administrator\Downloads\`.
 
-### Step 4: Execute on the Windows Operator
+### - Step 4: Execute on the Windows Operator
 
 Mythic UI runs in the Windows workstation browser, so the agent is already on the right host. From File Explorer, navigate to `C:\Users\Administrator\Downloads\` and double-click `apollo.exe`.
 
@@ -284,7 +284,7 @@ In the Mythic UI, click the **phone icon** (top nav) to open **Active Callbacks*
 
 **Checkpoint:** First Mythic callback received.
 
-### Step 5: Confirm the Full Path
+### - Step 5: Confirm the Full Path
 
 Click the callback's **ID button** to open the tasking pane. Run:
 
@@ -318,7 +318,7 @@ You should see regular GET/POST requests to `/cdn/media/stream/status` and `/cdn
 
 </summary>
 
-### `mythic-cli status` shows containers in `Restarting` loop
+### - `mythic-cli status` shows containers in `Restarting` loop
 
 Most common cause: missing SSL cert for `mythic_nginx`.
 
@@ -339,7 +339,7 @@ cd /opt/Mythic
 sudo ./mythic-cli restart
 ```
 
-### Web UI returns "connection refused" or hangs
+### - Web UI returns "connection refused" or hangs
 
 Mythic's container stack takes ~5-10 minutes to come up after cloud-init starts. During that window, `https://mythic:7443` will fail. Wait, retry. If still failing after 15 minutes:
 
@@ -352,7 +352,7 @@ sudo ./mythic-cli logs mythic_nginx
 
 Look for repeated errors. Common: Postgres still initializing on first boot (give it another 5 min), Docker images still pulling (`docker images` to verify), or port conflict (`sudo netstat -tlnp | grep 7443`).
 
-### Login fails with `mythic_admin` / lab password
+### - Login fails with `mythic_admin` / lab password
 
 Two possible causes:
 
@@ -364,7 +364,7 @@ Two possible causes:
 
 2. **You're using the wrong username:** It's `mythic_admin`, not `admin` (which is the SSH user) or `mythic` (which is the hostname).
 
-### Apollo build hangs or fails
+### - Apollo build hangs or fails
 
 The Apollo container compiles the agent on demand. First build can take 60-90 seconds; subsequent builds 30-45 seconds.
 
@@ -376,7 +376,7 @@ sudo ./mythic-cli logs apollo
 
 Look for compilation errors. Most common: missing build parameter (Mythic UI flagged but not enforced), or out-of-memory on `t3.medium` if Mythic stack is busy. Bump to `t3.large` and retry.
 
-### Callback never arrives
+### - Callback never arrives
 
 In order:
 
@@ -388,7 +388,7 @@ In order:
 
 See [[Troubleshooting]] > Agent Won't Callback for the full checklist applying to all C2s.
 
-### Mythic auto-start didn't work after instance reboot
+### - Mythic auto-start didn't work after instance reboot
 
 `enable_mythic_autostart` should be `true` in tfvars (default). Check the systemd unit:
 
@@ -403,7 +403,7 @@ sudo systemctl enable mythic.service
 sudo systemctl start mythic.service
 ```
 
-### "Out of disk space" during agent build
+### - "Out of disk space" during agent build
 
 Mythic generates payloads in `/opt/Mythic/InstalledServices/<agent>/.../tmp/`. Repeated builds without cleanup fill disk.
 
@@ -418,7 +418,7 @@ sudo docker volume prune -f
 # If still full, bump root volume size in tfvars and re-apply
 ```
 
-### After upgrade, "schema mismatch" or DB errors
+### - After upgrade, "schema mismatch" or DB errors
 
 Mythic uses Alembic for DB migrations. After installing a new agent or profile that bumps the schema, the migration runs on next start. If interrupted:
 

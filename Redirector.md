@@ -29,7 +29,7 @@
 
 </summary>
 
-### Why a redirector at all?
+### - Why a redirector at all?
 
 Three reasons C2 traffic should never hit the C2 server directly:
 
@@ -37,7 +37,7 @@ Three reasons C2 traffic should never hit the C2 server directly:
 2. **OPSEC:** A redirector lets you blend C2 traffic into "normal" looking patterns: legitimate-looking URI prefixes (CDN/cloud paths), scanner blocking via `redirect.rules`, decoy responses for unauthorized requests. The C2 server itself doesn't have to look HTTP-fluent; the redirector handles the appearance.
 3. **Multiple C2 backends behind one front door:** Mythic, Sliver, and Havoc all sit behind the same redirector with different URI prefixes. From the target's perspective, all callbacks go to a single domain. Operators can run multiple C2s in parallel for redundancy or compartmentalization.
 
-### Public mode vs. closed mode
+### - Public mode vs. closed mode
 
 The redirector behaves differently based on `redirector_domain` and `enable_external_vpn` tfvars:
 
@@ -53,7 +53,7 @@ The redirector behaves differently based on `redirector_domain` and `enable_exte
 
 See [[Deployment-Modes]] for the full decision matrix and [[External-Targets]] for the closed-mode walkthrough.
 
-### Sizing tradeoffs
+### - Sizing tradeoffs
 
 Default `t3.small` (2 vCPU, 2 GB RAM, 20 GB disk):
 
@@ -63,7 +63,7 @@ Default `t3.small` (2 vCPU, 2 GB RAM, 20 GB disk):
 
 Disk: 20 GB. Apache logs grow steadily; rotate them or `truncate -s 0` if disk fills during a long-running engagement.
 
-### Why three layers?
+### - Why three layers?
 
 Each layer addresses a different threat:
 
@@ -75,7 +75,7 @@ Each layer addresses a different threat:
 
 The three layers compound. To reach a C2 backend, an attacker would need a clean source IP (Layer 1), the header token (Layer 2), and the right URI prefix (Layer 3). Each individually is bypassable; together they raise the bar significantly.
 
-### URI strip vs. preserve
+### - URI strip vs. preserve
 
 | C2 | Behavior | Why |
 |----|----------|-----|
@@ -96,7 +96,7 @@ The Apache rewrite rules are different per backend to handle this. See `redirect
 
 </summary>
 
-### What runs where
+### - What runs where
 
 ```
 redirector (Debian 12) [t3.small, EBS gp3 20 GB]
@@ -115,7 +115,7 @@ redirector (Debian 12) [t3.small, EBS gp3 20 GB]
 └── /etc/ssh/sshd_config                            GatewayPorts clientspecified for ssh -R workflows
 ```
 
-### Apache module loadout
+### - Apache module loadout
 
 The redStack setup script enables only what's needed:
 
@@ -131,7 +131,7 @@ The redStack setup script enables only what's needed:
 apache2ctl -M | grep -E 'proxy|rewrite|ssl|headers|deflate'
 ```
 
-### redirect.rules
+### - redirect.rules
 
 The file `/etc/apache2/redirect.rules` is downloaded at boot from [github.com/BaddKharma/redRules](https://github.com/BaddKharma/redRules), an adapted version of [curi0usJack's redirect rules](https://gist.github.com/curi0usJack/971385e8334e189d93a6cb4671238b10).
 
@@ -158,7 +158,7 @@ sudo nano /etc/apache2/redirect.rules
 sudo systemctl reload apache2
 ```
 
-### Header validation
+### - Header validation
 
 Configured in `redirector-https.conf` (and -http.conf). The relevant snippet:
 
@@ -175,7 +175,7 @@ To rotate the token:
 2. `terraform apply`. Cloud-init re-renders the redirector config with the new token.
 3. Re-generate any agents that bake the old token.
 
-### URI prefix routing
+### - URI prefix routing
 
 The three configured prefixes:
 
@@ -192,7 +192,7 @@ RewriteRule ^/edge/cache/assets/(.*)$ http://<HAVOC_PRIVATE_IP>/edge/cache/asset
 
 To customize prefixes: edit `mythic_uri_prefix`, `sliver_uri_prefix`, `havoc_uri_prefix` in tfvars. Re-apply Terraform. Note: prefixes are also baked into agent payloads at generation time, so existing agents stop working after a prefix change. Re-generate agents.
 
-### Decoy page
+### - Decoy page
 
 `/var/www/html/index.html` is the CloudEdge CDN maintenance page served when:
 
@@ -201,7 +201,7 @@ To customize prefixes: edit `mythic_uri_prefix`, `sliver_uri_prefix`, `havoc_uri
 
 To customize, edit `/var/www/html/index.html` directly. It's a static HTML file. Suggested content: something innocuous and plausible for your domain (CDN maintenance, parking page, "this site doesn't exist", etc.).
 
-### TLS certificates
+### - TLS certificates
 
 **Open mode (Let's Encrypt):**
 
@@ -232,7 +232,7 @@ sudo openssl req -x509 -newkey rsa:4096 \
 sudo systemctl reload apache2
 ```
 
-### Logs
+### - Logs
 
 ```bash
 # HTTP (port 80, mostly redirects to HTTPS)
@@ -255,7 +255,7 @@ What different log lines mean:
 | 502 | Proxy attempted but backend unreachable (VPC peering broken, backend down) |
 | 503 | Apache itself overloaded |
 
-### SSH GatewayPorts (Kali callback workflows)
+### - SSH GatewayPorts (Kali callback workflows)
 
 Configured in `/etc/ssh/sshd_config`:
 
@@ -267,7 +267,7 @@ This enables `ssh -R '*:port:host:port' admin@redirector` workflows where Kali p
 
 `clientspecified` means non-localhost binds are opt-in per command (must use `*:port` or `<bind>:port` in the `-R` flag). Without it, all `ssh -R` listeners would silently bind to 127.0.0.1 only.
 
-### What happens during cloud-init
+### - What happens during cloud-init
 
 1. apt update + install (apache2, certbot, mod modules)
 2. Enable mod_proxy / mod_rewrite / mod_ssl / mod_headers / mod_deflate
@@ -293,7 +293,7 @@ Total: ~2-3 minutes after instance boot.
 
 The walkthrough to confirm the redirector is wired correctly. Assumes [[Verify]] is complete.
 
-### Step 1: Obtain SSL Certificate (Open Mode Only)
+### - Step 1: Obtain SSL Certificate (Open Mode Only)
 
 > [!NOTE]
 > **Closed environment:** skip this step. Self-signed cert was auto-generated at deploy time. Skip to Step 2.
@@ -317,7 +317,7 @@ Certbot prompts for email, ToS, EFF mailing list. After acceptance, the cert is 
 
 **Checkpoint:** SSL cert issued, HTTPS active.
 
-### Step 2: Run the Connectivity Test
+### - Step 2: Run the Connectivity Test
 
 ```bash
 sudo /home/admin/test_redirector.sh
@@ -356,7 +356,7 @@ Expected output sections:
 
 **Checkpoint:** Apache running, modules loaded, VirtualHosts active, decoy + header validation working.
 
-### Step 3: Review the Three Security Layers
+### - Step 3: Review the Three Security Layers
 
 Skim the actual configs to know what you're working with:
 
@@ -380,7 +380,7 @@ Should return 200+ (a healthy ruleset).
 
 **Checkpoint:** You understand what's in the config and where to look when debugging.
 
-### Step 4: Test Each Security Layer Manually
+### - Step 4: Test Each Security Layer Manually
 
 From your laptop (or any internet-reachable host), verify each layer:
 
@@ -409,7 +409,7 @@ curl -sk -A "Nmap NSE" https://$HOST/
 
 **Checkpoint:** Each layer behaves as documented when probed independently.
 
-### Step 5: Tail the Logs During a Real Callback
+### - Step 5: Tail the Logs During a Real Callback
 
 Once you complete a C2 walkthrough ([[Mythic]] / [[Sliver]] / [[Havoc]]) and an agent is calling back, watch the redirector ssl-access log to see live C2 traffic:
 
@@ -432,7 +432,7 @@ You'll see regular GET/POST requests at the agent's `callback_interval`. The URI
 
 </summary>
 
-### Apache fails to start after boot
+### - Apache fails to start after boot
 
 ```bash
 sudo systemctl status apache2
@@ -466,7 +466,7 @@ SSLCertificateFile: file '/etc/letsencrypt/live/...' does not exist
 
 Cert wasn't issued (open mode) or wasn't generated (closed mode). For open mode, run Certbot. For closed mode, regenerate the self-signed cert (see Configuration section).
 
-### Connectivity test reports `OK` for backends but agents won't call back
+### - Connectivity test reports `OK` for backends but agents won't call back
 
 The connectivity test does a TCP-level check on backend ports. It doesn't validate the URI prefix or header logic. Agents failing despite an `OK` connectivity test usually means:
 
@@ -474,7 +474,7 @@ The connectivity test does a TCP-level check on backend ports. It doesn't valida
 - URI prefix mismatch: agent uses `/cdn/media/stream/` but redirector configured for `/cdn/v2/...` (after a tfvar change)
 - Backend listener isn't running (Sliver `jobs`, Havoc Listeners tab, Mythic Installed Services > C2)
 
-### redirect.rules blocking legitimate callbacks
+### - redirect.rules blocking legitimate callbacks
 
 If your test target's source IP matches a rule (commonly: source is in a flagged cloud range), the request gets 403 before reaching the backend. Check the error log:
 
@@ -487,7 +487,7 @@ If you see `RewriteCond` pattern matches, identify which rule and either:
 1. Comment out that specific rule in `/etc/apache2/redirect.rules`
 2. Or set `enable_redirector_htaccess_filtering = false` in tfvars (disables ALL redirect.rules, including legitimate scanner blocking; use sparingly)
 
-### Decoy page not served when header is wrong
+### - Decoy page not served when header is wrong
 
 Means the rewrite rule isn't matching. Check the order of rules in `redirector-https.conf`:
 
@@ -497,7 +497,7 @@ sudo cat /etc/apache2/sites-available/redirector-https.conf | grep -A2 RewriteCo
 
 The header check `RewriteCond` should come BEFORE the URI prefix `RewriteRule`s. If the order is wrong, requests with the right URI but wrong header bypass the decoy.
 
-### Cert renewal failing
+### - Cert renewal failing
 
 ```bash
 sudo certbot renew --dry-run
@@ -505,7 +505,7 @@ sudo certbot renew --dry-run
 
 Common cause: domain no longer points at the redirector EIP (you redeployed and the EIP changed). Update DNS and retry. Let's Encrypt rate-limits to 5 duplicate certs per week per domain; if you redeploy more than that, switch to staging certs during testing or use closed-mode self-signed.
 
-### `ssh -R` from Kali fails to bind
+### - `ssh -R` from Kali fails to bind
 
 `GatewayPorts clientspecified` requires the explicit bind syntax: `ssh -R '*:4444:localhost:4444'` or `ssh -R 'tun0:4444:localhost:4444'`. Plain `ssh -R 4444:localhost:4444` silently binds localhost only.
 
@@ -524,7 +524,7 @@ sudo systemctl reload sshd
 
 See [[Kali]] for the full callback workflow.
 
-### Apache logs are growing too fast
+### - Apache logs are growing too fast
 
 Long-running deploys without log rotation can fill disk. Force rotation:
 
@@ -540,7 +540,7 @@ sudo truncate -s 0 /var/log/apache2/redirector-*.log
 
 Or configure a smaller rotation cadence in `/etc/logrotate.d/apache2` (default is daily, keep 14 days).
 
-### Backend reachability fails after VPC peering changes
+### - Backend reachability fails after VPC peering changes
 
 If you tweaked VPC CIDRs or peering and the connectivity test now shows `FAILED` for previously-working backends:
 
@@ -553,7 +553,7 @@ ping havoc
 
 If pings fail, VPC peering is broken or route tables aren't configured. Verify with `ip route` (should show the teamserver VPC CIDR routed via the peering connection). Re-applying Terraform usually fixes this; if not, manually verify in AWS Console > VPC > Peering Connections > Routes.
 
-### "OptInRequired" errors (Marketplace AMIs)
+### - "OptInRequired" errors (Marketplace AMIs)
 
 Not specifically a redirector issue but worth flagging: the Kali Marketplace acceptance is the only AWS Marketplace dependency in redStack. Redirector / Mythic / Sliver / Havoc / Guacamole / Windows AMIs are all standard Amazon-published AMIs with no Marketplace gate.
 

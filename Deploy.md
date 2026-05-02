@@ -23,7 +23,7 @@ nano terraform.tfvars   # Linux/Mac
 notepad terraform.tfvars  # Windows
 ```
 
-### Required values (no defaults)
+### - Required values (no defaults)
 
 ```hcl
 localPub_ip          = "YOUR_IP/32"           # Replace with your IP + /32
@@ -31,7 +31,7 @@ ssh_key_name         = "rs-rsa-key"           # Must match your AWS key pair nam
 ssh_private_key_path = "./rs-rsa-key.pem"     # Path to your .pem file (decrypts Windows password)
 ```
 
-### Pick your mode
+### - Pick your mode
 
 The choice affects three tfvars and a couple of post-deploy steps. See [[Deployment-Modes]] for the full decision matrix.
 
@@ -53,7 +53,7 @@ enable_redirector_htaccess_filtering = false  # disable scanner blocking
 
 Skip the DNS step. See [[External-Targets]] for the OpenVPN routing setup.
 
-### Optional values worth knowing
+### - Optional values worth knowing
 
 ```hcl
 # Network

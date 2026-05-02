@@ -62,7 +62,7 @@ redStack provisions EC2, VPC, security group, Elastic IP, network interface, and
 > [!TIP]
 > **Use a dedicated AWS account.** This is the cleanest model. Create a free new AWS account solely for this lab. Five-minute signup, billing isolated, no risk to your other workloads if a credential leaks.
 
-### Option A: AdministratorAccess (recommended for dedicated accounts)
+### - Option A: AdministratorAccess (recommended for dedicated accounts)
 
 This is the right choice for the vast majority of redStack users.
 
@@ -83,7 +83,7 @@ Step 7: Copy the Access Key ID and Secret Access Key (the secret is shown only o
 
 </details>
 
-### Option B: Least Privilege (only for shared / production accounts)
+### - Option B: Least Privilege (only for shared / production accounts)
 
 Use this option only if the AWS account also contains other workloads, active resources, or anything you can't afford to lose. The policy below grants `ec2:*` for all Terraform operations, `sts:GetCallerIdentity` for credential verification, and four read-only IAM actions scoped to your own user.
 
@@ -136,7 +136,7 @@ Step 10: Copy the Access Key ID and Secret Access Key (the secret is shown only 
 > [!NOTE]
 > **Why these permissions:** `ec2:*` covers every Terraform-managed resource (instances, VPCs, subnets, SGs, ENIs, EIPs, peering). `sts:GetCallerIdentity` lets Terraform verify credentials at init. The four `iam:*` read actions are scoped to your own user so you can debug access-denied errors. No write access to anything outside EC2.
 
-### Configure AWS CLI
+### - Configure AWS CLI
 
 ```bash
 aws configure

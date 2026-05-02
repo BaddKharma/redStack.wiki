@@ -22,7 +22,7 @@
 
 For 5-10 hr/wk study, the cheapest pattern is `terraform destroy` after each session and `terraform apply` next time. You pay only for hours the lab actually runs. No idle EBS, no idle Elastic IPs, no licensed Windows volume sitting around.
 
-### Hourly compute mix
+### - Hourly compute mix
 
 | Instance | Rate | Count | Subtotal |
 | --- | --- | --- | --- |
@@ -34,14 +34,14 @@ For 5-10 hr/wk study, the cheapest pattern is `terraform destroy` after each ses
 > [!NOTE]
 > Older redStack docs cite $0.21/hr for the 6-instance mix (pre-Kali). The Kali operator at t3.medium adds ~$0.04/hr. If you set `kali_deployment_mode = "gui"`, Kali bumps to t3.large which adds ~$0.08/hr instead.
 
-### Monthly cost at this cadence
+### - Monthly cost at this cadence
 
 | Hours/week | Hours/month | Compute | EBS + EIPs (no idle) | **Total** |
 | --- | --- | --- | --- | --- |
 | 5 hrs/wk | ~22 hrs | ~$5.50 | $0 | **~$5-6/mo** |
 | 10 hrs/wk | ~43 hrs | ~$11 | $0 | **~$10-11/mo** |
 
-### Tradeoffs
+### - Tradeoffs
 
 - **First-time setup per redeploy is ~30-45 min** before the lab is ready: `terraform apply` (~10 min) + cloud-init (~5-10 min) + Windows initialization (up to ~15 min) + Havoc compile (~15-25 min, only on first deploy or full destroy/redeploy).
 - **DNS A records change** each redeploy in open mode, the redirector EIP is new each time. Update your registrar after every `apply`. Short TTL → minutes to propagate.
@@ -84,7 +84,7 @@ Data transfer is excluded from all three scenarios, the first 100 GB/mo of outbo
 
 ## How to Run Each Pattern
 
-### Destroy after each session (recommended)
+### - Destroy after each session (recommended)
 
 ```bash
 terraform destroy
@@ -102,7 +102,7 @@ terraform apply
 
 For open mode: update DNS A records to the new redirector EIP and re-run Certbot. See [[Redirector]].
 
-### Stop instances (preserves state)
+### - Stop instances (preserves state)
 
 In the AWS Console: **EC2 > Instances**, select all redStack instances, **Instance State > Stop**.
 

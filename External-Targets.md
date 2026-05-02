@@ -47,7 +47,7 @@ flowchart TB
 
 **Double NAT path:** teamserver source IP → `10.100.0.2` (guacamole MASQUERADE on wg0) → tun0 IP (redirector MASQUERADE on tun0). The ExtVPN target replies to tun0 IP; conntrack reverses both NATs on the way back.
 
-### Why WireGuard?
+### - Why WireGuard?
 
 AWS VPC peering only delivers packets whose destination falls inside one of the two peered VPC CIDR blocks. Routing ExtVPN target traffic (e.g. `10.13.38.33`) directly via peering causes silent drops at the AWS fabric. Route tables, security groups, and `source_dest_check=false` make no difference.
 

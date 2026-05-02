@@ -25,7 +25,7 @@
 
 </summary>
 
-### Why Guacamole and not just SSH?
+### - Why Guacamole and not just SSH?
 
 Three reasons:
 
@@ -33,17 +33,17 @@ Three reasons:
 2. **No client install:** Web browser, that's it. Useful when working from a kiosk, a locked-down corporate laptop, an iPad, or any environment where you can't install a full SSH/RDP/VNC client stack.
 3. **Centralized session recording (potential):** Guacamole supports session recording natively. Not enabled in redStack default but can be flipped on for training scenarios where you want to review what an operator did during a session.
 
-### Tradeoffs
+### - Tradeoffs
 
 - **Latency:** A web-based RDP session has more latency than a native RDP client because every keystroke and frame goes browser → HTTPS → guacd → RDP. Most operators don't notice for terminal work; you do notice for graphical work like the Havoc Katana client.
 - **Single point of failure:** If `guac` is down, the entire lab is unreachable from the public internet. Mitigations: SSH directly via the AWS instance public IP (Guacamole has its own EIP and an SG rule for instructor SSH from `localPub_ip`), or rebuild via `terraform apply -replace`.
 - **Public attack surface:** HTTPS to `guacadmin/lab_password` is exposed to the entire internet. The lab password is randomly generated per deploy (16 chars + special) but it's still a credential pair on the public internet. Mitigation: `localPub_ip` SG restriction is strongly recommended; consider not deploying to a public IP at all if your threat model warrants it.
 
-### Why Postgres backend?
+### - Why Postgres backend?
 
 Guacamole stores its connection database in Postgres (vs the alternative MySQL backend). Postgres handles the auto-creation of connections at deploy time well, and pgAdmin / `psql` are easier to debug than the MySQL alternative. Both work; Postgres was the redStack pick.
 
-### Sizing
+### - Sizing
 
 Default `t3.small` (2 vCPU, 2 GB RAM) handles 1-2 concurrent operator sessions cleanly. Bump to `t3.medium` if multiple operators will be working simultaneously or if you start enabling session recording (which writes captures to disk under `/var/lib/guacamole/recordings/`).
 
@@ -58,7 +58,7 @@ Default `t3.small` (2 vCPU, 2 GB RAM) handles 1-2 concurrent operator sessions c
 
 </summary>
 
-### What runs where
+### - What runs where
 
 ```
 guac (Debian 12) [t3.small, EBS gp3 20 GB]
@@ -70,7 +70,7 @@ guac (Debian 12) [t3.small, EBS gp3 20 GB]
 └── /etc/hosts                pre-populated with all lab hostnames
 ```
 
-### How connections get registered
+### - How connections get registered
 
 Cloud-init runs `terraform/setup_scripts/guacamole_setup.sh`, which after Guacamole boots:
 
@@ -81,7 +81,7 @@ Cloud-init runs `terraform/setup_scripts/guacamole_setup.sh`, which after Guacam
 
 This is why the connections appear automatically on first deploy. If you re-deploy, the database is destroyed and recreated, so connections are re-registered.
 
-### Self-signed TLS
+### - Self-signed TLS
 
 The HTTPS cert at `/etc/nginx/ssl/` is a 4096-bit RSA cert with the public IP as the SAN. Browsers will show a "not secure" warning on first visit; accept it.
 
@@ -93,7 +93,7 @@ If you want a real Let's Encrypt cert on Guacamole (so the warning goes away):
 
 This isn't part of the default flow because Guacamole is operator-facing only and the warning click is one-time per session.
 
-### TLS termination model
+### - TLS termination model
 
 ```
 Operator browser
@@ -134,7 +134,7 @@ Recommended first session: click **Windows (RDP)**, wait ~10-30 seconds for the 
 
 > **[IMAGE PLACEHOLDER]:** Screenshot of the Guacamole portal home page after login showing all pre-registered connections in a clean list. Useful "what your portal looks like after a clean deploy" reference.
 
-### Useful keyboard shortcuts inside a session
+### - Useful keyboard shortcuts inside a session
 
 | Shortcut | What |
 |----------|------|
@@ -142,7 +142,7 @@ Recommended first session: click **Windows (RDP)**, wait ~10-30 seconds for the 
 | `Ctrl+Alt+End` | Send `Ctrl+Alt+Del` to a Windows RDP session |
 | `Shift+Insert` | Paste from system clipboard into a session (after enabling clipboard sync in sidebar) |
 
-### Clipboard sync
+### - Clipboard sync
 
 By default, the host's clipboard and the session's clipboard are isolated. To enable sync:
 
@@ -150,7 +150,7 @@ By default, the host's clipboard and the session's clipboard are isolated. To en
 2. Click **Clipboard**.
 3. Paste your content into the box and hit Send. The other direction works automatically once the panel is opened.
 
-### File transfer (Windows RDP only)
+### - File transfer (Windows RDP only)
 
 Open the sidebar, click **Devices**. You'll see a virtual "GuacShare" drive that maps to the **GuacShare** folder visible in the Windows operator's File Explorer. Drag files onto the sidebar to upload to the Windows host; click any file in the sidebar to download to your laptop.
 
@@ -190,7 +190,7 @@ What each pre-registered connection does and when to use it.
 
 </summary>
 
-### Portal returns 502 Bad Gateway
+### - Portal returns 502 Bad Gateway
 
 Nginx is up but can't reach the Guacamole container. Check Docker:
 
@@ -209,7 +209,7 @@ docker logs postgres_guacamole
 
 Most common cause is Postgres taking longer than expected to come up on first deploy. Wait 2-3 minutes and retry.
 
-### Can't log in as `guacadmin`
+### - Can't log in as `guacadmin`
 
 The default password is changed to the lab password during cloud-init. If cloud-init was interrupted, the password change may not have happened. Try `guacadmin/guacadmin` (the default).
 
@@ -218,7 +218,7 @@ If that works, you'll need to manually change the password:
 1. Login as `guacadmin/guacadmin`.
 2. **Settings** > **Users** > **guacadmin** > **Change password**. Set it to the lab password from `terraform output deployment_info`.
 
-### Connections list is empty
+### - Connections list is empty
 
 Cloud-init's connection-registration step failed. Verify by querying Postgres directly:
 
@@ -230,7 +230,7 @@ docker exec -it postgres_guacamole psql -U guacamole_user -d guacamole_db \
 
 If empty, see [[Troubleshooting]] > Guacamole Connections Not Auto-Created.
 
-### Specific connection fails: "connection refused"
+### - Specific connection fails: "connection refused"
 
 Three checks in order:
 
@@ -238,11 +238,11 @@ Three checks in order:
 2. **Is the target port listening?** From `guac`: `nc -zv mythic 22` (SSH), `nc -zv windows 3389` (RDP), `nc -zv havoc 5901` (VNC).
 3. **Is the target service running?** SSH into the target and check with `systemctl status sshd` / `systemctl status xrdp` / etc.
 
-### RDP works but I can't see the GuacShare drive in Windows
+### - RDP works but I can't see the GuacShare drive in Windows
 
 The Windows host loads the drive lazily. Open **File Explorer** > **This PC** and wait 10-30 seconds. If it still doesn't appear, disconnect and reconnect the RDP session.
 
-### Havoc VNC connects but desktop is black
+### - Havoc VNC connects but desktop is black
 
 TigerVNC sometimes loses its X session if the Havoc host was restarted. SSH to havoc, restart the VNC server:
 
@@ -253,7 +253,7 @@ sudo systemctl restart havoc-vnc.service
 
 Reconnect via Guacamole.
 
-### Latency feels really high
+### - Latency feels really high
 
 The Guacamole protocol is sensitive to network round-trip time. If your operator laptop is far from the AWS region (e.g. you're in EU, region is `us-east-1`), browser RDP will feel sluggish. Options:
 
@@ -261,7 +261,7 @@ The Guacamole protocol is sensitive to network round-trip time. If your operator
 2. Use SSH directly from your laptop (`ssh -i rs-rsa-key.pem admin@guac`) for terminal work, reserve RDP for graphical needs.
 3. Use a native RDP client to RDP directly to `windows` after SSH-tunneling port 3389 through `guac`. Faster but more setup.
 
-### Locked out / forgot the lab password
+### - Locked out / forgot the lab password
 
 The lab password is stored in Terraform state and printed by `terraform output deployment_info`. Run that. If state is gone, your only path is `terraform destroy && terraform apply` to regenerate.
 

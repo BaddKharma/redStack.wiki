@@ -38,7 +38,7 @@ Practically, this means:
 
 ## Three Ways to Get a Shell
 
-### 1. Guacamole Web Portal (easiest)
+### - 1. Guacamole Web Portal (easiest)
 
 Open `https://<GUAC_PUBLIC_IP>/guacamole`, log in as `guacadmin`, click any of the pre-configured SSH connections:
 
@@ -51,7 +51,7 @@ Open `https://<GUAC_PUBLIC_IP>/guacamole`, log in as `guacadmin`, click any of t
 
 No manual auth, Guacamole has the lab password baked into the connection profiles.
 
-### 2. SSH Directly to Guacamole (the bastion)
+### - 2. SSH Directly to Guacamole (the bastion)
 
 ```bash
 ssh -i rs-rsa-key.pem admin@<GUAC_PUBLIC_IP>
@@ -59,7 +59,7 @@ ssh -i rs-rsa-key.pem admin@<GUAC_PUBLIC_IP>
 
 You land at `admin@guac:~$`. From here you can hop to any internal host by hostname (see below).
 
-### 3. Jump From Your Host to Any Internal Box (single command)
+### - 3. Jump From Your Host to Any Internal Box (single command)
 
 ```bash
 ssh -i rs-rsa-key.pem -J admin@<GUAC_PUBLIC_IP> admin@redirector
@@ -120,11 +120,11 @@ admin@guac:~$ scp ./localfile admin@mythic:/tmp/
 
 ## Special Cases
 
-### Kali
+### - Kali
 
 The official Kali AMI ships with a `kali` user. redStack renames it to `admin` during user-data so all Linux hosts share the same SSH user. **Don't try to SSH as `kali`**, that user no longer exists on the box. See [[Kali]].
 
-### Redirector (port 22 closed publicly)
+### - Redirector (port 22 closed publicly)
 
 Three valid paths:
 
@@ -134,7 +134,7 @@ Three valid paths:
 
 The host-workstation form uses Guacamole as the bastion and reuses your `rs-rsa-key.pem` for both hops, so no password prompts.
 
-### Windows operator
+### - Windows operator
 
 There is no SSH server on Windows. Access is RDP only, via Guacamole > **Windows (RDP)**. PowerShell on Windows can SSH out to any Linux host once the desktop is loaded.
 

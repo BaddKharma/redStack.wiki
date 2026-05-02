@@ -29,7 +29,7 @@
 
 </summary>
 
-### When Sliver is the right pick
+### - When Sliver is the right pick
 
 - **CLI-first workflow:** If you prefer a terminal over a browser GUI, Sliver feels natural. Tab-completion, command history, scriptable. Useful for muscle memory transfer to/from real engagements.
 - **Cross-platform implants:** Sliver cross-compiles to Windows / Linux / macOS from a single command. The `--os` and `--arch` flags do the work; no separate builders.
@@ -37,13 +37,13 @@
 - **One operator, one box, fast:** No Docker stack, no UI server, no DB to manage. Just a daemon and a client. Boots fast, restarts fast.
 - **Cobalt-Strike-like idiom:** If you've used Cobalt or are migrating away from it, Sliver's `sessions`, `use`, `tasks`, `interact` mental model is familiar.
 
-### When to skip Sliver
+### - When to skip Sliver
 
 - **Multi-operator coordination at scale:** Sliver supports multiplayer, but Mythic's UI for assigning callbacks to operators, reviewing tasking, and sharing files between operators is more refined. For a 5+ operator engagement, Mythic wins.
 - **Visual demos / training:** A web UI with a callback table is easier to point at on a screen than a CLI. For workshops, lean Mythic or Havoc.
 - **Modern evasion testing:** Sliver implants are well-known to AV vendors. The default Windows implant lights up Defender immediately. For evasion practice, Havoc demons are stronger out of the box.
 
-### Sizing tradeoffs
+### - Sizing tradeoffs
 
 Default `t3.small` (2 vCPU, 2 GB RAM, 25 GB disk):
 
@@ -53,7 +53,7 @@ Default `t3.small` (2 vCPU, 2 GB RAM, 25 GB disk):
 
 Disk: 25 GB. Generated implants land in `/tmp` by default. Periodic cleanup keeps disk healthy across long sessions.
 
-### What ships pre-installed
+### - What ships pre-installed
 
 | Component | Where |
 |-----------|-------|
@@ -65,7 +65,7 @@ Disk: 25 GB. Generated implants land in `/tmp` by default. Periodic cleanup keep
 
 The redstack C2 profile pre-bakes the `X-Request-ID` header value so generated implants pass the redirector's header check without manual configuration.
 
-### Operations model
+### - Operations model
 
 Sliver state lives on disk in `/root/.sliver/`:
 
@@ -86,7 +86,7 @@ A `terraform destroy && apply` cycle wipes all of this. A `systemctl restart sli
 
 </summary>
 
-### What runs where
+### - What runs where
 
 ```
 sliver (Debian 12) [t3.small, EBS gp3 25 GB]
@@ -105,7 +105,7 @@ sliver (Debian 12) [t3.small, EBS gp3 25 GB]
 └── /home/admin/redstack-c2-profile.json  Pre-built C2 profile with redirector header baked in
 ```
 
-### sliver-server quick reference
+### - sliver-server quick reference
 
 These run as root on the Sliver host. Most ops are done from the client (`sliver-client`), but `sliver-server` has a few useful subcommands:
 
@@ -117,7 +117,7 @@ These run as root on the Sliver host. Most ops are done from the client (`sliver
 
 For day-to-day ops, you'll mostly use `sliver-client`.
 
-### sliver-client (in-console) quick reference
+### - sliver-client (in-console) quick reference
 
 | Command | What it does |
 |---------|-------------|
@@ -135,7 +135,7 @@ For day-to-day ops, you'll mostly use `sliver-client`.
 | `jobs` | List running listeners (and other background jobs) |
 | `kill -K <session-id>` | Terminate a session and its implant |
 
-### Generating implants
+### - Generating implants
 
 The `generate` command builds an implant binary. Example with all common flags:
 
@@ -166,7 +166,7 @@ sliver > generate \
 | `--reconnect` | Seconds between callback attempts |
 | `--save` | Output path |
 
-### C2 profile customization
+### - C2 profile customization
 
 The pre-built `redstack` profile lives at `/home/admin/redstack-c2-profile.json`. It's a JSON document defining the implant's HTTP behavior: User-Agent, headers, URI patterns, etc. To customize:
 
@@ -185,7 +185,7 @@ Key fields you might tune:
 - `implant_config.files` / `paths` / `extensions`: URI fragments used to construct legitimate-looking request paths
 - `implant_config.nonce_query_args`: pool of letters used for cache-busting query strings
 
-### Multi-operator setup
+### - Multi-operator setup
 
 To add another operator:
 
@@ -202,7 +202,7 @@ The `--lhost` flag is critical: it embeds the Sliver host IP into the config, so
 
 A pre-canned helper is at `/root/generate_operator_config.sh <name>` for quick adds.
 
-### Listeners (beyond HTTP)
+### - Listeners (beyond HTTP)
 
 The redStack redirector only proxies HTTP from `/cloud/storage/objects/` to Sliver. To use other Sliver transports:
 
@@ -212,7 +212,7 @@ The redStack redirector only proxies HTTP from `/cloud/storage/objects/` to Sliv
 
 For redStack default, stick with HTTP-on-port-80 internally and let the redirector terminate SSL on 443 publicly.
 
-### Resetting between sessions
+### - Resetting between sessions
 
 ```bash
 # Stop the daemon
@@ -241,7 +241,7 @@ This survives a `terraform destroy && apply` cycle automatically (since destroy 
 
 The walkthrough to confirm Sliver is wired correctly. Assumes [[Verify]] is complete and the [[Redirector]] cert step is done (open mode).
 
-### Step 1: Access the Sliver Host
+### - Step 1: Access the Sliver Host
 
 Two paths:
 
@@ -252,7 +252,7 @@ Two paths:
 
 You can also SSH directly with `ssh -i rs-rsa-key.pem -J admin@<GUAC_PUBLIC_IP> admin@sliver` from your laptop.
 
-### Step 2: Connect to Sliver and Start the Listener
+### - Step 2: Connect to Sliver and Start the Listener
 
 ```bash
 sliver-client
@@ -284,7 +284,7 @@ You'll see `[*] Starting HTTP listener` then `[*] Successfully started job #N`.
 
 **Checkpoint:** Sliver HTTP listener active on port 80.
 
-### Step 3: Generate the Implant
+### - Step 3: Generate the Implant
 
 ```
 sliver > generate \
@@ -304,7 +304,7 @@ Wait ~20 seconds for cross-compilation. You'll see `[*] Generating new windows/a
 
 **Checkpoint:** `/tmp/implant.exe` exists on the Sliver host.
 
-### Step 4: Transfer to Windows and Execute
+### - Step 4: Transfer to Windows and Execute
 
 From PowerShell on the Windows workstation:
 
@@ -323,7 +323,7 @@ Double-click `implant.exe` on the Windows desktop (or run from a cmd / PowerShel
 
 **Checkpoint:** First Sliver session registered.
 
-### Step 5: Confirm the Full Path
+### - Step 5: Confirm the Full Path
 
 ```
 sliver > sessions
@@ -364,7 +364,7 @@ Look for regular GET/POST requests to `/cloud/storage/objects/...`. If you see t
 
 </summary>
 
-### `sliver-client` hangs on connect
+### - `sliver-client` hangs on connect
 
 Means the daemon isn't accepting gRPC connections. Check:
 
@@ -375,7 +375,7 @@ sudo ss -tlnp | grep 31337
 
 If port 31337 isn't listening: `sudo systemctl restart sliver` and wait ~10 seconds for the daemon to come up. Then retry the client.
 
-### `sliver-server: command not found`
+### - `sliver-server: command not found`
 
 The Sliver install completed but the symlink wasn't created. Verify:
 
@@ -396,7 +396,7 @@ If `/root/sliver-server` itself is missing, the install failed. Re-run:
 curl https://sliver.sh/install | sudo bash
 ```
 
-### `c2profiles import` fails with "no such file"
+### - `c2profiles import` fails with "no such file"
 
 The profile is generated by cloud-init at `/home/admin/redstack-c2-profile.json`. If cloud-init was interrupted, it may not exist. Check:
 
@@ -406,7 +406,7 @@ ls -la /home/admin/redstack-c2-profile.json
 
 If missing, generate it manually. The profile is just JSON; copy from the latest `sliver_setup.sh` in the repo's `terraform/setup_scripts/` and adjust the header value to match `terraform output deployment_info`.
 
-### Implant compiles but never calls back
+### - Implant compiles but never calls back
 
 In order:
 
@@ -418,7 +418,7 @@ In order:
 
 See [[Troubleshooting]] > Agent Won't Callback for the full checklist applying to all C2s.
 
-### "Operator config has no permissions" on connect
+### - "Operator config has no permissions" on connect
 
 The `admin.cfg` was generated with `--permissions all`. If you're seeing permission errors, the config may have been overwritten by a manual `sliver-server operator --name admin` run without `--permissions`. Regenerate:
 
@@ -429,7 +429,7 @@ sudo chown admin:admin /home/admin/.sliver-client/configs/admin.cfg
 sudo chmod 600 /home/admin/.sliver-client/configs/admin.cfg
 ```
 
-### Generated implant is owned by root, can't `scp`
+### - Generated implant is owned by root, can't `scp`
 
 This is the umask issue the redStack systemd override exists to fix. If implants are 600 root:root instead of 644 root:root:
 
@@ -451,7 +451,7 @@ sudo systemctl restart sliver
 
 Future-generated implants will be world-readable. Existing ones: `sudo chmod 644 /tmp/*.exe`.
 
-### Sliver service won't start after a reboot
+### - Sliver service won't start after a reboot
 
 ```bash
 sudo systemctl status sliver
@@ -469,7 +469,7 @@ sudo systemctl start sliver
 
 For prod-like state preservation, see [[Cost-Management]] > Stop Between Sessions.
 
-### Multiplexer port 31337 reachable from outside the VPC
+### - Multiplexer port 31337 reachable from outside the VPC
 
 It shouldn't be. The Sliver SG only allows port 31337 from the Windows SG and Guacamole SG (so operators inside the lab can attach `sliver-client`). If you see it accessible from elsewhere, audit the SG rules:
 
