@@ -22,7 +22,12 @@
 
 ---
 
+<details open>
+<summary>
+
 ## Considerations
+
+</summary>
 
 ### When Sliver is the right pick
 
@@ -70,9 +75,15 @@ Sliver state lives on disk in `/root/.sliver/`:
 
 A `terraform destroy && apply` cycle wipes all of this. A `systemctl restart sliver` preserves it. The `[Service] UMask=0022` override in `/etc/systemd/system/sliver.service.d/` ensures generated implants are world-readable so the `admin` user can `scp` them off the server without `sudo`.
 
+</details>
 ---
 
+<details open>
+<summary>
+
 ## Configuration
+
+</summary>
 
 ### What runs where
 
@@ -216,9 +227,15 @@ sudo systemctl start sliver
 
 This survives a `terraform destroy && apply` cycle automatically (since destroy wipes the EBS volume).
 
+</details>
 ---
 
+<details open>
+<summary>
+
 ## Initial Beacon
+
+</summary>
 
 The walkthrough to confirm Sliver is wired correctly. Assumes [[Verify]] is complete and the [[Redirector]] cert step is done (open mode).
 
@@ -334,9 +351,15 @@ Look for regular GET/POST requests to `/cloud/storage/objects/...`. If you see t
 
 **Checkpoint:** Lab is fully operational for Sliver. Move to [[Mythic]] or [[Havoc]] for the other C2 walkthroughs, or [[Kali]] for AD enum / attack tooling.
 
+</details>
 ---
 
+<details open>
+<summary>
+
 ## Troubleshooting
+
+</summary>
 
 ### `sliver-client` hangs on connect
 
@@ -451,6 +474,7 @@ It shouldn't be. The Sliver SG only allows port 31337 from the Windows SG and Gu
 aws ec2 describe-security-groups --filters "Name=tag:Hostname,Values=sliver" --query 'SecurityGroups[*].IpPermissions'
 ```
 
+</details>
 ---
 
 ## See Also

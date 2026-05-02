@@ -22,7 +22,12 @@
 
 ---
 
+<details open>
+<summary>
+
 ## Considerations
+
+</summary>
 
 ### When Havoc is the right pick
 
@@ -81,9 +86,15 @@ Compare:
 
 This is configured in `terraform/setup_scripts/redirector_setup.sh` via different `RewriteRule` patterns per backend.
 
+</details>
 ---
 
+<details open>
+<summary>
+
 ## Configuration
+
+</summary>
 
 ### What runs where
 
@@ -229,9 +240,15 @@ If you want to run Katana on your laptop instead of via the lab desktop:
 
 Tradeoff: native Katana on your laptop has zero VNC latency (much smoother). But you maintain a Qt5 build environment locally.
 
+</details>
 ---
 
+<details open>
+<summary>
+
 ## Initial Beacon
+
+</summary>
 
 The walkthrough to confirm Havoc is wired correctly. Assumes [[Verify]] is complete and the [[Redirector]] cert step is done (open mode).
 
@@ -385,9 +402,15 @@ All three entries under **Testing direct backend connectivity** should show `OK`
 
 > **[IMAGE PLACEHOLDER]:** Screenshot of `test_redirector.sh` output with Mythic / Sliver / Havoc all `OK`. The "lab fully operational" milestone screenshot.
 
+</details>
 ---
 
+<details open>
+<summary>
+
 ## Troubleshooting
+
+</summary>
 
 ### Build script fails partway through
 
@@ -485,6 +508,7 @@ It shouldn't be. The Havoc SG only allows port 40056 from the local SG (so Katan
 aws ec2 describe-security-groups --filters "Name=tag:Hostname,Values=havoc" --query 'SecurityGroups[*].IpPermissions'
 ```
 
+</details>
 ---
 
 ## See Also

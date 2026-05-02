@@ -22,7 +22,12 @@
 
 ---
 
+<details open>
+<summary>
+
 ## Considerations
+
+</summary>
 
 ### Why a redirector at all?
 
@@ -80,9 +85,15 @@ The three layers compound. To reach a C2 backend, an attacker would need a clean
 
 The Apache rewrite rules are different per backend to handle this. See `redirector_setup.sh` for the actual `RewriteRule` strings.
 
+</details>
 ---
 
+<details open>
+<summary>
+
 ## Configuration
+
+</summary>
 
 ### What runs where
 
@@ -268,9 +279,15 @@ This enables `ssh -R '*:port:host:port' admin@redirector` workflows where Kali p
 
 Total: ~2-3 minutes after instance boot.
 
+</details>
 ---
 
+<details open>
+<summary>
+
 ## Initial Use
+
+</summary>
 
 The walkthrough to confirm the redirector is wired correctly. Assumes [[Verify]] is complete.
 
@@ -402,9 +419,15 @@ You'll see regular GET/POST requests at the agent's `callback_interval`. The URI
 
 **Checkpoint:** Live C2 traffic visible in logs, correctly prefixed and authenticated.
 
+</details>
 ---
 
+<details open>
+<summary>
+
 ## Troubleshooting
+
+</summary>
 
 ### Apache fails to start after boot
 
@@ -531,6 +554,7 @@ If pings fail, VPC peering is broken or route tables aren't configured. Verify w
 
 Not specifically a redirector issue but worth flagging: the Kali Marketplace acceptance is the only AWS Marketplace dependency in redStack. Redirector / Mythic / Sliver / Havoc / Guacamole / Windows AMIs are all standard Amazon-published AMIs with no Marketplace gate.
 
+</details>
 ---
 
 ## See Also
