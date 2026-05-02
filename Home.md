@@ -111,3 +111,9 @@ The default deploy is roughly **$0.21/hour** of compute. With `terraform destroy
 Pages are organized around what you're trying to do, not around the codebase layout. Most assume you have a running redStack deployment and are looking for a specific operation. They are not tutorials from scratch, that's what the deployment pages are for.
 
 Cross-page links use `[[Page-Name]]` syntax. Image and GIF placeholders are scattered through pages where a screenshot or short terminal recording would help, these will be filled in over time. If you've taken a useful screenshot of a redStack workflow, contributions welcome via the wiki repo.
+
+---
+
+> *"Security is a process, not a product."*
+>
+> Bruce Schneier, *Secrets and Lies* (2000)
