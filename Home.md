@@ -8,6 +8,9 @@
 
 This wiki is the operator handbook. The [main repository's README](https://github.com/BaddKharma/redStack/blob/main/README.md) is a thin landing page; everything you actually need to deploy and run the lab lives here.
 
+> [!NOTE]
+> This wiki is being developed for the upcoming v1.0 release. Some pages may have drift from the current `main` branch. Content will align fully once branches merge into v1.0.
+
 ---
 
 ## 🚀 Just Want to Deploy?
@@ -19,8 +22,8 @@ Follow these in order:
 | 1    | **[[Prerequisites\|02.-Prerequisites]]**                                         | AWS account, IAM, CLI, SSH key, Kali Marketplace subscription           |
 | 2    | **[[Deploy\|03.-Deploy]]**                                                | Configure tfvars, `terraform apply`, point DNS                          |
 | 3    | **[[Verify\|04.-Verify]]**                                                | Access Guacamole, Windows, confirm internal connectivity                |
-| 4    | **[[Redirector\|09.-Redirector]]**                                     | SSL certificate + connectivity test                                     |
-| 5    | **[[Mythic\|10.-Mythic]]** · **[[Sliver\|11.-Sliver]]** · **[[Havoc\|12.-Havoc]]** | Pick a C2: generate first agent, confirm callback through redirector |
+| 4    | **[[First Run\|05.-First-Run]]**                                          | Staged walkthrough: redirector, build scripts, first beacon per C2      |
+| 5    | **[[Mythic\|10.-Mythic]]** · **[[Sliver\|11.-Sliver]]** · **[[Havoc\|12.-Havoc]]** | Deep-dive reference for each C2 framework                           |
 
 Total clock time: 45-90 minutes. The first deploy is the longest because Havoc compiles from source on first boot.
 
@@ -102,7 +105,7 @@ If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the 
 
 ## 💰 Cost Management
 
-The default deploy is roughly **$0.21/hour** of compute. With `terraform destroy` between sessions, expected monthly cost lands around **$5-9/month** for typical 5-10 hr/week study cadence. See **[[Cost Management|17.-Cost-Management]]** for the full breakdown and stop-vs-destroy tradeoffs.
+The current instance mix runs at roughly **~$0.25/hour** of compute. The recommended pattern is to stop instances at the end of each session and run `terraform destroy` before any break of 3 or more days. At a ~10 hr/week study cadence that lands around **~$15-20/month**. Left running 24/7 without discipline: **~$200/month**. Set a CloudWatch billing alarm before your first deploy. See **[[Cost Management|17.-Cost-Management]]** for the full breakdown.
 
 ---
 
