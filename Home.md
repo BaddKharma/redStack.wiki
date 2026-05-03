@@ -108,7 +108,7 @@ If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the 
 
 ## 💰 Cost Management
 
-The current instance mix runs at roughly **~$0.25/hour** of compute. The recommended pattern is to stop instances at the end of each session and run `terraform destroy` before any break of 3 or more days. At a ~10 hr/week study cadence that lands around **~$15-20/month**. Left running 24/7 without discipline: **~$200/month**. Set a CloudWatch billing alarm before your first deploy. See **[[Cost Management|17.-Cost-Management]]** for the full breakdown.
+The current instance mix runs at roughly **$0.25/hr** of compute. The recommended pattern is to stop instances at the end of each session and run `terraform destroy` before any break of 3 or more days. At ~10 hrs/week active study, that lands around **$15-20/mo**. Left running 24/7 without discipline: roughly **$200/mo**. Set a CloudWatch billing alarm before your first deploy. See **[[Cost Management|17.-Cost-Management]]** for the full breakdown.
 
 ---
 
