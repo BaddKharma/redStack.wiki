@@ -4,7 +4,7 @@
 
 # redStack Wiki
 
-> A self-contained Boot-to-Breach lab on AWS. Deploy a full red-team training environment in ~30 minutes, three C2 frameworks, a Linux operator, a Windows operator, an redirector, and a Guacamole portal.
+> A self-contained Boot-to-Breach lab on AWS. Deploy a full red-team training environment in ~30 minutes, three C2 frameworks, a Linux operator, a Windows operator, a redirector, and a Guacamole portal.
 
 This wiki is the operator handbook. The [main repository's README](https://github.com/BaddKharma/redStack/blob/main/README.md) is a thin landing page; everything you actually need to deploy and run the lab lives here.
 
