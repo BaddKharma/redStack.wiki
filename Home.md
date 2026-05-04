@@ -28,7 +28,7 @@ Follow these in order:
 | 4    | **[[First Run\|05.-First-Run]]**                                          | Staged walkthrough: redirector, build scripts, first beacon per C2      |
 | 5    | **[[Mythic\|10.-Mythic]]** · **[[Sliver\|11.-Sliver]]** · **[[Havoc\|12.-Havoc]]** | Deep-dive reference for each C2 framework                           |
 
-Total clock time: 45-90 minutes. The first deploy is the longest because Havoc compiles from source on first boot.
+Initial deploy and basic connectivity check runs around 8-10 minutes. Guacamole connections are pre-registered: open the portal, click a connection, done.
 
 > [!TIP]
 > Returning operator who's done this before? Skip to **[[Quick Start|01.-Quick-Start]]** for the abbreviated path.
