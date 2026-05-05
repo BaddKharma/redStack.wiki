@@ -35,7 +35,7 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 > Returning operator who's done this before? Skip to **[[Quick Start|01.-Quick-Start]]** for the abbreviated path.
 
 > [!NOTE]
-> **After your first beacon:** explore [[Kali|14.-Kali]] for AD enumeration tooling, [[External Targets|16.-External-Targets]] for HTB / VulnLab / Proving Grounds routing, and [[Cost Management|17.-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|18.-Troubleshooting]].
+> **After your first beacon:** explore [[Kali|14.-Kali]] for AD enumeration tooling, [[OpenVPN Tunnel Environments|16.-OpenVPN-Tunnel-Environments]] for HTB / VulnLab / Proving Grounds routing, and [[Cost Management|17.-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|18.-Troubleshooting]].
 
 </details>
 
@@ -107,9 +107,9 @@ All three sit behind the redirector with header validation and URI-prefix routin
 ---
 
 <details>
-<summary><h2>🌐 External Target Environments</h2></summary>
+<summary><h2>🌐 OpenVPN Tunnel Environments</h2></summary>
 
-If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the target network. See **[[External Targets|16.-External-Targets]]**.
+If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the target network. See **[[OpenVPN Tunnel Environments|16.-OpenVPN-Tunnel-Environments]]**.
 
 </details>
 
