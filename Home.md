@@ -31,13 +31,13 @@ Follow these in order:
 
 Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and Guacamole are reachable shortly after. Allow an additional 10-15 minutes for Windows RDP and Mythic to finish initializing before they are usable.
 
+</details>
+
 > [!TIP]
 > Returning operator who's done this before? Skip to **[[Quick Start|01.-Quick-Start]]** for the abbreviated path.
 
 > [!NOTE]
 > **After your first beacon:** explore [[Kali|14.-Kali]] for AD enumeration tooling, [[OpenVPN Tunnel Environments|16.-OpenVPN-Tunnel-Environments]] for HTB / VulnLab / Proving Grounds routing, and [[Cost Management|17.-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|18.-Troubleshooting]].
-
-</details>
 
 ---
 
