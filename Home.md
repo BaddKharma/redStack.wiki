@@ -23,9 +23,9 @@ Follow these in order:
 | Step | Page                                                          | What you'll do                                                          |
 | ---- | ------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | 1    | **[[Prerequisites\|02.-Prerequisites]]**                                         | AWS account, IAM, CLI, SSH key, Kali Marketplace subscription           |
-| 2    | **[[Deploy\|03.-Deploy]]**                                                | Configure tfvars, `terraform apply`, point DNS                          |
-| 3    | **[[Verify\|04.-Verify]]**                                                | Access Guacamole, Windows, confirm internal connectivity                |
-| 4    | **[[First Run\|05.-First-Run]]**                                          | Staged walkthrough: redirector, build scripts, first beacon per C2      |
+| 2    | **[[Deploy\|04.-Deploy]]**                                                | Configure tfvars, `terraform apply`, point DNS                          |
+| 3    | **[[Verify\|05.-Verify]]**                                                | Access Guacamole, Windows, confirm internal connectivity                |
+| 4    | **[[First Run\|06.-First-Run]]**                                          | Staged walkthrough: redirector, build scripts, first beacon per C2      |
 | 5    | **[[Mythic\|10.-Mythic]]** · **[[Sliver\|11.-Sliver]]** · **[[Havoc\|12.-Havoc]]** | Deep-dive reference for each C2 framework                           |
 
 Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and Guacamole are reachable shortly after. Allow an additional 10-15 minutes for Windows RDP and Mythic to finish initializing before they are usable.
@@ -71,7 +71,7 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 
 **Two VPCs, peered.** The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable through Guacamole.
 
-See **[[Lab Architecture|07.-Deployment-Mode-Architecture]]** for the full diagram and traffic flow, **[[Lab Inventory|06.-Lab-Inventory]]** for the host-by-host table, and **[[Deployment Modes|07.-Deployment-Mode-Architecture]]** for choosing between Direct Access (Let's Encrypt + domain) and Tunneled Access mode (HTB / VulnLab / Proving Grounds via OpenVPN).
+See **[[Lab Architecture|04.-Deployment-Mode-Architecture]]** for the full diagram and traffic flow, **[[Lab Inventory|07.-Lab-Inventory]]** for the host-by-host table, and **[[Deployment Modes|04.-Deployment-Mode-Architecture]]** for choosing between Direct Access (Let's Encrypt + domain) and Tunneled Access mode (HTB / VulnLab / Proving Grounds via OpenVPN).
 
 ---
 
