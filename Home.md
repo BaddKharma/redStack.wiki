@@ -1,4 +1,4 @@
-<!-- markdownlint-disable MD041 MD060 -->
+<!-- markdownlint-disable MD041 MD060 MD001 MD024 MD033 -->
 
 ![redStack Banner](assets/redStack-banner.png)
 
@@ -16,7 +16,8 @@ This wiki is the operator handbook. The [main repository's README](https://githu
 
 ---
 
-## 🚀 Just Want to Deploy?
+<details>
+<summary><h2>🚀 Just Want to Deploy?</h2></summary>
 
 Follow these in order:
 
@@ -36,9 +37,12 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 > [!NOTE]
 > **After your first beacon:** explore [[Kali|14.-Kali]] for AD enumeration tooling, [[External Targets|16.-External-Targets]] for HTB / VulnLab / Proving Grounds routing, and [[Cost Management|17.-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|18.-Troubleshooting]].
 
+</details>
+
 ---
 
-## 🗺️ Lab at a Glance
+<details>
+<summary><h2>🗺️ Lab at a Glance</h2></summary>
 
 ```text
                           [ Operator ]
@@ -73,9 +77,12 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 
 See **[[Lab Architecture|04.-Deployment-Mode-Architecture]]** for the full diagram and traffic flow, **[[Lab Inventory|07.-Lab-Inventory]]** for the host-by-host table, and **[[Deployment Modes|04.-Deployment-Mode-Architecture]]** for choosing between Direct Access (Let's Encrypt + domain) and Tunneled Access mode (HTB / VulnLab / Proving Grounds via OpenVPN).
 
+</details>
+
 ---
 
-## 📡 The Three C2 Frameworks
+<details>
+<summary><h2>📡 The Three C2 Frameworks</h2></summary>
 
 | Framework | Style                                       | Web UI                          | First-beacon walkthrough |
 | --------- | ------------------------------------------- | ------------------------------- | ------------------------ |
@@ -85,38 +92,55 @@ See **[[Lab Architecture|04.-Deployment-Mode-Architecture]]** for the full diagr
 
 All three sit behind the redirector with header validation and URI-prefix routing. See **[[Redirector|09.-Redirector]]** for the security model.
 
+</details>
+
 ---
 
-## 🛠️ Workstations
+<details>
+<summary><h2>🛠️ Workstations</h2></summary>
 
 - **[[Windows|13.-Windows]]:** Windows Server 2022 staging workstation. Pre-installed with Chromium, VS Code, MobaXterm (SSH bookmarks for every lab Linux host), and 7-Zip. Central operator hub for browsing the Mythic UI, shuttling payloads between hosts, and running Windows-side tooling. Access via Guacamole RDP.
 - **[[Kali|14.-Kali]]:** Headless or GUI Kali Linux with a curated 21-package AD enumeration + attack lineup behind a single command (`sudo install-kali-tools`). SSH port forwarding documented for Meterpreter callbacks through the redirector.
 
+</details>
+
 ---
 
-## 🌐 External Target Environments
+<details>
+<summary><h2>🌐 External Target Environments</h2></summary>
 
 If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the target network. See **[[External Targets|16.-External-Targets]]**.
 
+</details>
+
 ---
 
-## 🆘 When Something Breaks
+<details>
+<summary><h2>🆘 When Something Breaks</h2></summary>
 
 **[[Troubleshooting|18.-Troubleshooting]]**, connectivity checks, component health, fixes for the failure modes that actually come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
 
+</details>
+
 ---
 
-## 💰 Cost Management
+<details>
+<summary><h2>💰 Cost Management</h2></summary>
 
 The current instance mix runs at roughly **$0.25/hr** of compute. The recommended pattern is to stop instances at the end of each session and run `terraform destroy` before any break of 3 or more days. At ~10 hrs/week active study, that lands around **$15-20/mo**. Left running 24/7 without discipline: roughly **$200/mo**. Set a CloudWatch billing alarm before your first deploy. See **[[Cost Management|17.-Cost-Management]]** for the full breakdown.
 
+</details>
+
 ---
 
-## 🧭 How This Wiki Is Structured
+<details>
+<summary><h2>🧭 How This Wiki Is Structured</h2></summary>
 
 Pages are organized around what you're trying to do, not around the codebase layout. Most assume you have a running redStack deployment and are looking for a specific operation. They are not tutorials from scratch, that's what the deployment pages are for.
 
 Cross-page links use `[[Page-Name]]` syntax. Image and GIF placeholders are scattered through pages where a screenshot or short terminal recording would help, these will be filled in over time. If you've taken a useful screenshot of a redStack workflow, contributions welcome via the wiki repo.
+
+</details>
 
 ---
 
