@@ -71,7 +71,7 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 
 **Two VPCs, peered.** The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable through Guacamole.
 
-See **[[Lab Architecture|05.-Lab-Architecture]]** for the full diagram and traffic flow, **[[Lab Inventory|06.-Lab-Inventory]]** for the host-by-host table, and **[[Deployment Modes|07.-Deployment-Modes]]** for choosing between public-internet mode (Let's Encrypt + domain) and closed-environment mode (HTB / VulnLab / Proving Grounds via OpenVPN).
+See **[[Lab Architecture|19.-Lab-Architecture]]** for the full diagram and traffic flow, **[[Lab Inventory|06.-Lab-Inventory]]** for the host-by-host table, and **[[Deployment Modes|07.-Deployment-Modes]]** for choosing between public-internet mode (Let's Encrypt + domain) and closed-environment mode (HTB / VulnLab / Proving Grounds via OpenVPN).
 
 ---
 
