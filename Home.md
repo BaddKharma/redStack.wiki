@@ -26,7 +26,7 @@ Follow these in order:
 | 2    | **[[Deploy\|03.-Deploy]]**                                                | Configure tfvars, `terraform apply`, point DNS                          |
 | 3    | **[[Verify\|04.-Verify]]**                                                | Access Guacamole, Windows, confirm internal connectivity                |
 | 4    | **[[First Run\|05.-First-Run]]**                                          | Staged walkthrough: redirector, build scripts, first beacon per C2      |
-| 5    | **[[Mythic\|11.-Mythic]]** · **[[Sliver\|12.-Sliver]]** · **[[Havoc\|13.-Havoc]]** | Deep-dive reference for each C2 framework                           |
+| 5    | **[[Mythic\|10.-Mythic]]** · **[[Sliver\|11.-Sliver]]** · **[[Havoc\|12.-Havoc]]** | Deep-dive reference for each C2 framework                           |
 
 Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and Guacamole are reachable shortly after. Allow an additional 10-15 minutes for Windows RDP and Mythic to finish initializing before they are usable.
 
@@ -34,7 +34,7 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 > Returning operator who's done this before? Skip to **[[Quick Start|01.-Quick-Start]]** for the abbreviated path.
 
 > [!NOTE]
-> **After your first beacon:** explore [[Kali|15.-Kali]] for AD enumeration tooling, [[External Targets|17.-External-Targets]] for HTB / VulnLab / Proving Grounds routing, and [[Cost Management|18.-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|19.-Troubleshooting]].
+> **After your first beacon:** explore [[Kali|14.-Kali]] for AD enumeration tooling, [[External Targets|16.-External-Targets]] for HTB / VulnLab / Proving Grounds routing, and [[Cost Management|17.-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|18.-Troubleshooting]].
 
 ---
 
@@ -71,7 +71,7 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 
 **Two VPCs, peered.** The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable through Guacamole.
 
-See **[[Lab Architecture|08.-Lab-Architecture]]** for the full diagram and traffic flow, **[[Lab Inventory|06.-Lab-Inventory]]** for the host-by-host table, and **[[Deployment Modes|07.-Deployment-Modes]]** for choosing between Direct Access (Let's Encrypt + domain) and Tunneled Access mode (HTB / VulnLab / Proving Grounds via OpenVPN).
+See **[[Lab Architecture|07.-Deployment-Mode-Architecture]]** for the full diagram and traffic flow, **[[Lab Inventory|06.-Lab-Inventory]]** for the host-by-host table, and **[[Deployment Modes|07.-Deployment-Mode-Architecture]]** for choosing between Direct Access (Let's Encrypt + domain) and Tunneled Access mode (HTB / VulnLab / Proving Grounds via OpenVPN).
 
 ---
 
@@ -79,36 +79,36 @@ See **[[Lab Architecture|08.-Lab-Architecture]]** for the full diagram and traff
 
 | Framework | Style                                       | Web UI                          | First-beacon walkthrough |
 | --------- | ------------------------------------------- | ------------------------------- | ------------------------ |
-| Mythic    | Modular, multi-operator, web-driven         | Yes (port 7443 from Windows op) | **[[Mythic\|11.-Mythic]]**        |
-| Sliver    | CLI console, BishopFox                      | No (CLI only)                   | **[[Sliver\|12.-Sliver]]**        |
-| Havoc     | GUI client (Katana), C demons, evasion-focused | Qt client over Guacamole VNC | **[[Havoc\|13.-Havoc]]**         |
+| Mythic    | Modular, multi-operator, web-driven         | Yes (port 7443 from Windows op) | **[[Mythic\|10.-Mythic]]**        |
+| Sliver    | CLI console, BishopFox                      | No (CLI only)                   | **[[Sliver\|11.-Sliver]]**        |
+| Havoc     | GUI client (Katana), C demons, evasion-focused | Qt client over Guacamole VNC | **[[Havoc\|12.-Havoc]]**         |
 
-All three sit behind the redirector with header validation and URI-prefix routing. See **[[Redirector|10.-Redirector]]** for the security model.
+All three sit behind the redirector with header validation and URI-prefix routing. See **[[Redirector|09.-Redirector]]** for the security model.
 
 ---
 
 ## 🛠️ Workstations
 
-- **[[Windows|14.-Windows]]:** Windows Server 2022 staging workstation. Pre-installed with Chromium, VS Code, MobaXterm (SSH bookmarks for every lab Linux host), and 7-Zip. Central operator hub for browsing the Mythic UI, shuttling payloads between hosts, and running Windows-side tooling. Access via Guacamole RDP.
-- **[[Kali|15.-Kali]]:** Headless or GUI Kali Linux with a curated 21-package AD enumeration + attack lineup behind a single command (`sudo install-kali-tools`). SSH port forwarding documented for Meterpreter callbacks through the redirector.
+- **[[Windows|13.-Windows]]:** Windows Server 2022 staging workstation. Pre-installed with Chromium, VS Code, MobaXterm (SSH bookmarks for every lab Linux host), and 7-Zip. Central operator hub for browsing the Mythic UI, shuttling payloads between hosts, and running Windows-side tooling. Access via Guacamole RDP.
+- **[[Kali|14.-Kali]]:** Headless or GUI Kali Linux with a curated 21-package AD enumeration + attack lineup behind a single command (`sudo install-kali-tools`). SSH port forwarding documented for Meterpreter callbacks through the redirector.
 
 ---
 
 ## 🌐 External Target Environments
 
-If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the target network. See **[[External Targets|17.-External-Targets]]**.
+If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the target network. See **[[External Targets|16.-External-Targets]]**.
 
 ---
 
 ## 🆘 When Something Breaks
 
-**[[Troubleshooting|19.-Troubleshooting]]**, connectivity checks, component health, fixes for the failure modes that actually come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
+**[[Troubleshooting|18.-Troubleshooting]]**, connectivity checks, component health, fixes for the failure modes that actually come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
 
 ---
 
 ## 💰 Cost Management
 
-The current instance mix runs at roughly **$0.25/hr** of compute. The recommended pattern is to stop instances at the end of each session and run `terraform destroy` before any break of 3 or more days. At ~10 hrs/week active study, that lands around **$15-20/mo**. Left running 24/7 without discipline: roughly **$200/mo**. Set a CloudWatch billing alarm before your first deploy. See **[[Cost Management|18.-Cost-Management]]** for the full breakdown.
+The current instance mix runs at roughly **$0.25/hr** of compute. The recommended pattern is to stop instances at the end of each session and run `terraform destroy` before any break of 3 or more days. At ~10 hrs/week active study, that lands around **$15-20/mo**. Left running 24/7 without discipline: roughly **$200/mo**. Set a CloudWatch billing alarm before your first deploy. See **[[Cost Management|17.-Cost-Management]]** for the full breakdown.
 
 ---
 
