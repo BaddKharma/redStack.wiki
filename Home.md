@@ -2,7 +2,7 @@
 
 ![redStack Banner](assets/redStack-banner.png)
 
-# redStack wiki
+# redStack Wiki
 
 > A self-contained Boot-to-Breach lab on AWS. Deploy a full red-team training environment in minutes that contains three C2 frameworks, Kali and Windows operator hosts, an Apache redirector, and a Guacamole portal.
 
