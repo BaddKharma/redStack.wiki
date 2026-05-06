@@ -4,15 +4,15 @@
 
 # redStack Wiki
 
-> A self-contained Boot-to-Breach lab on AWS. Deploy a full red-team training environment in minutes that contains three C2 frameworks, Kali and Windows operator hosts, an Apache redirector, and a Guacamole portal.
+> A self-contained Boot-to-Breach lab on AWS. Deploy a full red-team training environment in minutes. The lab contains three C2 frameworks, Kali and Windows operator hosts, an Apache redirector, and a Guacamole portal.
 
-This wiki is the operator handbook. The [main repository's README](https://github.com/BaddKharma/redStack/blob/main/README.md) is a thin landing page; everything you actually need to deploy and run the lab lives here.
+This wiki is the operator handbook. The [main repository's README](https://github.com/BaddKharma/redStack/blob/main/README.md) is a thin landing page; everything you need to deploy and run the lab lives here.
 
 > [!NOTE]
-> This wiki is being developed for the upcoming v1.0 release. Some pages may have drift from the current `main` branch. Content will align fully once branches merge into v1.0.
+> This wiki is being developed for the upcoming v1.0 release. Some pages may have drifted from the current `main` branch. Content aligns once branches merge into v1.0.
 
 > [!IMPORTANT]
-> **Who this is for:** redStack assumes passing knowledge of penetration testing and offensive security at the level of eJPT, Pentest+, CEH, or equivalent hands-on experience. You should be comfortable with basic networking, Linux administration, and the concept of C2 frameworks before deploying this lab. If you are new to offensive security, build that foundation first. redStack will still be here.
+> **Who this is for:** redStack assumes a working knowledge of penetration testing and offensive security at the level of eJPT, Pentest+, CEH, or equivalent hands-on experience. You should be comfortable with basic networking, Linux administration, and the concept of C2 frameworks before deploying this lab. If you are new to offensive security, build that foundation first. redStack will still be here.
 
 ---
 
@@ -29,7 +29,7 @@ Follow these in order:
 | 4    | **[[First Run\|06.-First-Run]]**                                          | Staged walkthrough: redirector, build scripts, first beacon per C2      |
 | 5    | **[[Mythic\|10.-Mythic]]** · **[[Sliver\|11.-Sliver]]** · **[[Havoc\|12.-Havoc]]** | Deep-dive reference for each C2 framework                           |
 
-Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and Guacamole are reachable shortly after. Allow an additional 10-15 minutes for Windows RDP and Mythic to finish initializing before they are usable.
+Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and Guacamole are reachable shortly after. Windows RDP and Mythic need another 10-15 minutes to finish initializing.
 
 </details>
 
@@ -73,9 +73,9 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
                   [ Targets / Implants ]
 ```
 
-**Two VPCs, peered.** The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable through Guacamole.
+The lab uses two peered VPCs. The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable only through Guacamole.
 
-See **[[Lab Architecture|03.-Deployment-Mode-Architecture]]** for the full diagram and traffic flow, **[[Lab Inventory|07.-Lab-Inventory]]** for the host-by-host table, and **[[Deployment Modes|03.-Deployment-Mode-Architecture]]** for choosing between Direct Access (Let's Encrypt + domain) and Tunneled Access mode (HTB / VulnLab / Proving Grounds via OpenVPN).
+See **[[Deployment Mode Architecture|03.-Deployment-Mode-Architecture]]** for the full diagram, traffic flow, and choosing between Direct Access (Let's Encrypt + domain) and Tunneled Access (HTB / VulnLab / Proving Grounds via OpenVPN). See **[[Lab Inventory|07.-Lab-Inventory]]** for the host-by-host table.
 
 </details>
 
@@ -88,7 +88,7 @@ See **[[Lab Architecture|03.-Deployment-Mode-Architecture]]** for the full diagr
 | --------- | ------------------------------------------- | ------------------------------- | ------------------------ |
 | Mythic    | Modular, multi-operator, web-driven         | Yes (port 7443 from Windows op) | **[[Mythic\|10.-Mythic]]**        |
 | Sliver    | CLI console, BishopFox                      | No (CLI only)                   | **[[Sliver\|11.-Sliver]]**        |
-| Havoc     | GUI client (Katana), C demons, evasion-focused | Qt client over Guacamole VNC | **[[Havoc\|12.-Havoc]]**         |
+| Havoc     | GUI client (Katana), evasion-focused C demons  | Qt client over Guacamole VNC | **[[Havoc\|12.-Havoc]]**         |
 
 All three sit behind the redirector with header validation and URI-prefix routing. See **[[Redirector|09.-Redirector]]** for the security model.
 
@@ -127,7 +127,7 @@ If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the 
 <details>
 <summary><h2>💰 Cost Management</h2></summary>
 
-The current instance mix runs at roughly **$0.27/hr** of compute. The recommended pattern is to stop instances at the end of each session and run `terraform destroy` before any break of three or more days. At ~10 hrs/week active study, that lands around **$15-20/mo**. Left running 24/7 without discipline: roughly **$200/mo**. Set a CloudWatch billing alarm before your first deploy. See **[[Cost Management|17.-Cost-Management]]** for the full breakdown.
+The current instance mix runs at roughly **$0.27/hr**. The recommended pattern is to stop instances at the end of each session and run `terraform destroy` before any break of three or more days. At ~10 hrs/week of active study, costs land around **$15-20/mo**. Left running 24/7, costs reach roughly **$200/mo**. Set a CloudWatch billing alarm before your first deploy. See **[[Cost Management|17.-Cost-Management]]** for the full breakdown.
 
 </details>
 
@@ -136,9 +136,9 @@ The current instance mix runs at roughly **$0.27/hr** of compute. The recommende
 <details>
 <summary><h2>🧭 How This Wiki Is Structured</h2></summary>
 
-Pages are organized around what you're trying to do, not around the codebase layout. Most assume you have a running redStack deployment and are looking for a specific operation. They are not tutorials from scratch, that's what the deployment pages are for.
+Pages are organized around what you're trying to do, not around the codebase layout. Most assume you have a running redStack deployment and are looking for a specific operation. They are not tutorials. That is what the deployment pages are for.
 
-Cross-page links use `[[Page-Name]]` syntax. Image and GIF placeholders are scattered through pages where a screenshot or short terminal recording would help, these will be filled in over time. If you've taken a useful screenshot of a redStack workflow, contributions welcome via the wiki repo.
+Cross-page links use `[[Page-Name]]` syntax. Image and GIF placeholders are scattered through pages where a screenshot or short terminal recording would help, we fill these in over time. If you've taken a useful screenshot of a redStack workflow, contributions welcome via the wiki repo.
 
 </details>
 
