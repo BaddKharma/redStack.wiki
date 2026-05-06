@@ -8,11 +8,9 @@
 
 This wiki is the operator handbook. The [main repository's README](https://github.com/BaddKharma/redStack/blob/main/README.md) is a thin landing page; everything you actually need to deploy and run the lab lives here.
 
-> [!NOTE]
-> This wiki is being developed for the upcoming v1.0 release. Some pages may have drift from the current `main` branch. Content will align fully once branches merge into v1.0.
+> **Note:** This wiki is being developed for the upcoming v1.0 release. Some pages may have drift from the current `main` branch. Content will align fully once branches merge into v1.0.
 
-> [!IMPORTANT]
-> **Who this is for:** redStack assumes passing knowledge of penetration testing and offensive security at the level of eJPT, Pentest+, CEH, or equivalent hands-on experience. You should be comfortable with basic networking, Linux administration, and the concept of C2 frameworks before deploying this lab. If you are new to offensive security, build that foundation first. redStack will still be here.
+> **Important:** **Who this is for:** redStack assumes passing knowledge of penetration testing and offensive security at the level of eJPT, Pentest+, CEH, or equivalent hands-on experience. You should be comfortable with basic networking, Linux administration, and the concept of C2 frameworks before deploying this lab. If you are new to offensive security, build that foundation first. redStack will still be here.
 
 ---
 
@@ -33,11 +31,9 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 
 </details>
 
-> [!TIP]
-> Returning operator who's done this before? Skip to **[[Quick Start|01.-Quick-Start]]** for the abbreviated path.
+> **Tip:** Returning operator who's done this before? Skip to **[[Quick Start|01.-Quick-Start]]** for the abbreviated path.
 
-> [!NOTE]
-> **After your first beacon:** explore [[Kali|14.-Kali]] for AD enumeration tooling, [[OpenVPN Tunnel Environments|16.-OpenVPN-Tunnel-Environments]] for HTB / VulnLab / Proving Grounds routing, and [[Cost Management|17.-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|18.-Troubleshooting]].
+> **Note:** **After your first beacon:** explore [[Kali|14.-Kali]] for AD enumeration tooling, [[OpenVPN Tunnel Environments|16.-OpenVPN-Tunnel-Environments]] for HTB / VulnLab / Proving Grounds routing, and [[Cost Management|17.-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|18.-Troubleshooting]].
 
 ---
 
