@@ -12,7 +12,7 @@ This wiki is the operator handbook. The [main repository's README](https://githu
 > This wiki is being developed for the upcoming v1.0 release. Some pages may have drifted from the current `main` branch. Content aligns once branches merge into v1.0.
 
 > [!IMPORTANT]
-> **Who this is for:** redStack assumes a working knowledge of penetration testing and offensive security at the level of eJPT, Pentest+, CEH, or equivalent hands-on experience. You should be comfortable with basic networking, Linux administration, and the concept of C2 frameworks before deploying this lab. If you are new to offensive security, build that foundation first. redStack will still be here.
+> **Who this is for:** redStack assumes a working knowledge of penetration testing and offensive security at an entry level. You should be comfortable with basic networking, Linux administration, and the concept of C2 frameworks before deploying this lab. If you are new to offensive security, build that foundation first. redStack will still be here.
 
 ---
 
