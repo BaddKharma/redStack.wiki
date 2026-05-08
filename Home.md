@@ -142,7 +142,7 @@ Cross-page links use `[[Page-Name]]` syntax. Image and GIF placeholders are scat
 
 </details>
 
-<div align="center">← Previous: [redStack on GitHub](https://github.com/BaddKharma/redStack) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Next: [[Quick Start|01.-Quick-Start]] →</div>
+<table border="0" width="100%"><tr><td>← Previous: [redStack on GitHub](https://github.com/BaddKharma/redStack)</td><td align="center">|</td><td align="right">Next: [[Quick Start|01.-Quick-Start]] →</td></tr></table>
 
 ---
 
