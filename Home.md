@@ -24,7 +24,7 @@ Follow these in order:
 | Step | Page                                                          | What you'll do                                                          |
 | ---- | ------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | 1    | **[[Prerequisites\|02.-Prerequisites]]**                                         | AWS account, IAM, CLI, SSH key, Kali Marketplace subscription           |
-| 2    | **[[Deploying Terraform\|04.-Deploy]]**                                   | Configure terraform variables, `terraform apply`, point DNS             |
+| 2    | **[[Deploying Terraform\|04.-Deploying-Terraform]]**                                   | Configure terraform variables, `terraform apply`, point DNS             |
 | 3    | **[[Verify\|05.-Verify]]**                                                | Access Guacamole, Windows, confirm internal connectivity                |
 | 4    | **[[First Run\|06.-First-Run]]**                                          | Staged walkthrough: redirector, build scripts, first beacon per C2      |
 | 5    | **[[Mythic\|10.-Mythic]]** · **[[Sliver\|11.-Sliver]]** · **[[Havoc\|12.-Havoc]]** | Deep-dive reference for each C2 framework                           |
@@ -78,7 +78,7 @@ Stuck anywhere along the way? [[Troubleshooting|17.-Troubleshooting]].
 
 The lab uses two peered VPCs. The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable only through Guacamole.
 
-See **[[Deployment Mode Architecture|03.-Deployment-Mode-Architecture]]** for the full diagram, traffic flow, and choosing between Direct Access (Let's Encrypt + domain) and Tunneled Access (cyber range via OpenVPN). See **[[Lab Inventory|07.-Lab-Inventory]]** for the host-by-host table.
+See **[[Deployment Architecture|03.-Deployment-Architecture]]** for the full diagram, traffic flow, and choosing between Direct Access (Let's Encrypt + domain) and Tunneled Access (cyber range via OpenVPN). See **[[Lab Inventory|07.-Lab-Inventory]]** for the host-by-host table.
 
 </details>
 
@@ -114,7 +114,7 @@ All three sit behind the redirector with header validation and URI-prefix routin
 
 If you're working through a cyber range (Hack Smarter Labs, HackTheBox, OffSec Portal, VulnLab, and others),
 the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the
-target network. Jump straight to **[[Target Environments|03.-Deployment-Mode-Architecture]]** or
+target network. Jump straight to **[[Target Environments|03.-Deployment-Architecture]]** or
 read the full **[[OpenVPN Tunnel Environments|15.-OpenVPN-Tunnel-Environments]]** page.
 
 </details>
