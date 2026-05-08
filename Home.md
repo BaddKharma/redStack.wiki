@@ -37,7 +37,7 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 > Returning operator who's done this before? Skip to **[[Quick Start|01.-Quick-Start]]** for the abbreviated path.
 
 > [!NOTE]
-> **After your first beacon:** explore [[Kali|14.-Kali]] for AD enumeration tooling, [[OpenVPN Tunnel Environments|16.-OpenVPN-Tunnel-Environments]] for HTB / VulnLab / Proving Grounds routing, and [[Cost Management|17.-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|18.-Troubleshooting]].
+> **After your first beacon:** explore [[Kali|14.-Kali]] for AD enumeration tooling, [[OpenVPN Tunnel Environments|15.-OpenVPN-Tunnel-Environments]] for cyber range routing, and [[Cost Management|16.-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|17.-Troubleshooting]].
 
 ---
 
@@ -75,7 +75,7 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 
 The lab uses two peered VPCs. The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable only through Guacamole.
 
-See **[[Deployment Mode Architecture|03.-Deployment-Mode-Architecture]]** for the full diagram, traffic flow, and choosing between Direct Access (Let's Encrypt + domain) and Tunneled Access (HTB / VulnLab / Proving Grounds via OpenVPN). See **[[Lab Inventory|07.-Lab-Inventory]]** for the host-by-host table.
+See **[[Deployment Mode Architecture|03.-Deployment-Mode-Architecture]]** for the full diagram, traffic flow, and choosing between Direct Access (Let's Encrypt + domain) and Tunneled Access (cyber range via OpenVPN). See **[[Lab Inventory|07.-Lab-Inventory]]** for the host-by-host table.
 
 </details>
 
@@ -100,7 +100,7 @@ All three sit behind the redirector with header validation and URI-prefix routin
 <summary><h2>🛠️ Workstations</h2></summary>
 
 - **[[Windows|13.-Windows]]:** Windows Server 2022 staging workstation. Pre-installed with Chromium, VS Code, MobaXterm (SSH bookmarks for every lab Linux host), and 7-Zip. Central operator hub for browsing the Mythic UI, shuttling payloads between hosts, and running Windows-side tooling. Access via Guacamole RDP.
-- **[[Kali|14.-Kali]]:** Headless or GUI Kali Linux with a curated 21-package AD enumeration + attack lineup behind a single command (`sudo install-kali-tools`). SSH port forwarding documented for Meterpreter callbacks through the redirector.
+- **[[Kali|14.-Kali]]:** Headless or GUI Kali Linux with a curated 22-package AD enumeration + attack lineup behind a single command (`sudo install-kali-tools`). Proxychains via C2 beacon documented for Direct Access enumeration.
 
 </details>
 
@@ -109,7 +109,7 @@ All three sit behind the redirector with header validation and URI-prefix routin
 <details>
 <summary><h2>🌐 OpenVPN Tunnel Environments</h2></summary>
 
-If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the target network. See **[[OpenVPN Tunnel Environments|16.-OpenVPN-Tunnel-Environments]]**.
+If you're working through a cyber range (HackTheBox, VulnLab, Proving Grounds, Hack Smarter, and others), the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the target network. See **[[OpenVPN Tunnel Environments|15.-OpenVPN-Tunnel-Environments]]**.
 
 </details>
 
@@ -118,7 +118,7 @@ If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the 
 <details>
 <summary><h2>🆘 When Something Breaks</h2></summary>
 
-**[[Troubleshooting|18.-Troubleshooting]]**, connectivity checks, component health, fixes for the failure modes that actually come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
+**[[Troubleshooting|17.-Troubleshooting]]**, connectivity checks, component health, fixes for the failure modes that actually come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
 
 </details>
 
@@ -127,7 +127,7 @@ If you're working through HackTheBox, VulnLab, or Proving Grounds Pro Labs, the 
 <details>
 <summary><h2>💰 Cost Management</h2></summary>
 
-The current instance mix runs at roughly **$0.27/hr**. The recommended pattern is to stop instances at the end of each session and run `terraform destroy` before any break of three or more days. At ~10 hrs/week of active study, costs land around **$15-20/mo**. Left running 24/7, costs reach roughly **$200/mo**. Set a CloudWatch billing alarm before your first deploy. See **[[Cost Management|17.-Cost-Management]]** for the full breakdown.
+The current instance mix runs at roughly **$0.27/hr**. The recommended pattern is to stop instances at the end of each session and run `terraform destroy` before any break of three or more days. At ~10 hrs/week of active study, costs land around **$15-20/mo**. Left running 24/7, costs reach roughly **$200/mo**. Set a CloudWatch billing alarm before your first deploy. See **[[Cost Management|16.-Cost-Management]]** for the full breakdown.
 
 </details>
 
