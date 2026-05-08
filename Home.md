@@ -138,7 +138,7 @@ The current instance mix runs at roughly **$0.27/hr**. The recommended pattern i
 
 Pages are organized around what you're trying to do, not around the codebase layout. Most assume you have a running redStack deployment and are looking for a specific operation. They are not tutorials. That is what the deployment pages are for.
 
-Cross-page links use `[[Page-Name]]` syntax. Image and GIF placeholders are scattered through pages where a screenshot or short terminal recording would help, we fill these in over time. If you've taken a useful screenshot of a redStack workflow, contributions welcome via the wiki repo.
+Cross-page links use `[[Page-Name]]` syntax. Image placeholders are scattered through pages where a screenshot would help, we fill these in over time. If you've taken a useful screenshot of a redStack workflow, contributions welcome via the wiki repo.
 
 </details>
 
