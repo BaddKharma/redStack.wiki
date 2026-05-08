@@ -112,9 +112,9 @@ All three sit behind the redirector with header validation and URI-prefix routin
 <details>
 <summary><h2>🌐 OpenVPN Tunnel Environments</h2></summary>
 
-If you're working through a cyber range (Hack Smarter, HackTheBox, OffSec Portal, VulnLab, and others),
+If you're working through a cyber range (Hack Smarter Labs, HackTheBox, OffSec Portal, VulnLab, and others),
 the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the
-target network. Jump straight to **[[Cyber Ranges|15.-OpenVPN-Tunnel-Environments#cyber-ranges]]** or
+target network. Jump straight to **[[Target Environments|03.-Deployment-Mode-Architecture]]** or
 read the full **[[OpenVPN Tunnel Environments|15.-OpenVPN-Tunnel-Environments]]** page.
 
 </details>
