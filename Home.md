@@ -37,10 +37,7 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 > Returning operator who's done this before? Skip to **[[Quick Start|01.-Quick-Start]]** for the abbreviated path.
 
 > [!NOTE]
-> **After your first beacon:** explore [[Kali|14.-Kali]] for AD enumeration tooling,
-[[Cyber Ranges|15.-OpenVPN-Tunnel-Environments#cyber-ranges]] for cyber range routing, and
-[[Cost Management|16.-Cost-Management]] for stop-vs-destroy patterns.
-Stuck anywhere along the way? [[Troubleshooting|17.-Troubleshooting]].
+> **After your first beacon:** explore [[Kali|14.-Kali]] for AD enumeration tooling, [[Supported Platforms|03.-Deployment-Architecture#supported-platforms]] for cyber range routing, and [[Cost Management|16.-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|17.-Troubleshooting]].
 
 ---
 
@@ -114,7 +111,7 @@ All three sit behind the redirector with header validation and URI-prefix routin
 
 If you're working through a cyber range (Hack Smarter Labs, HackTheBox, OffSec Portal, VulnLab, and others),
 the redirector can act as your OpenVPN gateway and route traffic from the entire internal lab to the
-target network. Jump straight to **[[Target Environments|03.-Deployment-Architecture]]** or
+target network. Jump straight to **[[Supported Platforms|03.-Deployment-Architecture#supported-platforms]]** or
 read the full **[[OpenVPN Tunnel Environments|15.-OpenVPN-Tunnel-Environments]]** page.
 
 </details>
@@ -148,7 +145,7 @@ Cross-page links use `[[Page-Name]]` syntax. Image placeholders are scattered th
 
 </details>
 
-<p align="left">← Previous: [redStack on GitHub](https://github.com/BaddKharma/redStack) | Next: [[Quick Start|01.-Quick-Start]] →</p>
+← **Previous:** [redStack on GitHub](https://github.com/BaddKharma/redStack) | **Next:** [[Quick Start|01.-Quick-Start]] →
 
 ---
 
@@ -156,6 +153,4 @@ Cross-page links use `[[Page-Name]]` syntax. Image placeholders are scattered th
 
 *&ldquo;Security is a process, not a product.&rdquo;*
 
-<sub>Bruce Schneier, *Secrets and Lies* (2000)</sub>
-
-</div>
+<sub>Bruce Schneier, *Secrets and Lies* (2000)</sub
