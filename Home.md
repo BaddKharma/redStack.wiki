@@ -26,7 +26,7 @@ Follow these in order:
 | 4    | **[[First Run\|06.-First-Run]]**                                          | Staged walkthrough: redirector, build scripts, first beacon per C2      |
 | 5    | **[[Mythic\|10.-Mythic]]** · **[[Sliver\|11.-Sliver]]** · **[[Havoc\|12.-Havoc]]** | Deep-dive reference for each C2 framework                           |
 
-Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and Guacamole are reachable shortly after. Windows RDP and Mythic need another 10-15 minutes to finish initializing.
+Initial deploy (`terraform apply`) completes in ~5-10 minutes. Linux C2 hosts and Guacamole are reachable shortly after. Windows RDP and Mythic need another ~10 minutes to finish initializing.
 
 </details>
 
