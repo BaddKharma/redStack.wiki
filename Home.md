@@ -33,9 +33,6 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 > [!TIP]
 > Returning operator who's done this before? Skip to **[[Quick Start|01.-Quick-Start]]** for the abbreviated path.
 
-> [!NOTE]
-> **After your first beacon:** explore [[Kali|14.-Kali]] for AD enumeration tooling, [[Supported Platforms|03.-Deployment-Architecture#supported-platforms]] for cyber range routing, and [[Cost Management|16.-Cost-Management]] for stop-vs-destroy patterns. Stuck anywhere along the way? [[Troubleshooting|17.-Troubleshooting]].
-
 ---
 
 <details>
