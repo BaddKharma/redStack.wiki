@@ -153,4 +153,4 @@ Cross-page links use `[[Page-Name]]` syntax. Image placeholders are scattered th
 
 *&ldquo;Security is a process, not a product.&rdquo;*
 
-<sub>Bruce Schneier, *Secrets and Lies* (2000)</sub
+<sub>Bruce Schneier, *Secrets a
