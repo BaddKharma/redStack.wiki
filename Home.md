@@ -39,10 +39,9 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 <summary><h2>🗺️ Lab at a Glance</h2></summary>
 
 ```text
-                          [ Operator ]
-                       Browser / MobaXterm
+                         [ Operator ]
                               |
-                          HTTPS :443
+                          HTTPS/SSH
                               |
 +-----------------------------+-------------------------------+
 |             TeamServer VPC (10.50.0.0/16)                   |
@@ -53,18 +52,17 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 |                          ( no public IPs )                  |
 +-----------------------------+-------------------------------+
                               |
-              VPC Peering: 10.50.0.0/16 <-> 10.60.0.0/16
+          VPC Peering: 10.50.0.0/16 <-> 10.60.0.0/16
                               |
 +-----------------------------+-------------------------------+
 |             Redirector VPC (10.60.0.0/16)                   |
 |   redirector             Elastic IP: <Public IP>            |
 |   Apache :80/:443  (X-Request-ID + URI validation)          |
 +-----------------------------+-------------------------------+
-                              ^
                               |
                        Public Internet
-                              |
-                  [ Targets / Implants ]
+                              |        
+                    [ Targets / Implants ]
 ```
 
 The lab uses two peered VPCs. The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable only through Guacamole.
