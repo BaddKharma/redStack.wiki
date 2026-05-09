@@ -9,7 +9,7 @@
 This wiki is the operator handbook. The [main repository's README](https://github.com/BaddKharma/redStack/blob/main/README.md) is a thin landing page; everything you need to deploy and run the lab lives here.
 
 > [!IMPORTANT]
-> **Who this is for:** redStack assumes a working knowledge of penetration testing and offensive security at an entry level. You should be comfortable with basic networking, Linux administration, and the concept of C2 frameworks before deploying this lab. If you are new to offensive security, build that foundation first. redStack will still be here.
+> **Who this is for:** redStack assumes entry-level working knowledge of penetration testing and offensive security. You should be comfortable with basic networking, Linux administration, and the concept of C2 frameworks before deploying this lab. If you are new to offensive security, build that foundation first. redStack will still be here.
 
 ---
 
@@ -31,7 +31,7 @@ Initial deploy (`terraform apply`) completes in ~5-10 minutes. Linux C2 hosts an
 </details>
 
 > [!TIP]
-> Returning operator who's done this before? Skip to **[[Quick Start|01.-Quick-Start]]** for the abbreviated path.
+> Returning operator? Skip to **[[Quick Start|01.-Quick-Start]]** for the abbreviated path.
 
 ---
 
@@ -67,7 +67,7 @@ Initial deploy (`terraform apply`) completes in ~5-10 minutes. Linux C2 hosts an
 
 The lab uses two peered VPCs. The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable only through Guacamole.
 
-See **[[Deployment Architecture|03.-Deployment-Architecture]]** for the full diagram, traffic flow, and choosing between Direct Access (Let's Encrypt + domain) and Tunneled Access (cyber range via OpenVPN). See **[[Lab Inventory|07.-Lab-Inventory]]** for the host-by-host table.
+See **[[Deployment Architecture|03.-Deployment-Architecture]]** for the full diagram, traffic flow, and the choice between Direct Access (Let's Encrypt + domain) and Tunneled Access (cyber range via OpenVPN). See **[[Lab Inventory|07.-Lab-Inventory]]** for the host-by-host table.
 
 </details>
 
@@ -92,7 +92,7 @@ All three sit behind the redirector with header validation and URI-prefix routin
 <summary><h2>🛠️ Workstations</h2></summary>
 
 - **[[Windows|13.-Windows]]:** Windows Server 2022 staging workstation. Pre-installed with Chromium, VS Code, MobaXterm (SSH bookmarks for every lab Linux host), and 7-Zip. Central operator hub for browsing the Mythic UI, shuttling payloads between hosts, and running Windows-side tooling. Access via Guacamole RDP.
-- **[[Kali|14.-Kali]]:** Headless or GUI Kali Linux with a curated 22-package AD enumeration + attack lineup behind a single command (`sudo install-kali-tools`). Proxychains via C2 beacon documented for Direct Access enumeration.
+- **[[Kali|14.-Kali]]:** Headless or GUI Kali Linux with a curated 22-package AD enumeration + attack lineup behind a single command (`sudo install-kali-tools`). The page also documents a Proxychains-via-C2-beacon workflow for Direct Access enumeration.
 
 </details>
 
@@ -113,7 +113,7 @@ read the full **[[OpenVPN Tunnel Environments|15.-OpenVPN-Tunnel-Environments]]*
 <details>
 <summary><h2>🆘 When Something Breaks</h2></summary>
 
-**[[Troubleshooting|17.-Troubleshooting]]**, connectivity checks, component health, fixes for the failure modes that come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
+**[[Troubleshooting|17.-Troubleshooting]]**: connectivity checks, component health, and fixes for the failure modes that come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
 
 </details>
 
