@@ -8,9 +8,6 @@
 
 This wiki is the operator handbook. The [main repository's README](https://github.com/BaddKharma/redStack/blob/main/README.md) is a thin landing page; everything you need to deploy and run the lab lives here.
 
-> [!NOTE]
-> This wiki is being developed for the upcoming v1.0 release. Some pages may have drifted from the current `main` branch. Content aligns once branches merge into v1.0.
-
 > [!IMPORTANT]
 > **Who this is for:** redStack assumes a working knowledge of penetration testing and offensive security at an entry level. You should be comfortable with basic networking, Linux administration, and the concept of C2 frameworks before deploying this lab. If you are new to offensive security, build that foundation first. redStack will still be here.
 
@@ -121,7 +118,7 @@ read the full **[[OpenVPN Tunnel Environments|15.-OpenVPN-Tunnel-Environments]]*
 <details>
 <summary><h2>🆘 When Something Breaks</h2></summary>
 
-**[[Troubleshooting|17.-Troubleshooting]]**, connectivity checks, component health, fixes for the failure modes that actually come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
+**[[Troubleshooting|17.-Troubleshooting]]**, connectivity checks, component health, fixes for the failure modes that come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
 
 </details>
 
