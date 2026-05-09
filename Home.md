@@ -49,7 +49,7 @@ Initial deploy (`terraform apply`) completes in ~10 minutes. Linux C2 hosts and 
 |   guacamole               Elastic IP: <Public IP>           |
 |       |                                                     |
 |       +-- RDP / SSH -->  windows   kali     (workstations)  |
-|       +-- SSH -------->  mythic   sliver   havoc   (C2)     |
+|       +-- Web/SSH/VNC ->  mythic   sliver   havoc   (C2)    |
 |                          ( no public IPs )                  |
 +-----------------------------+-------------------------------+
                               |
@@ -130,15 +130,6 @@ The current instance mix runs at roughly **$0.27/hr**. The recommended pattern i
 
 ---
 
-<details>
-<summary><h2>🧭 How This Wiki Is Structured</h2></summary>
-
-Pages are organized around what you're trying to do, not around the codebase layout. Most assume you have a running redStack deployment and are looking for a specific operation. They are not tutorials. That is what the deployment pages are for.
-
-Cross-page links use `[[Page-Name]]` syntax. Image placeholders are scattered through pages where a screenshot would help, we fill these in over time. If you've taken a useful screenshot of a redStack workflow, contributions welcome via the wiki repo.
-
-</details>
-
 ← **Previous:** [redStack on GitHub](https://github.com/BaddKharma/redStack) | **Next:** [[Quick Start|01.-Quick-Start]] →
 
 ---
@@ -147,4 +138,6 @@ Cross-page links use `[[Page-Name]]` syntax. Image placeholders are scattered th
 
 *"Security is a process, not a product."*
 
-<sub>Bruce Schneier, *Secrets a
+<sub>Bruce Schneier, *Secrets and Lies* (2000)</sub>
+
+</div>
