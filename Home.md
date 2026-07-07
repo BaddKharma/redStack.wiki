@@ -91,7 +91,7 @@ All three sit behind the redirector with header validation and URI-prefix routin
 <details>
 <summary><h2>🛠️ Workstations</h2></summary>
 
-- **[[Windows|13.-Windows]]:** Windows Server 2022 staging workstation. Pre-installed with Chromium, VS Code, MobaXterm (SSH bookmarks for every lab Linux host), and 7-Zip. Central operator hub for browsing the Mythic UI, shuttling payloads between hosts, and running Windows-side tooling. Access via Guacamole RDP.
+- **[[Windows|13.-Windows]]:** Windows Server 2022 staging workstation. Pre-installed with Chromium, VS Code, MobaXterm (SSH bookmarks for every lab Linux host), 7-Zip, and Git. Central operator hub for browsing the Mythic UI, shuttling payloads between hosts, and running Windows-side tooling. Access via Guacamole RDP.
 - **[[Kali|14.-Kali]]:** Headless or GUI Kali Linux with a curated 22-package AD enumeration + attack lineup behind a single command (`sudo install-kali-tools`). The page also documents a Proxychains-via-C2-beacon workflow for Direct Access enumeration.
 
 </details>
@@ -113,7 +113,7 @@ read the full **[[OpenVPN Tunnel Environments|15.-OpenVPN-Tunnel-Environments]]*
 <details>
 <summary><h2>🆘 When Something Breaks</h2></summary>
 
-**[[Troubleshooting|17.-Troubleshooting]]**: connectivity checks, component health, and fixes for the failure modes that come up (Mythic SSL cert, Sliver missing, Havoc build failed, agent not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
+**[[Troubleshooting|17.-Troubleshooting]]**: connectivity checks, component health, and fixes for the failure modes that come up (Mythic SSL cert, Sliver missing, Havoc build failed, beacon not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
 
 </details>
 
@@ -122,7 +122,7 @@ read the full **[[OpenVPN Tunnel Environments|15.-OpenVPN-Tunnel-Environments]]*
 <details>
 <summary><h2>💰 Cost Management</h2></summary>
 
-The current instance mix runs at roughly **$0.27/hr**. The recommended pattern is to stop instances at the end of each session and run `terraform destroy` before any break of three or more days. At ~10 hrs/week of active study, costs land around **$15-20/mo**. Left running 24/7, costs reach roughly **$200/mo**. Set a CloudWatch billing alarm before your first deploy. See **[[Cost Management|16.-Cost-Management]]** for the full breakdown.
+The current instance mix runs at roughly **$0.27/hr**. The recommended pattern is to stop instances at the end of each session and run `terraform destroy` before any break of three or more days. At ~10 hrs/week of active study, costs land around **$15-20/mo**. Left running 24/7, costs reach roughly **$218/mo**. Set a CloudWatch billing alarm before your first deploy. See **[[Cost Management|16.-Cost-Management]]** for the full breakdown.
 
 </details>
 
