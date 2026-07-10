@@ -2,6 +2,8 @@
 
 ![redStack Banner](assets/redStack-banner.png)
 
+[![DEF CON 34 - Adversary Village Workshop](https://img.shields.io/badge/DEF%20CON%2034-Adversary%20Village%20Workshop-red?logo=github)](https://github.com/BaddKharma/redStack-defcon34)
+
 # redStack Wiki
 
 > A self-contained Boot-to-Breach lab on AWS. Deploy a full red-team training environment in minutes. The lab contains three C2 frameworks, Kali and Windows operator hosts, an Apache redirector, and a Guacamole portal.
