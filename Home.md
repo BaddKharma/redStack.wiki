@@ -90,7 +90,7 @@ See **[[Deployment Architecture|03.-Deployment-Architecture]]** for the full dia
 | --------- | ------------------------------------------- | ------------------------------- | ------------------------ |
 | Mythic    | Modular, multi-operator, web-driven         | Yes (port 7443 from Windows op) | **[[Mythic\|10.-Mythic]]**        |
 | Sliver    | CLI console, BishopFox                      | No (CLI only)                   | **[[Sliver\|11.-Sliver]]**        |
-| Havoc     | GUI client (Katana), evasion-focused C demons  | Qt client over Guacamole VNC | **[[Havoc\|12.-Havoc]]**         |
+| Havoc     | GUI client (Katana), evasion-focused demons (C-based) | Qt client over Guacamole VNC | **[[Havoc\|12.-Havoc]]**         |
 
 All three sit behind the redirector with header validation and URI-prefix routing. See **[[Redirector|09.-Redirector]]** for the security model.
 
