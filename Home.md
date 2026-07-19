@@ -58,7 +58,7 @@ Initial deploy (`terraform apply`) completes in ~5-10 minutes. Linux C2 hosts an
 |   guacamole               Elastic IP: <Public IP>           |
 |       |                                                     |
 |       +-- RDP / SSH -->  windows   kali     (workstations)  |
-|       +-- Web/SSH/RDP ->  mythic   sliver   adaptix  (C2)    |
+|       +-- Web/SSH/RDP ->  mythic   sliver   adaptix  (C2)   |
 |                          ( no public IPs )                  |
 +-----------------------------+-------------------------------+
                               |
