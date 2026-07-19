@@ -14,7 +14,7 @@
 
 # redStack Wiki
 
-> A self-contained Boot-to-Breach lab on AWS. Deploy a full red-team training environment in minutes. The lab contains three C2 frameworks, Kali and Windows operator hosts, an Apache redirector, and a Guacamole portal.
+> A red-team operator stack on AWS, deployed in minutes: three C2 frameworks (Mythic, Sliver, Adaptix), Kali and Windows operator hosts, an Apache redirector, and a Guacamole portal. Run it two ways: **Direct Access** against your own self-hosted cyber range, or **Tunneled Access** over OpenVPN into a hosted training platform, Hack Smarter Labs, Hack The Box, OffSec Proving Grounds/Labs, VulnLab, or any platform that provides an `.ovpn`.
 
 This wiki is the operator handbook. The [main repository's README](https://github.com/BaddKharma/redStack/blob/main/README.md) is a thin landing page; everything you need to deploy and run the lab lives here.
 
@@ -34,7 +34,7 @@ Follow these in order:
 | 2    | **[[Deploying Terraform\|04.-Deploying-Terraform]]**                                   | Configure terraform variables, `terraform apply`, point DNS             |
 | 3    | **[[Verify\|05.-Verify]]**                                                | Access Guacamole, Windows, confirm internal connectivity                |
 | 4    | **[[First Run\|06.-First-Run]]**                                          | Staged walkthrough: redirector, build scripts, first beacon per C2      |
-| 5    | **[[Mythic\|10.-Mythic]]** · **[[Sliver\|11.-Sliver]]** · **[[Havoc\|12.-Havoc]]** | Deep-dive reference for each C2 framework                           |
+| 5    | **[[Mythic\|10.-Mythic]]** · **[[Sliver\|11.-Sliver]]** · **[[Adaptix\|12.-Adaptix]]** | Deep-dive reference for each C2 framework                           |
 
 Initial deploy (`terraform apply`) completes in ~5-10 minutes. Linux C2 hosts and Guacamole are reachable shortly after. Windows RDP and Mythic need another ~10 minutes to finish initializing.
 
@@ -58,7 +58,7 @@ Initial deploy (`terraform apply`) completes in ~5-10 minutes. Linux C2 hosts an
 |   guacamole               Elastic IP: <Public IP>           |
 |       |                                                     |
 |       +-- RDP / SSH -->  windows   kali     (workstations)  |
-|       +-- Web/SSH/VNC ->  mythic   sliver   havoc   (C2)    |
+|       +-- Web/SSH/RDP ->  mythic   sliver   adaptix  (C2)    |
 |                          ( no public IPs )                  |
 +-----------------------------+-------------------------------+
                               |
@@ -75,7 +75,7 @@ Initial deploy (`terraform apply`) completes in ~5-10 minutes. Linux C2 hosts an
                     [ Targets / Implants ]
 ```
 
-The lab uses two peered VPCs. The Teamserver VPC holds Mythic / Sliver / Havoc / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable only through Guacamole.
+The lab uses two peered VPCs. The Teamserver VPC holds Mythic / Sliver / Adaptix / Guacamole / Windows / Kali. The Redirector VPC holds the public-facing redirector. Only the Guacamole portal and the redirector hold public IPs. Everything else is reachable only through Guacamole.
 
 See **[[Deployment Architecture|03.-Deployment-Architecture]]** for the full diagram, traffic flow, and the choice between Direct Access (Let's Encrypt + domain) and Tunneled Access (cyber range via OpenVPN). See **[[Lab Inventory|07.-Lab-Inventory]]** for the host-by-host table.
 
@@ -90,7 +90,7 @@ See **[[Deployment Architecture|03.-Deployment-Architecture]]** for the full dia
 | --------- | ------------------------------------------- | ------------------------------- | ------------------------ |
 | Mythic    | Modular, multi-operator, web-driven         | Yes (port 7443 from Windows op) | **[[Mythic\|10.-Mythic]]**        |
 | Sliver    | CLI console, BishopFox                      | No (CLI only)                   | **[[Sliver\|11.-Sliver]]**        |
-| Havoc     | GUI client (Katana), evasion-focused demons (C-based) | Qt client over Guacamole VNC | **[[Havoc\|12.-Havoc]]**         |
+| Adaptix   | GUI client (Windows), extensible BeaconHTTP agents | Qt client on the Windows workstation | **[[Adaptix\|12.-Adaptix]]**     |
 
 All three sit behind the redirector with header validation and URI-prefix routing. See **[[Redirector|09.-Redirector]]** for the security model.
 
@@ -123,7 +123,7 @@ read the full **[[OpenVPN Tunnel Environments|15.-OpenVPN-Tunnel-Environments]]*
 <details>
 <summary><h2>🆘 When Something Breaks</h2></summary>
 
-**[[Troubleshooting|17.-Troubleshooting]]**: connectivity checks, component health, and fixes for the failure modes that come up (Mythic SSL cert, Sliver missing, Havoc build failed, beacon not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
+**[[Troubleshooting|17.-Troubleshooting]]**: connectivity checks, component health, and fixes for the failure modes that come up (Mythic SSL cert, Sliver missing, Adaptix build failed, beacon not calling back, Marketplace `OptInRequired`, VPC limits, etc.).
 
 </details>
 
